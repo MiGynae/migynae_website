@@ -49,6 +49,28 @@ def test_slug_collision():
     except ValueError as e:
         print(f"SUCCESS: Caught expected unknown category error:\n  -> {e}")
 
+    print("\n--- Test 4: Post urlPath collides with Sub-category URL ---")
+    bad_posts3 = copy.deepcopy(posts)
+    bad_posts3[0]["urlPath"] = "/blog/postpartum-recovery/breastfeeding-and-lactation"
+
+    try:
+        validate_and_check_collisions(taxonomy, bad_posts3)
+        print("FAIL: Expected RuntimeError was not raised for subcategory URL collision!")
+        return False
+    except RuntimeError as e:
+        print(f"SUCCESS: Caught expected subcategory collision error:\n  -> {e}")
+
+    print("\n--- Test 5: Duplicate post urlPath ---")
+    bad_posts4 = copy.deepcopy(posts)
+    bad_posts4[0]["urlPath"] = "/blog/periods-and-cycle/irregular-periods"
+
+    try:
+        validate_and_check_collisions(taxonomy, bad_posts4)
+        print("FAIL: Expected RuntimeError was not raised for duplicate post URL!")
+        return False
+    except RuntimeError as e:
+        print(f"SUCCESS: Caught expected duplicate URL error:\n  -> {e}")
+
     print("\nALL COLLISION & VALIDATION TESTS PASSED PERFECTLY!")
     return True
 
