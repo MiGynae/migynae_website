@@ -400,7 +400,7 @@
         },
         {
           "name": "Breastfeeding",
-          "slug": "breastfeeding",
+          "slug": "breastfeeding-and-lactation",
           "description": "Latch tips, milk supply, sore nipples, and feeding schedules.",
           "intro": "Practical lactation guidance on latching, milk let-down, managing engorgement, and feeding frequency.",
           "order": 2
@@ -461,7 +461,7 @@
         },
         {
           "name": "Irregular Periods",
-          "slug": "irregular-periods",
+          "slug": "irregular-and-missed-periods",
           "description": "Missed periods, short cycles, and hormonal triggers.",
           "intro": "Understand what causes delayed or unpredictable cycles and how lifestyle, stress, or PCOS play a role.",
           "order": 2

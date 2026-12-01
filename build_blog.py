@@ -82,7 +82,15 @@ def validate_and_check_collisions(taxonomy, posts):
             sub_slugs.add(s_slug)
         subcategory_slugs[c_slug] = sub_slugs
 
+    category_paths = {f"/blog/{c_slug}" for c_slug in category_slugs}
+    subcategory_paths = {
+        f"/blog/{c_slug}/{s_slug}"
+        for c_slug, subs in subcategory_slugs.items()
+        for s_slug in subs
+    }
+
     post_slugs = set()
+    post_urls = set()
     for post in posts:
         p_id = post.get("id")
         if not p_id:
@@ -94,7 +102,16 @@ def validate_and_check_collisions(taxonomy, posts):
         if p_id in category_slugs:
             raise RuntimeError(f"BUILD ERROR: Collision detected! Post slug '{p_id}' conflicts with category slug '{p_id}'.")
 
+        post_url = get_post_url(post).rstrip("/")
+        if post_url in category_paths:
+            raise RuntimeError(f"BUILD ERROR: Collision detected! Post '{p_id}' URL '{post_url}' conflicts with category URL '{post_url}'.")
+        if post_url in subcategory_paths:
+            raise RuntimeError(f"BUILD ERROR: Collision detected! Post '{p_id}' URL '{post_url}' conflicts with subcategory URL '{post_url}'.")
+        if post_url in post_urls:
+            raise RuntimeError(f"BUILD ERROR: Duplicate post URL detected: '{post_url}'.")
+
         post_slugs.add(p_id)
+        post_urls.add(post_url)
 
         # Validate category
         cat_slug = post.get("category")
