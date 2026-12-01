@@ -6,8 +6,9 @@ Generates static, SEO-optimized, accessible HTML for the category-based MiGynae 
 Ensures zero client-side "Loading articles..." delays, strict slug collision protection,
 valid JSON-LD schemas, breadcrumbs, clean URLs (no /category/), and sitemap synchronization.
 
-v2: Adds guide page rendering (migrated top-level articles), split sitemaps
-    (sitemap-pages.xml + sitemap-blog.xml + sitemap index), and redirect stubs.
+v2: Adds guide page rendering (migrated top-level articles), auto-discovering
+    sitemap index (sitemap.xml -> sitemaps/pages-1.xml, sitemaps/guides-1.xml,
+    sitemaps/articles-1.xml), and redirect stubs.
 """
 
 import os
@@ -15,6 +16,7 @@ import sys
 import json
 import re
 import math
+import subprocess
 from datetime import datetime
 
 WORKSPACE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -1354,131 +1356,406 @@ def write_dual_file(path_single, path_index, html_content):
     with open(path_index, "w", encoding="utf-8") as f:
         f.write(html_content)
 
-def build_sitemap_xml(urls, today):
-    """Build a standard urlset XML string from list of (path, freq, priority) tuples."""
-    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for path, freq, prio in urls:
-        lines.append(
-            f'  <url><loc>{SITE_URL}{path}</loc>'
-            f'<lastmod>{today}</lastmod>'
-            f'<changefreq>{freq}</changefreq>'
-            f'<priority>{prio}</priority></url>'
+SITEMAP_SKIP_DIRS = {
+    ".git", ".github", "css", "images", "js", "sitemaps",
+    "node_modules", ".well-known", "__pycache__",
+}
+SITEMAP_EXCLUDED_ROUTES = {"/404", "/blog-post"}
+SITEMAP_GOOGLE_VERIFY_RE = re.compile(r"^/google[0-9a-f]+$", re.I)
+SITEMAP_MAX_URLS_PER_FILE = 45000
+
+CORE_PAGE_DEFAULTS = [
+    ("/", "weekly", "1.0"),
+    ("/features", "monthly", "0.8"),
+    ("/how-it-works", "monthly", "0.8"),
+    ("/resources", "weekly", "0.8"),
+    ("/guides", "monthly", "0.8"),
+    ("/privacy-policy", "yearly", "0.3"),
+    ("/terms-of-service", "yearly", "0.3"),
+]
+
+GUIDE_PAGE_DEFAULTS = [
+    ("/irregular-periods-pcos-india", "monthly", "0.8"),
+    ("/free-period-tracker", "monthly", "0.8"),
+    ("/free-kick-tracker", "monthly", "0.8"),
+    ("/labour-prep-guide", "monthly", "0.8"),
+    ("/postpartum-recovery-guide", "monthly", "0.8"),
+    ("/pre-labour-prep-guide", "monthly", "0.7"),
+    ("/during-labour-guide", "monthly", "0.7"),
+    ("/epidural-guide", "monthly", "0.7"),
+    ("/caesarean-guide", "monthly", "0.7"),
+    ("/post-delivery-guide", "monthly", "0.7"),
+    ("/partner-support-guide", "monthly", "0.7"),
+    ("/family-support-guide", "monthly", "0.7"),
+    ("/pregnancy-beauty-salon-guide", "monthly", "0.8"),
+    ("/reduced-fetal-movement-when-to-worry", "monthly", "0.8"),
+    ("/safe-period-method-pregnancy", "monthly", "0.8"),
+]
+
+LEGACY_BLOG_POST_SLUGS = [
+    "9th-month-nutrition-guide",
+    "first-trimester-diet-guide",
+    "nausea-friendly-diet",
+    "pregnancy-101",
+    "pregnancy-exercises",
+    "leaking-vs-labour",
+]
+
+
+def _extract_tag_attr(tag_html, attr_name):
+    match = re.search(rf'\b{attr_name}\s*=\s*(["\'])(.*?)\1', tag_html, re.I | re.S)
+    return match.group(2).strip() if match else None
+
+
+def extract_html_route_metadata(filepath):
+    """Inspect an HTML file to determine indexability, canonical URL, and sitemap bucket."""
+    with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+        html = f.read()
+
+    is_noindex = False
+    is_refresh = False
+    og_type = ""
+    canonical = None
+
+    for meta_tag in re.findall(r"<meta\b[^>]*>", html, re.I):
+        name = (_extract_tag_attr(meta_tag, "name") or "").lower()
+        prop = (_extract_tag_attr(meta_tag, "property") or "").lower()
+        http_equiv = (_extract_tag_attr(meta_tag, "http-equiv") or "").lower()
+        content = (_extract_tag_attr(meta_tag, "content") or "").strip()
+
+        if name == "robots" and "noindex" in content.lower():
+            is_noindex = True
+        if http_equiv == "refresh":
+            is_refresh = True
+        if prop == "og:type":
+            og_type = content.lower()
+
+    for link_tag in re.findall(r"<link\b[^>]*>", html, re.I):
+        rel = (_extract_tag_attr(link_tag, "rel") or "").lower()
+        if "canonical" in rel.split():
+            canonical = _extract_tag_attr(link_tag, "href")
+            break
+
+    has_article_schema = bool(
+        re.search(r'"@type"\s*:\s*"(MedicalWebPage|Article|BlogPosting)"', html)
+    )
+    has_page_skeleton = bool(re.search(r"<title\b", html, re.I) and re.search(r"<body\b", html, re.I))
+
+    return {
+        "is_noindex": is_noindex,
+        "is_refresh": is_refresh,
+        "canonical": canonical,
+        "og_type": og_type,
+        "has_article_schema": has_article_schema,
+        "has_page_skeleton": has_page_skeleton,
+    }
+
+
+def get_git_lastmod_map(workspace_dir, today):
+    """Return a {rel_posix_path: YYYY-MM-DD} map using git history + local uncommitted changes."""
+    lastmod_map = {}
+    try:
+        log_out = subprocess.check_output(
+            ["git", "log", "--name-only", "--format=COMMIT_DATE:%cs"],
+            cwd=workspace_dir,
+            text=True,
+            stderr=subprocess.DEVNULL,
         )
+        current_date = None
+        for line in log_out.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith("COMMIT_DATE:"):
+                current_date = line.split(":", 1)[1].strip()
+            elif current_date and line not in lastmod_map:
+                lastmod_map[line] = current_date
+
+        status_out = subprocess.check_output(
+            ["git", "status", "--porcelain"],
+            cwd=workspace_dir,
+            text=True,
+            stderr=subprocess.DEVNULL,
+        )
+        for line in status_out.splitlines():
+            if len(line) < 4:
+                continue
+            rel = line[3:].strip()
+            if " -> " in rel:
+                rel = rel.split(" -> ", 1)[1].strip()
+            rel = rel.strip('"')
+            if rel:
+                lastmod_map[rel] = today
+    except Exception:
+        pass
+    return lastmod_map
+
+
+def route_to_lastmod(route, backing_files, lastmod_map, today):
+    """Resolve the most recent YYYY-MM-DD lastmod date for a clean site route."""
+    candidates = list(backing_files or [])
+    if not candidates:
+        clean = route.strip("/")
+        if not clean:
+            candidates = ["index.html"]
+        else:
+            candidates = [f"{clean}.html", f"{clean}/index.html"]
+
+    dates = [lastmod_map[c] for c in candidates if c in lastmod_map]
+    return max(dates) if dates else today
+
+
+def discover_indexable_html_routes(workspace_dir):
+    """
+    Auto-discover all indexable HTML routes on disk and classify them into
+    'pages', 'guides', or 'articles' so any newly published page/guide/article
+    is automatically picked up into the right sitemap.
+    """
+    route_files = {}
+    for root_dir, dirs, files in os.walk(workspace_dir):
+        dirs[:] = sorted(d for d in dirs if d not in SITEMAP_SKIP_DIRS and not d.startswith("."))
+        for fname in sorted(files):
+            if not fname.endswith(".html"):
+                continue
+            full_path = os.path.join(root_dir, fname)
+            rel_path = os.path.relpath(full_path, workspace_dir).replace(os.sep, "/")
+            if rel_path == "index.html":
+                route = "/"
+            elif fname == "index.html":
+                route = "/" + os.path.dirname(rel_path)
+            else:
+                route = "/" + rel_path[:-5]
+            route_files.setdefault(route, []).append(rel_path)
+
+    discovered = {"pages": {}, "guides": {}, "articles": {}}
+    guide_default_paths = {p for p, _, _ in GUIDE_PAGE_DEFAULTS}
+    core_default_paths = {p for p, _, _ in CORE_PAGE_DEFAULTS}
+
+    for route, rel_paths in sorted(route_files.items()):
+        if route in SITEMAP_EXCLUDED_ROUTES:
+            continue
+        if SITEMAP_GOOGLE_VERIFY_RE.match(route):
+            continue
+        if route == "/blog/page" or route.startswith("/blog/page/"):
+            continue
+
+        # Prefer standalone <slug>.html over <slug>/index.html when reading metadata
+        primary_rel = sorted(rel_paths, key=lambda p: (p.endswith("/index.html"), p))[0]
+        meta = extract_html_route_metadata(os.path.join(workspace_dir, primary_rel))
+
+        if meta["is_noindex"] or meta["is_refresh"]:
+            continue
+
+        expected_canonical = f"{SITE_URL}{'' if route == '/' else route}".rstrip("/")
+        canonical = meta["canonical"].rstrip("/") if meta["canonical"] else None
+
+        if canonical is not None:
+            if canonical != expected_canonical:
+                # Orphaned duplicate or alternate URL whose canonical points elsewhere
+                continue
+        else:
+            # Under /blog/, require self-canonical so stray fragments/duplicates stay out;
+            # outside /blog/, allow valid full HTML documents even if canonical was omitted.
+            if route.startswith("/blog/") or not meta["has_page_skeleton"]:
+                continue
+
+        if route == "/blog" or route.startswith("/blog/"):
+            bucket = "articles"
+        elif route in core_default_paths:
+            bucket = "pages"
+        elif (
+            route in guide_default_paths
+            or route.strip("/") in GUIDE_SLUGS
+            or route.startswith("/guides/")
+            or route.startswith("/hi/guides/")
+            or meta["og_type"] == "article"
+            or meta["has_article_schema"]
+            or route.endswith(("-guide", "-tracker", "-calculator"))
+        ):
+            bucket = "guides"
+        else:
+            bucket = "pages"
+
+        discovered[bucket][route] = rel_paths
+
+    return discovered
+
+
+def build_sitemap_xml(urls):
+    """Build a readable, indented urlset XML string from (path, lastmod, freq, priority) tuples."""
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for path, lastmod, freq, prio in urls:
+        lines.append('  <url>')
+        lines.append(f'    <loc>{SITE_URL}{path}</loc>')
+        lines.append(f'    <lastmod>{lastmod}</lastmod>')
+        lines.append(f'    <changefreq>{freq}</changefreq>')
+        lines.append(f'    <priority>{prio}</priority>')
+        lines.append('  </url>')
     lines.append('</urlset>')
+    return "\n".join(lines) + "\n"
+
+
+def build_sitemap_index_xml(sitemap_entries):
+    """Build a readable, indented sitemapindex XML string from (path, lastmod) tuples."""
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for path, lastmod in sitemap_entries:
+        lines.append('  <sitemap>')
+        lines.append(f'    <loc>{SITE_URL}{path}</loc>')
+        lines.append(f'    <lastmod>{lastmod}</lastmod>')
+        lines.append('  </sitemap>')
+    lines.append('</sitemapindex>')
     return "\n".join(lines) + "\n"
 
 
 def update_sitemap(visible_categories, taxonomy, posts):
     today = datetime.now().strftime("%Y-%m-%d")
+    sitemaps_dir = os.path.join(WORKSPACE_DIR, "sitemaps")
+    os.makedirs(sitemaps_dir, exist_ok=True)
+
+    # Remove legacy redundant root sitemaps if present
+    for legacy_sm in ("sitemap-pages.xml", "sitemap-blog.xml"):
+        legacy_path = os.path.join(WORKSPACE_DIR, legacy_sm)
+        if os.path.exists(legacy_path):
+            os.remove(legacy_path)
+
+    lastmod_map = get_git_lastmod_map(WORKSPACE_DIR, today)
+    discovered = discover_indexable_html_routes(WORKSPACE_DIR)
+    all_backing_files = {}
+    for bucket_map in discovered.values():
+        all_backing_files.update(bucket_map)
+
+    seen_paths = set()
+
+    def dedupe_with_lastmod(entries):
+        unique = []
+        for path, freq, prio in entries:
+            if path in seen_paths:
+                continue
+            seen_paths.add(path)
+            lm = route_to_lastmod(path, all_backing_files.get(path), lastmod_map, today)
+            unique.append((path, lm, freq, prio))
+        return unique
 
     # -----------------------------------------------------------------------
-    # sitemap-pages.xml — only the 8 canonical page URLs (NO redirected URLs)
+    # 1. sitemaps/pages-1.xml — core landing & legal pages + any newly published root pages
     # -----------------------------------------------------------------------
-    page_urls = [
-        ("/", "weekly", "1.0"),
-        ("/features", "monthly", "0.8"),
-        ("/how-it-works", "monthly", "0.8"),
-        ("/resources", "weekly", "0.8"),
-        ("/guides", "monthly", "0.8"),
-        ("/blog", "weekly", "0.9"),
-        ("/privacy-policy", "yearly", "0.3"),
-        ("/terms-of-service", "yearly", "0.3"),
-    ]
-    pages_xml = build_sitemap_xml(page_urls, today)
-    with open(os.path.join(WORKSPACE_DIR, "sitemap-pages.xml"), "w", encoding="utf-8") as f:
-        f.write(pages_xml)
-    print(f"Written sitemap-pages.xml with {len(page_urls)} URLs.")
+    raw_page_urls = []
+    for path, freq, prio in CORE_PAGE_DEFAULTS:
+        if path in discovered["pages"]:
+            raw_page_urls.append((path, freq, prio))
+    for path in sorted(discovered["pages"]):
+        if path not in {p for p, _, _ in raw_page_urls}:
+            raw_page_urls.append((path, "monthly", "0.7"))
+    page_urls = dedupe_with_lastmod(raw_page_urls)
 
     # -----------------------------------------------------------------------
-    # sitemap-blog.xml — /blog index + visible categories + sub-categories + all posts
+    # 2. sitemaps/guides-1.xml — standalone root-level guides & tools + newly published guides
     # -----------------------------------------------------------------------
-    blog_urls = [("/blog", "weekly", "0.9")]
+    raw_guide_urls = []
+    for path, freq, prio in GUIDE_PAGE_DEFAULTS:
+        if path in discovered["guides"]:
+            raw_guide_urls.append((path, freq, prio))
+    for path in sorted(discovered["guides"]):
+        if path not in {p for p, _, _ in raw_guide_urls}:
+            raw_guide_urls.append((path, "monthly", "0.8"))
+    guide_urls = dedupe_with_lastmod(raw_guide_urls)
 
-    # Visible categories
+    # -----------------------------------------------------------------------
+    # 3. sitemaps/articles-1.xml — everything under /blog (hub, categories, subcategories,
+    #    all blogs.json posts, legacy posts, and any newly published standalone /blog/* HTML)
+    # -----------------------------------------------------------------------
+    raw_article_urls = [("/blog", "weekly", "0.9")]
+
     for c in visible_categories:
-        blog_urls.append((f"/blog/{c['slug']}", "weekly", "0.8"))
+        raw_article_urls.append((f"/blog/{c['slug']}", "weekly", "0.8"))
         for s in c.get("subcategories", []):
             sub_posts = [p for p in posts if p["category"] == c["slug"] and p.get("subcategory") == s["slug"]]
             if sub_posts:
-                blog_urls.append((f"/blog/{c['slug']}/{s['slug']}", "weekly", "0.7"))
+                raw_article_urls.append((f"/blog/{c['slug']}/{s['slug']}", "weekly", "0.7"))
 
-    # All posts (including migrated guides)
     for p in posts:
-        blog_urls.append((get_post_url(p), "monthly", "0.8"))
+        raw_article_urls.append((get_post_url(p), "monthly", "0.8"))
 
-    # Legacy blog posts (old ones not in blogs.json)
-    legacy_posts = [
-        "9th-month-nutrition-guide",
-        "first-trimester-diet-guide",
-        "nausea-friendly-diet",
-        "pregnancy-101",
-        "pregnancy-exercises",
-        "leaking-vs-labour"
-    ]
     post_ids = {p["id"] for p in posts}
-    for lp in legacy_posts:
-        if lp not in post_ids:
-            blog_urls.append((f"/blog/{lp}", "monthly", "0.6"))
+    for lp in LEGACY_BLOG_POST_SLUGS:
+        lp_route = f"/blog/{lp}"
+        if lp not in post_ids and lp_route in discovered["articles"]:
+            raw_article_urls.append((lp_route, "monthly", "0.6"))
 
-    blog_xml = build_sitemap_xml(blog_urls, today)
-    with open(os.path.join(WORKSPACE_DIR, "sitemap-blog.xml"), "w", encoding="utf-8") as f:
-        f.write(blog_xml)
-    print(f"Written sitemap-blog.xml with {len(blog_urls)} URLs.")
+    # Auto-include any newly published standalone /blog/* HTML article not in blogs.json
+    known_article_paths = {p for p, _, _ in raw_article_urls}
+    for path in sorted(discovered["articles"]):
+        if path not in known_article_paths:
+            raw_article_urls.append((path, "monthly", "0.8"))
+
+    article_urls = dedupe_with_lastmod(raw_article_urls)
 
     # -----------------------------------------------------------------------
-    # sitemap.xml — unified, self-contained urlset for Google & GitHub Pages
+    # Write sharded child sitemaps under sitemaps/ and clean up stale shards
     # -----------------------------------------------------------------------
-    all_site_urls = list(page_urls)
-    guide_urls = [
-        ("/irregular-periods-pcos-india", "monthly", "0.8"),
-        ("/free-period-tracker", "monthly", "0.8"),
-        ("/free-kick-tracker", "monthly", "0.8"),
-        ("/labour-prep-guide", "monthly", "0.8"),
-        ("/postpartum-recovery-guide", "monthly", "0.8"),
-        ("/pre-labour-prep-guide", "monthly", "0.7"),
-        ("/during-labour-guide", "monthly", "0.7"),
-        ("/epidural-guide", "monthly", "0.7"),
-        ("/caesarean-guide", "monthly", "0.7"),
-        ("/post-delivery-guide", "monthly", "0.7"),
-        ("/partner-support-guide", "monthly", "0.7"),
-        ("/family-support-guide", "monthly", "0.7"),
-        ("/pregnancy-beauty-salon-guide", "monthly", "0.8"),
-        ("/reduced-fetal-movement-when-to-worry", "monthly", "0.8"),
-        ("/safe-period-method-pregnancy", "monthly", "0.8")
-    ]
-    seen_paths = {u[0] for u in all_site_urls}
-    for gu in guide_urls:
-        if gu[0] not in seen_paths:
-            all_site_urls.append(gu)
-            seen_paths.add(gu[0])
+    child_sitemap_entries = []
+    written_filenames = set()
 
-    for bu in blog_urls:
-        if bu[0] not in seen_paths:
-            all_site_urls.append(bu)
-            seen_paths.add(bu[0])
+    def write_sharded(prefix, urls):
+        if not urls:
+            return
+        total_shards = max(1, math.ceil(len(urls) / SITEMAP_MAX_URLS_PER_FILE))
+        for idx in range(total_shards):
+            chunk = urls[idx * SITEMAP_MAX_URLS_PER_FILE:(idx + 1) * SITEMAP_MAX_URLS_PER_FILE]
+            fname = f"{prefix}-{idx + 1}.xml"
+            fpath = os.path.join(sitemaps_dir, fname)
+            with open(fpath, "w", encoding="utf-8") as f:
+                f.write(build_sitemap_xml(chunk))
+            written_filenames.add(fname)
+            shard_lastmod = max(entry[1] for entry in chunk)
+            child_sitemap_entries.append((f"/sitemaps/{fname}", shard_lastmod))
+            print(f"Written sitemaps/{fname} with {len(chunk)} URLs.")
 
-    unified_xml = build_sitemap_xml(all_site_urls, today)
+    write_sharded("pages", page_urls)
+    write_sharded("guides", guide_urls)
+    write_sharded("articles", article_urls)
+
+    for existing_file in os.listdir(sitemaps_dir):
+        if existing_file.endswith(".xml") and existing_file not in written_filenames:
+            os.remove(os.path.join(sitemaps_dir, existing_file))
+
+    # -----------------------------------------------------------------------
+    # sitemap.xml — sitemap index referencing non-overlapping child sitemaps
+    # -----------------------------------------------------------------------
+    index_xml = build_sitemap_index_xml(child_sitemap_entries)
     with open(os.path.join(WORKSPACE_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write(unified_xml)
-    print(f"Written unified sitemap.xml with {len(all_site_urls)} URLs.")
+        f.write(index_xml)
+    print(
+        f"Written sitemap.xml (index) referencing {len(child_sitemap_entries)} sitemaps "
+        f"({len(seen_paths)} unique URLs total)."
+    )
+
+    return {
+        "pages": len(page_urls),
+        "guides": len(guide_urls),
+        "articles": len(article_urls),
+        "total": len(seen_paths),
+        "children": [p for p, _ in child_sitemap_entries],
+    }
 
 def main():
-    print("Starting MiGynae Blog Static Build...")
+    sitemaps_only = "--sitemaps-only" in sys.argv[1:]
+    if sitemaps_only:
+        print("Starting MiGynae Sitemap Synchronization...")
+    else:
+        print("Starting MiGynae Blog Static Build...")
     tax_path = os.path.join(WORKSPACE_DIR, "blog_taxonomy.json")
     blogs_path = os.path.join(WORKSPACE_DIR, "blogs.json")
     guides_meta_path = os.path.join(WORKSPACE_DIR, "guides_metadata.json")
 
     taxonomy = load_json(tax_path)
     posts = load_json(blogs_path)
-
-    # Load guide metadata (custom styles + schemas extracted from original HTMLs)
-    if os.path.exists(guides_meta_path):
-        guides_meta = load_json(guides_meta_path)
-        print(f"Loaded guides_metadata.json with {len(guides_meta)} guide entries.")
-    else:
-        guides_meta = {}
-        print("WARNING: guides_metadata.json not found — guide pages will render without custom styles.")
 
     # Validate & Collision Protection
     categories_by_slug, subcategory_slugs = validate_and_check_collisions(taxonomy, posts)
@@ -1494,6 +1771,24 @@ def main():
             visible_categories.append(c)
         else:
             empty_categories.append(c)
+
+    if sitemaps_only:
+        sitemap_counts = update_sitemap(visible_categories, taxonomy, posts)
+        print(
+            f"Sitemaps synced: sitemap.xml (index) -> sitemaps/pages-1.xml ({sitemap_counts['pages']} URLs) "
+            f"+ sitemaps/guides-1.xml ({sitemap_counts['guides']} URLs) "
+            f"+ sitemaps/articles-1.xml ({sitemap_counts['articles']} URLs) "
+            f"= {sitemap_counts['total']} unique URLs"
+        )
+        return
+
+    # Load guide metadata (custom styles + schemas extracted from original HTMLs)
+    if os.path.exists(guides_meta_path):
+        guides_meta = load_json(guides_meta_path)
+        print(f"Loaded guides_metadata.json with {len(guides_meta)} guide entries.")
+    else:
+        guides_meta = {}
+        print("WARNING: guides_metadata.json not found — guide pages will render without custom styles.")
 
     print(f"Visible categories ({len(visible_categories)}): {[c['slug'] for c in visible_categories]}")
     print(f"Empty categories ({len(empty_categories)}): {[c['slug'] for c in empty_categories]}")
@@ -1609,8 +1904,8 @@ def main():
         shutil.copyfile(os.path.join(WORKSPACE_DIR, "guides.html"), os.path.join(WORKSPACE_DIR, "guides", "index.html"))
     print("Updated core landing pages with new header mega-menu and footer topics.")
 
-    # 6. Update Sitemaps (split into sitemap-pages.xml + sitemap-blog.xml + index)
-    update_sitemap(visible_categories, taxonomy, posts)
+    # 6. Update Sitemaps (sitemap.xml index -> sitemaps/pages-1.xml, guides-1.xml, articles-1.xml)
+    sitemap_counts = update_sitemap(visible_categories, taxonomy, posts)
 
     # 7. Generate Redirect Stubs from redirects.json
     redirects_path = os.path.join(WORKSPACE_DIR, "redirects.json")
@@ -1652,7 +1947,12 @@ def main():
     print("\nMiGynae Blog Static Build Complete Successfully!")
     print(f"  Posts rendered: {len(posts)} ({guide_count} guides + {article_count} articles)")
     print(f"  Categories rendered: {len(taxonomy['categories'])} ({len(visible_categories)} visible, {len(empty_categories)} empty/hidden)")
-    print(f"  Sitemaps: sitemap.xml (index) -> sitemap-pages.xml ({8} URLs) + sitemap-blog.xml")
+    print(
+        f"  Sitemaps: sitemap.xml (index) -> sitemaps/pages-1.xml ({sitemap_counts['pages']} URLs) "
+        f"+ sitemaps/guides-1.xml ({sitemap_counts['guides']} URLs) "
+        f"+ sitemaps/articles-1.xml ({sitemap_counts['articles']} URLs) "
+        f"= {sitemap_counts['total']} unique URLs"
+    )
 
 if __name__ == "__main__":
     main()
