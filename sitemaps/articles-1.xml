@@ -134,19 +134,19 @@
   </url>
   <url>
     <loc>https://migynaeapp.com/blog/postpartum-recovery</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://migynaeapp.com/blog/postpartum-recovery/recovery-and-healing</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://migynaeapp.com/blog/postpartum-recovery/breastfeeding</loc>
-    <lastmod>2026-11-27</lastmod>
+    <loc>https://migynaeapp.com/blog/postpartum-recovery/breastfeeding-and-lactation</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -164,25 +164,25 @@
   </url>
   <url>
     <loc>https://migynaeapp.com/blog/periods-and-cycle</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://migynaeapp.com/blog/periods-and-cycle/period-problems</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://migynaeapp.com/blog/periods-and-cycle/irregular-periods</loc>
-    <lastmod>2026-11-27</lastmod>
+    <loc>https://migynaeapp.com/blog/periods-and-cycle/irregular-and-missed-periods</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://migynaeapp.com/blog/periods-and-cycle/cycle-tracking</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -296,7 +296,7 @@
   </url>
   <url>
     <loc>https://migynaeapp.com/blog/irregular-periods-pcos-india</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -385,6 +385,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://migynaeapp.com/blog/periods-and-cycle/irregular-periods</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://migynaeapp.com/blog/scans-and-tests/pregnancy-ultrasound-scans</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -405,6 +411,12 @@
   <url>
     <loc>https://migynaeapp.com/blog/baby-care/newborn-danger-signs</loc>
     <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://migynaeapp.com/blog/postpartum-recovery/breastfeeding</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -434,7 +446,7 @@
   </url>
   <url>
     <loc>https://migynaeapp.com/blog/periods-and-cycle/irregular-periods-in-hindi</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
