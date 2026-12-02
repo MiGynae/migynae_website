@@ -85,7 +85,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://migynaeapp.com/blog/pregnancy-nutrition/foods-to-eat</loc>
+    <loc>https://migynaeapp.com/blog/pregnancy-nutrition/weight-gain</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -97,7 +97,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://migynaeapp.com/blog/pregnancy-fitness/exercise</loc>
+    <loc>https://migynaeapp.com/blog/pregnancy-fitness/sleep-and-posture</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -110,12 +110,6 @@
   </url>
   <url>
     <loc>https://migynaeapp.com/blog/pregnancy-lifestyle/travel-and-safety</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://migynaeapp.com/blog/pregnancy-lifestyle/work-and-daily-life</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -553,13 +547,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://migynaeapp.com/blog/first-trimester-diet-guide</loc>
+    <loc>https://migynaeapp.com/blog/pregnancy-fitness/sleeping-positions-during-pregnancy</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://migynaeapp.com/blog/nausea-friendly-diet</loc>
+    <loc>https://migynaeapp.com/blog/getting-pregnant/how-to-use-ovulation-test-kit</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://migynaeapp.com/blog/pregnancy-nutrition/pregnancy-weight-gain-chart-by-trimester</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -568,24 +568,36 @@
     <loc>https://migynaeapp.com/blog/9th-month-nutrition-guide</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://migynaeapp.com/blog/pregnancy-exercises</loc>
+    <loc>https://migynaeapp.com/blog/first-trimester-diet-guide</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://migynaeapp.com/blog/nausea-friendly-diet</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://migynaeapp.com/blog/pregnancy-101</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://migynaeapp.com/blog/pregnancy-exercises</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://migynaeapp.com/blog/leaking-vs-labour</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
 </urlset>

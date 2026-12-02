@@ -833,6 +833,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
         meta_desc = meta_desc[:152] + "..."
     meta_keywords = post.get("metaKeywords", "").strip()
     meta_keywords_tag = f'\n    <meta name="keywords" content="{escape_html(meta_keywords)}">' if meta_keywords else ""
+    seo_comment_block = f"\n    <!--\n{post['seoComment'].strip()}\n    -->" if post.get("seoComment") else ""
     image_alt = post.get("imageAlt") or post["title"]
 
     post_lang = post.get("lang", "en")
@@ -891,6 +892,8 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
             }
         }
     }
+    if meta_keywords:
+        article_schema["keywords"] = meta_keywords
 
     faq_schema_script = ""
     if post.get("faqs"):
@@ -944,7 +947,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
     <title>{escape_html(meta_title)}</title>
-    <meta name="description" content="{escape_html(meta_desc)}">{meta_keywords_tag}
+    <meta name="description" content="{escape_html(meta_desc)}">{meta_keywords_tag}{seo_comment_block}
     <link rel="canonical" href="{canonical_url}">
 {hreflang_tags}
     <meta property="og:type" content="article">
@@ -1857,27 +1860,11 @@ def main():
         for s in c.get("subcategories", []):
             sub_map[(c["slug"], s["slug"])] = s
 
-    import shutil
     guide_count = 0
     article_count = 0
-    static_count = 0
-    rendered_post_ids = set()
     for p in posts:
         cat = categories_by_slug[p["category"]]
         sub = sub_map.get((p["category"], p.get("subcategory")))
-        rendered_post_ids.add(p["id"])
-
-        if p.get("format") == "static-html":
-            # Preserve bespoke static HTML body, only sync sitewide header/footer & dual copy
-            rel_path = p["urlPath"].lstrip("/") if p.get("urlPath") else f"blog/{p['id']}"
-            single_path = os.path.join(WORKSPACE_DIR, f"{rel_path}.html")
-            index_path = os.path.join(WORKSPACE_DIR, rel_path, "index.html")
-            update_legacy_post(single_path, taxonomy, visible_categories)
-            if os.path.exists(single_path):
-                os.makedirs(os.path.dirname(index_path), exist_ok=True)
-                shutil.copyfile(single_path, index_path)
-            static_count += 1
-            continue
 
         if p.get("format") == "guide" and p["id"] in GUIDE_SLUGS:
             # Migrated guide — use custom renderer
@@ -1904,18 +1891,20 @@ def main():
                 post_html
             )
 
-    print(f"Rendered {guide_count} guide pages, {article_count} article pages, and synced {static_count} standalone static pages ({guide_count + article_count + static_count} total).")
+    print(f"Rendered {guide_count} guide pages and {article_count} article pages ({guide_count + article_count} total).")
 
-    # 4. Update any remaining standalone legacy blog post pages not yet in blogs.json
+    # 4. Update Legacy Blog Post Pages (the 5 old blog posts not in taxonomy)
     legacy_files = [
-        f"{slug}.html" for slug in LEGACY_BLOG_POST_SLUGS
-        if slug not in rendered_post_ids
+        "9th-month-nutrition-guide.html",
+        "first-trimester-diet-guide.html",
+        "nausea-friendly-diet.html",
+        "pregnancy-101.html",
+        "pregnancy-exercises.html"
     ]
     for lf in legacy_files:
         lp_path = os.path.join(WORKSPACE_DIR, "blog", lf)
         update_legacy_post(lp_path, taxonomy, visible_categories)
-    if legacy_files:
-        print(f"Updated {len(legacy_files)} remaining legacy posts with new navigation.")
+    print("Updated legacy posts with new navigation.")
 
     # 5. Update Standalone Core Pages (Header & Footer)
     core_pages = [
