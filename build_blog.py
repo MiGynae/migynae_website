@@ -199,6 +199,13 @@ def build_header_html(active_link, taxonomy, visible_categories, base_href="/"):
                     {mega_menu_html}
                 </li>
                 <li><a href="/guides"{guides_active}>Guides</a></li>
+                <li class="nav-tools">
+                    <button type="button" class="nav-tools-trigger" aria-haspopup="true">Tools</button>
+                    <ul class="nav-tools-menu">
+                        <li><a href="/kick-tracker">Kick Tracker</a></li>
+                        <li><a href="/contraction-timer">Contraction Timer</a></li>
+                    </ul>
+                </li>
             </ul>
             <div class="mobile-menu" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
                 <span></span>
@@ -227,6 +234,11 @@ def build_footer_html(visible_categories):
                     <a href="/blog">Blog Index</a>
                 </div>
                 {topics_html}
+                <div class="footer-section">
+                    <h4>Free Tools</h4>
+                    <a href="/kick-tracker">Kick Tracker</a>
+                    <a href="/contraction-timer">Contraction Timer</a>
+                </div>
                 <div class="footer-section">
                     <h4>Download</h4>
                     <a href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener">Android App</a>
@@ -1375,6 +1387,8 @@ CORE_PAGE_DEFAULTS = [
 ]
 
 GUIDE_PAGE_DEFAULTS = [
+    ("/kick-tracker", "monthly", "0.9"),
+    ("/contraction-timer", "monthly", "0.9"),
     ("/irregular-periods-pcos-india", "monthly", "0.8"),
     ("/free-period-tracker", "monthly", "0.8"),
     ("/free-kick-tracker", "monthly", "0.8"),
@@ -1895,13 +1909,21 @@ def main():
         ("resources.html", "resources"),
         ("guides.html", "guides"),
         ("privacy-policy.html", ""),
-        ("terms-of-service.html", "")
+        ("terms-of-service.html", ""),
+        ("kick-tracker.html", "tools"),
+        ("contraction-timer.html", "tools")
     ]
     for filename, active_tab in core_pages:
         update_standalone_page_nav(os.path.join(WORKSPACE_DIR, filename), active_tab, taxonomy, visible_categories)
+    import shutil
     if os.path.exists(os.path.join(WORKSPACE_DIR, "guides")):
-        import shutil
         shutil.copyfile(os.path.join(WORKSPACE_DIR, "guides.html"), os.path.join(WORKSPACE_DIR, "guides", "index.html"))
+    # Standalone tool pages are served from both /<slug>.html and /<slug>/index.html
+    for tool_slug in ("kick-tracker", "contraction-timer"):
+        tool_src = os.path.join(WORKSPACE_DIR, f"{tool_slug}.html")
+        if os.path.exists(tool_src):
+            os.makedirs(os.path.join(WORKSPACE_DIR, tool_slug), exist_ok=True)
+            shutil.copyfile(tool_src, os.path.join(WORKSPACE_DIR, tool_slug, "index.html"))
     print("Updated core landing pages with new header mega-menu and footer topics.")
 
     # 6. Update Sitemaps (sitemap.xml index -> sitemaps/pages-1.xml, guides-1.xml, articles-1.xml)

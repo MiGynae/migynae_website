@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<title>Try the Contraction Timer | MiGynae App</title>
+<style>
+  :root{
+    --mauve:#6f4b8e; --mauve-bg:#f3ecfa; --line:#e7dcf2; --ink:#423a4a; --muted:#8c829a;
+    --maroon:#8a4a46; --coral:#e07a86; --coral-l:#f0a9b2; --coral-bg:#fdeef0;
+    --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#e3d7f0;font-family:var(--sans);color:var(--ink);display:flex;justify-content:center;padding:24px 12px;-webkit-font-smoothing:antialiased;}
+  .phone{width:390px;max-width:100%;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(90,60,120,.22);position:relative;min-height:720px;}
+  .screen{display:none;}
+  .screen.on{display:block;animation:fade .35s ease;}
+  .intro.on,.conv.on{display:flex;flex-direction:column;justify-content:center;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .logo-badge{width:56px;height:56px;border-radius:50%;background:#fff;padding:4px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 6px rgba(90,60,120,.18);}
+  .logo-badge img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+
+  .intro{background:linear-gradient(160deg,#7a52a0,#9a6bbd 55%,#c479a9);color:#fff;padding:26px 22px 28px;text-align:center;min-height:720px;}
+  .pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin:0 auto 16px;}
+  .intro h1{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.2;margin-bottom:12px;}
+  .intro h1 em{font-style:normal;color:#ffd9ec;}
+  .intro p{font-size:13.5px;color:#f1e6f6;line-height:1.6;max-width:300px;margin:0 auto 22px;}
+  .btn{display:block;width:100%;border:none;cursor:pointer;font-family:var(--sans);font-size:15px;font-weight:700;padding:15px;border-radius:14px;background:#fff;color:var(--mauve);box-shadow:0 6px 18px rgba(0,0,0,.18);}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);box-shadow:none;margin-top:10px;font-size:13px;font-weight:600;padding:12px;text-decoration:none}
+  .intro .hint{font-size:11px;color:#e7d6ef;margin-top:14px;}
+
+  .topbar{background:var(--mauve);color:#fff;padding:10px 16px;font-size:12px;display:flex;align-items:center;gap:8px;}
+  .topbar .b{margin-left:auto;background:rgba(255,255,255,.2);border:none;color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer;}
+  .preview{position:relative;background:#000;}
+  .preview>img{width:100%;display:block;}
+  .hot{position:absolute;bottom:0;left:40%;width:20%;height:9%;cursor:pointer;background:transparent;}
+  .hot .ring{position:absolute;inset:8% 15%;border:3px solid var(--coral);border-radius:14px;animation:pulse 1.3s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,122,134,.55)}70%{box-shadow:0 0 0 12px rgba(224,122,134,0)}100%{box-shadow:0 0 0 0 rgba(224,122,134,0)}}
+  .ptr{position:absolute;bottom:11%;left:50%;transform:translateX(-50%);background:var(--mauve);color:#fff;font-size:12px;font-weight:600;padding:8px 13px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:bob 1.1s infinite;}
+  .ptr::after{content:"";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--mauve);border-bottom:0;}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+
+  /* CONTRACTION TRACKER */
+  .ct{background:#fff;min-height:720px;padding-bottom:16px;}
+  .ct-head{display:flex;align-items:center;padding:16px 18px 6px;}
+  .ct-head .bk{color:var(--maroon);font-size:20px;cursor:pointer;width:24px;}
+  .ct-head .ttl{flex:1;text-align:center;font-size:17px;font-weight:600;color:#333;}
+  .ct-head .ic{color:#888;font-size:16px;width:24px;text-align:right;}
+  .prog{padding:8px 18px 0;font-size:11px;letter-spacing:.8px;color:var(--coral);font-weight:700;text-transform:uppercase;display:none;}
+  .prog.on{display:block;}
+  .stats{display:none;padding:14px 18px 2px;}
+  .stats.on{display:flex;}
+  .stats .it{flex:1;}
+  .stats .n{font-size:22px;font-weight:300;color:#333;}
+  .stats .s{font-size:10.5px;color:#999;line-height:1.3;margin-top:2px;}
+  .bars{display:none;align-items:flex-end;gap:5px;height:70px;padding:10px 18px 0;}
+  .bars.on{display:flex;}
+  .bar{flex:1;background:var(--coral-l);border-radius:3px 3px 0 0;min-height:4px;}
+  .timerwrap{display:none;justify-content:center;padding:14px 0 6px;}
+  .timerwrap.on{display:flex;}
+  .tcirc{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--maroon) 0deg,#f3e4e4 0deg);display:flex;align-items:center;justify-content:center;}
+  .tcirc .tin{width:124px;height:124px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .tcirc .lab{font-size:10px;letter-spacing:1px;color:#999;text-transform:uppercase;}
+  .tcirc .big{font-size:34px;font-weight:300;color:var(--maroon);}
+  .mainbtn{margin:14px 18px 4px;padding:17px;border-radius:30px;text-align:center;font-size:16px;font-weight:600;background:var(--maroon);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 6px 16px rgba(138,74,70,.3);}
+  .mainbtn .sq{width:13px;height:13px;border-radius:3px;background:#fff;display:none;}
+  .mainbtn.rec .sq{display:inline-block;}
+  .discard{text-align:center;color:#999;font-size:13px;padding:8px;cursor:pointer;display:none;}
+  .discard.on{display:block;}
+  .hint2{text-align:center;font-size:12px;color:var(--maroon);background:var(--coral-bg);margin:4px 18px 8px;padding:10px;border-radius:10px;}
+  .rowh{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 6px;}
+  .rowh .l{font-size:15px;font-weight:600;color:#333;}
+  .rowh .r{font-size:12.5px;color:var(--coral);}
+  .list{margin:0 18px;border:1px solid #f0eaf0;border-radius:14px;overflow:hidden;min-height:60px;}
+  .li{padding:12px 14px;border-top:1px solid #f4eef4;}
+  .li:first-child{border-top:none;}
+  .li .t{font-size:14px;color:#333;}
+  .li .m{font-size:12px;color:#999;margin-top:3px;}
+  .li .m .tag{display:inline-block;background:var(--coral-bg);color:var(--coral);padding:2px 8px;border-radius:12px;margin-left:6px;}
+  .empty{padding:22px 14px;text-align:center;color:#bbb;font-size:12.5px;}
+  .pattern-cta{display:none;margin:14px 18px 2px;background:linear-gradient(135deg,#7a52a0,#b06aa0);color:#fff;border-radius:14px;padding:15px 16px;text-align:center;cursor:pointer;box-shadow:0 6px 16px rgba(110,75,142,.3);}
+  .pattern-cta.on{display:block;}
+  .pattern-cta .t1{font-size:14.5px;font-weight:700;}
+  .pattern-cta .t2{font-size:11.5px;opacity:.9;margin-top:2px;}
+  .ct-note{text-align:center;font-size:11px;color:#aaa;padding:10px 24px 0;line-height:1.5;}
+
+  .ov{position:absolute;inset:0;background:rgba(40,30,50,.55);display:none;align-items:center;justify-content:center;padding:26px;z-index:5;}
+  .ov.on{display:flex;animation:fade .3s;}
+  .pop{background:#fff;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);}
+  .pop .ck{width:58px;height:58px;border-radius:50%;background:var(--mauve-bg);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 14px;}
+  .pop h3{font-size:19px;font-weight:700;color:#333;margin-bottom:10px;}
+  .pop p{font-size:12.5px;color:#666;line-height:1.6;margin-bottom:10px;}
+  .pop .cont{margin-top:6px;background:var(--maroon);color:#fff;border:none;cursor:pointer;font-size:15px;font-weight:600;padding:14px;border-radius:30px;width:100%;}
+
+  .conv{background:linear-gradient(170deg,#fff 0%,#f3ecfa 100%);padding:28px 22px 26px;text-align:center;min-height:720px;}
+  .conv .tada{font-size:34px;}
+  .conv h2{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--mauve);margin:8px 0 8px;line-height:1.25;}
+  .conv p{font-size:13px;color:var(--muted);line-height:1.6;max-width:300px;margin:0 auto 16px;}
+  .rate{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 auto 18px;max-width:320px;}
+  .rate .it{flex:1;padding:0 4px;}
+  .rate .n{font-size:17px;font-weight:700;color:var(--mauve);}
+  .rate .s{font-size:9.5px;color:var(--muted);}
+  .rate .dv{width:1px;align-self:stretch;background:var(--line);}
+  .stores{display:flex;gap:10px;}
+  .store{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;background:var(--mauve);color:#fff;text-decoration:none;padding:13px 10px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(110,75,142,.3);}
+  .store small{display:block;font-size:8.5px;font-weight:500;opacity:.85;}
+  .store .ico{font-size:16px;}
+  .store.alt{background:#fff;color:var(--mauve);border:1.5px solid var(--mauve);box-shadow:none;}
+  .conv .replay{margin-top:14px;background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;}
+  .conv .disc{font-size:10px;color:var(--muted);line-height:1.6;margin-top:16px;}
+  .foot{text-align:center;font-size:10px;color:#b3a7c3;padding:10px 0 2px;}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- 0 INTRO -->
+  <section class="screen on intro" id="s0">
+    <div>
+      <div class="logo-badge"><img src="/images/demo/migynae-logo.webp" alt="MiGynae App logo" width="48" height="48"></div>
+      <div class="pill">Free Contraction Timer</div>
+      <h1>Is it really labour? <em>Time it and find out</em></h1>
+      <p>Try the MiGynae Contraction Timer right here - tap Start when a contraction begins, End when it passes.</p>
+      <button class="btn" onclick="go('s1')">▶  Try it now</button>
+      <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener">Download the app now</a>
+      <div class="hint">A quick preview - no sign-up needed</div>
+    </div>
+  </section>
+
+  <!-- 1 HOME -->
+  <section class="screen" id="s1">
+    <div class="topbar"><span>MiGynae</span><span style="opacity:.8">· preview</span><button class="b" onclick="go('s0')">✕ exit</button></div>
+    <div class="preview">
+      <img src="/images/demo/app-home-preview.webp" alt="MiGynae app home screen" width="440" height="956">
+      <div class="ptr">Tap “Trackers” to find the Contraction Timer</div>
+      <div class="hot" onclick="go('s2')"><div class="ring"></div></div>
+    </div>
+  </section>
+
+  <!-- 2 CONTRACTION TRACKER -->
+  <section class="screen ct" id="s2">
+    <div class="ct-head"><span class="bk" onclick="go('s1')">‹</span><span class="ttl">Contraction Counter</span><span class="ic">ⓘ ⋮</span></div>
+    <div class="prog" id="prog">In progress</div>
+    <div class="bars" id="bars"></div>
+    <div class="stats" id="stats">
+      <div class="it"><div class="n" id="avgd">0:00</div><div class="s">Avg duration</div></div>
+      <div class="it"><div class="n" id="cnt">0</div><div class="s">Contractions</div></div>
+      <div class="it"><div class="n" id="avgf">--</div><div class="s">Avg frequency</div></div>
+    </div>
+    <div class="timerwrap" id="twrap">
+      <div class="tcirc" id="tcirc"><div class="tin"><div class="lab">Timing</div><div class="big" id="tbig">0:00</div></div></div>
+    </div>
+    <div class="mainbtn" id="mbtn" onclick="toggle()"><span class="sq"></span><span id="mtxt">Start Contraction</span></div>
+    <div class="discard" id="disc" onclick="discard()">✕ Discard</div>
+    <div class="hint2" id="hint2">👆 Tap “Start” when a contraction begins. Tap “End” when it passes. Do it a couple of times.</div>
+    <div class="pattern-cta" id="pcta" onclick="showLock()">
+      <div class="t1">📲 What does my pattern mean?</div>
+      <div class="t2">See if it's time to go to the hospital</div>
+    </div>
+    <div class="rowh"><span class="l">This hour</span><span class="r">View all history</span></div>
+    <div class="list" id="list"><div class="empty">Your timed contractions will appear here.</div></div>
+    <div class="ct-note">This timer is just a guide to help you track. Every labour is unique.</div>
+  </section>
+
+  <!-- POPUP -->
+  <div class="ov" id="ov"><div class="pop">
+    <div class="ck">🔒</div>
+    <h3 id="poph">Your pattern is ready</h3>
+    <p id="popmsg">You've timed your contractions.</p>
+    <p><b>Is this real labour? Is it time to go in?</b> See what your pattern means - length, frequency and the 5-1-1 alert - in the MiGynae App.</p>
+    <button class="cont" onclick="go('s3')">See what it means in the app  →</button>
+  </div></div>
+
+  <!-- 3 CONVERT -->
+  <section class="screen conv" id="s3">
+    <div>
+      <div class="tada">🎉</div>
+      <h2>Your result is waiting in the app</h2>
+      <p>Open the MiGynae App to see if your contractions mean labour - with the 5-1-1 alert, full history and your pattern over time. Free.</p>
+      <div class="rate">
+        <div class="it"><div class="n">4.6★</div><div class="s">735 reviews</div></div>
+        <div class="dv"></div>
+        <div class="it"><div class="n">10K+</div><div class="s">downloads</div></div>
+        <div class="dv"></div>
+        <div class="it"><div class="n">Free</div><div class="s">Android &amp; iOS</div></div>
+      </div>
+      <div class="stores">
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener"><span class="ico">▶</span><span><small>GET IT ON</small>Play Store</span></a>
+        <a class="store alt" href="https://apps.apple.com/in/app/migynae/id6748379521" target="_blank" rel="noopener"><span class="ico"></span><span><small>DOWNLOAD ON</small>App Store</span></a>
+      </div>
+      <button class="replay" onclick="reset()">↻ Try the demo again</button>
+      <div class="disc">Preview for general wellbeing. This timer is a guide and does not replace your doctor's advice. If contractions are strong, regular, or your waters break, contact your doctor or go in.</div>
+    </div>
+    <div class="foot">© 2026 MiGynae · migynae.com</div>
+  </section>
+
+</div>
+
+<script>
+  var running=false, cStart=0, timer=null, list=[], prevStart=0;
+  function go(id){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});
+    var ov=document.getElementById('ov'); if(ov) ov.classList.remove('on');
+    document.getElementById(id).classList.add('on');
+  }
+  function fmt(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+  function clock(d){return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}
+  function tick(){
+    var e=Date.now()-cStart;
+    document.getElementById('tbig').textContent=fmt(e);
+    var deg=Math.min(e/120000,1)*360; // 2 min ring
+    document.getElementById('tcirc').style.background='conic-gradient(var(--maroon) '+deg+'deg,#f3e4e4 '+deg+'deg)';
+  }
+  function toggle(){
+    var b=document.getElementById('mbtn'), t=document.getElementById('mtxt');
+    if(!running){
+      running=true; cStart=Date.now();
+      b.classList.add('rec'); t.textContent='End Contraction';
+      document.getElementById('twrap').classList.add('on');
+      document.getElementById('prog').classList.add('on');
+      document.getElementById('disc').classList.add('on');
+      document.getElementById('tbig').textContent='0:00';
+      timer=setInterval(tick,200);
+    } else {
+      running=false; clearInterval(timer);
+      var dur=Date.now()-cStart;
+      var gap = prevStart? (cStart-prevStart):null;
+      list.unshift({start:new Date(cStart), end:new Date(), dur:dur, gap:gap});
+      prevStart=cStart;
+      b.classList.remove('rec'); t.textContent='Start Contraction';
+      document.getElementById('twrap').classList.remove('on');
+      document.getElementById('prog').classList.remove('on');
+      render();
+    }
+  }
+  function discard(){
+    if(running){running=false;clearInterval(timer);}
+    document.getElementById('mbtn').classList.remove('rec');
+    document.getElementById('mtxt').textContent='Start Contraction';
+    document.getElementById('twrap').classList.remove('on');
+    document.getElementById('prog').classList.remove('on');
+    document.getElementById('disc').classList.remove('on');
+  }
+  function render(){
+    var L=document.getElementById('list');
+    if(!list.length){L.innerHTML='<div class="empty">Your timed contractions will appear here.</div>';return;}
+    var html='';
+    list.forEach(function(c){
+      var gap=c.gap? 'every '+fmt(c.gap):'First in run';
+      html+='<div class="li"><div class="t">'+clock(c.start)+' – '+clock(c.end)+'</div>'+
+            '<div class="m">'+gap+' <span class="tag">'+fmt(c.dur)+' long</span></div></div>';
+    });
+    L.innerHTML=html;
+    // stats
+    var durs=list.map(function(c){return c.dur;});
+    var avgd=durs.reduce(function(a,b){return a+b;},0)/durs.length;
+    document.getElementById('avgd').textContent=fmt(avgd);
+    document.getElementById('cnt').textContent=list.length;
+    var gaps=list.filter(function(c){return c.gap;}).map(function(c){return c.gap;});
+    document.getElementById('avgf').textContent=gaps.length? fmt(gaps.reduce(function(a,b){return a+b;},0)/gaps.length):'--';
+    document.getElementById('stats').classList.add('on');
+    // bars (oldest left)
+    var B=document.getElementById('bars'); B.innerHTML='';
+    var maxd=Math.max.apply(null,durs.concat([1]));
+    list.slice().reverse().forEach(function(c){
+      var bar=document.createElement('div'); bar.className='bar';
+      bar.style.height=(14+ (c.dur/maxd)*56)+'px'; B.appendChild(bar);
+    });
+    B.classList.add('on');
+    document.getElementById('hint2').style.display='none';
+    if(list.length>=2){ document.getElementById('pcta').classList.add('on'); }
+  }
+  function showLock(){
+    document.getElementById('popmsg').textContent='You timed '+list.length+' contractions. Your pattern is ready.';
+    document.getElementById('ov').classList.add('on');
+  }
+  function reset(){
+    running=false; if(timer)clearInterval(timer); list=[]; prevStart=0;
+    document.getElementById('mbtn').classList.remove('rec');
+    document.getElementById('mtxt').textContent='Start Contraction';
+    document.getElementById('twrap').classList.remove('on');
+    document.getElementById('prog').classList.remove('on');
+    document.getElementById('disc').classList.remove('on');
+    document.getElementById('stats').classList.remove('on');
+    document.getElementById('bars').classList.remove('on');
+    document.getElementById('pcta').classList.remove('on');
+    document.getElementById('hint2').style.display='block';
+    render(); go('s0');
+  }
+</script>
+</body>
+</html>
