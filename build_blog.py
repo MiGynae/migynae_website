@@ -831,6 +831,9 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
     meta_desc = post.get("metaDescription") or post["excerpt"]
     if len(meta_desc) > 155:
         meta_desc = meta_desc[:152] + "..."
+    meta_keywords = post.get("metaKeywords", "").strip()
+    meta_keywords_tag = f'\n    <meta name="keywords" content="{escape_html(meta_keywords)}">' if meta_keywords else ""
+    seo_comment_block = f"\n    <!--\n{post['seoComment'].strip()}\n    -->" if post.get("seoComment") else ""
     image_alt = post.get("imageAlt") or post["title"]
 
     post_lang = post.get("lang", "en")
@@ -889,6 +892,8 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
             }
         }
     }
+    if meta_keywords:
+        article_schema["keywords"] = meta_keywords
 
     faq_schema_script = ""
     if post.get("faqs"):
@@ -942,7 +947,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
     <title>{escape_html(meta_title)}</title>
-    <meta name="description" content="{escape_html(meta_desc)}">
+    <meta name="description" content="{escape_html(meta_desc)}">{meta_keywords_tag}{seo_comment_block}
     <link rel="canonical" href="{canonical_url}">
 {hreflang_tags}
     <meta property="og:type" content="article">
