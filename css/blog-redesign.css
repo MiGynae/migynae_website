@@ -733,3 +733,27 @@
         grid-template-columns: 1fr !important;
     }
 }
+
+/* Header "Tools" dropdown. Kept in sync with the same block at the end of blog-redesign.css
+   (pages that do not load blog-redesign.css link this file instead). */
+.nav-tools{position:relative;list-style:none;}
+.nav-tools-trigger{background:none;border:0;padding:0;margin:0;font:inherit;font-size:15px;font-weight:500;color:var(--text-dark,#2c3e50);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:color .3s ease;}
+.nav-tools-trigger::after{content:'';width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease;}
+.nav-tools-trigger:hover,.nav-tools-trigger:focus-visible{color:var(--primary-color,#CF3476);}
+.nav-tools-menu{list-style:none;margin:0;padding:0;}
+.nav-tools-menu li{list-style:none;}
+.nav-tools-menu a::after{display:none;}
+@media (min-width:769px){
+  .nav-tools-menu{position:absolute;top:100%;right:0;min-width:210px;padding:8px;background:#fff;border:1px solid #f1f3f4;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.12);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s;z-index:1000;pointer-events:none;}
+  .nav-tools-menu::before{content:'';position:absolute;top:-12px;left:0;right:0;height:12px;}
+  .nav-tools:hover .nav-tools-menu,.nav-tools:focus-within .nav-tools-menu{opacity:1;visibility:visible;transform:none;pointer-events:auto;}
+  .nav-tools:hover .nav-tools-trigger::after,.nav-tools:focus-within .nav-tools-trigger::after{transform:rotate(225deg) translate(-1px,-1px);}
+  .nav-tools-menu a{display:block;padding:9px 12px;border-radius:8px;white-space:nowrap;}
+  .nav-tools-menu a:hover,.nav-tools-menu a:focus-visible{background:#fff5f8;color:var(--primary-color,#CF3476);}
+}
+@media (max-width:768px){
+  .nav-tools-trigger{cursor:default;pointer-events:none;padding:12px 0 2px 4px;}
+  .nav-tools-trigger::after{display:none;}
+  .nav-tools-menu{padding:6px 0 0 14px;}
+  .nav-tools-menu li{padding:6px 0;}
+}

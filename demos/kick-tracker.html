@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<title>Try the Kick Tracker | MiGynae App</title>
+<style>
+  :root{
+    --mauve:#6f4b8e; --lilac:#b48ad0; --mauve-bg:#f3ecfa; --line:#e7dcf2;
+    --ink:#423a4a; --muted:#8c829a; --coral:#e07a86; --coral-d:#d4616f; --coral-bg:#fdeef0;
+    --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#e3d7f0;font-family:var(--sans);color:var(--ink);display:flex;justify-content:center;padding:24px 12px;-webkit-font-smoothing:antialiased;}
+  .phone{width:390px;max-width:100%;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(90,60,120,.22);position:relative;min-height:720px;}
+  .screen{display:none;}
+  .screen.on{display:block;animation:fade .35s ease;}
+  .intro.on,.conv.on{display:flex;flex-direction:column;justify-content:center;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .logo-badge{width:56px;height:56px;border-radius:50%;background:#fff;padding:4px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 6px rgba(90,60,120,.18);}
+  .logo-badge img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+
+  /* INTRO */
+  .intro{background:linear-gradient(160deg,#7a52a0,#9a6bbd 55%,#c479a9);color:#fff;padding:26px 22px 28px;text-align:center;min-height:720px;}
+  .pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin:0 auto 16px;}
+  .intro h1{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.2;margin-bottom:12px;}
+  .intro h1 em{font-style:normal;color:#ffd9ec;}
+  .intro p{font-size:13.5px;color:#f1e6f6;line-height:1.6;max-width:300px;margin:0 auto 22px;}
+  .btn{display:block;width:100%;border:none;cursor:pointer;font-family:var(--sans);font-size:15px;font-weight:700;padding:15px;border-radius:14px;background:#fff;color:var(--mauve);box-shadow:0 6px 18px rgba(0,0,0,.18);}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);box-shadow:none;margin-top:10px;font-size:13px;font-weight:600;padding:12px;}
+  .intro .hint{font-size:11px;color:#e7d6ef;margin-top:14px;}
+
+  /* PHONE PREVIEW (home screenshot) */
+  .preview{position:relative;background:#000;}
+  .preview>img{width:100%;display:block;}
+  .topbar{background:var(--mauve);color:#fff;padding:10px 16px;font-size:12px;display:flex;align-items:center;gap:8px;}
+  .topbar .b{margin-left:auto;background:rgba(255,255,255,.2);border:none;color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer;}
+  /* trackers hotspot: bottom nav, 3rd of 5 -> center */
+  .hot{position:absolute;bottom:0;left:40%;width:20%;height:9%;cursor:pointer;background:transparent;}
+  .hot .ring{position:absolute;inset:8% 15%;border:3px solid var(--coral);border-radius:14px;animation:pulse 1.3s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,122,134,.55)}70%{box-shadow:0 0 0 12px rgba(224,122,134,0)}100%{box-shadow:0 0 0 0 rgba(224,122,134,0)}}
+  .ptr{position:absolute;bottom:11%;left:50%;transform:translateX(-50%);background:var(--mauve);color:#fff;font-size:12px;font-weight:600;padding:8px 13px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:bob 1.1s infinite;}
+  .ptr::after{content:"";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--mauve);border-bottom:0;}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+
+  /* KICK TRACKER (recreated, functional) */
+  .kt{background:#fff;min-height:720px;}
+  .kt-head{display:flex;align-items:center;padding:16px 18px 6px;}
+  .kt-head .bk{color:var(--coral);font-size:20px;cursor:pointer;width:24px;}
+  .kt-head .ttl{flex:1;text-align:center;font-size:17px;font-weight:600;color:#333;}
+  .kt-head .ic{color:#888;font-size:16px;width:24px;text-align:right;}
+  .tabs{display:flex;gap:8px;padding:10px 16px 4px;}
+  .tabx{flex:1;text-align:center;font-size:13px;font-weight:600;padding:10px;border-radius:12px;}
+  .tabx.a{background:#fff;color:#333;box-shadow:0 1px 5px rgba(0,0,0,.1);}
+  .tabx.b{background:#f0eef2;color:#999;}
+  .stime{padding:16px 18px 4px;}
+  .stime .lab{font-size:11px;letter-spacing:1px;color:#999;text-transform:uppercase;display:flex;justify-content:space-between;}
+  .stime .clk{font-size:34px;font-weight:300;color:#cfc9d4;letter-spacing:1px;margin-top:4px;}
+  .stime .clk.run{color:#333;}
+  .stime .st{font-size:13px;color:var(--coral);}
+  .stime hr{border:none;border-top:1px solid #eee;margin-top:6px;}
+  .circwrap{display:flex;justify-content:center;padding:26px 0 10px;}
+  .circ{width:210px;height:210px;border-radius:50%;background:conic-gradient(var(--coral) 0deg,#eee 0deg);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .08s;user-select:none;}
+  .circ:active{transform:scale(.97);}
+  .circ .in{width:172px;height:172px;border-radius:50%;background:var(--coral-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+  .circ .feet{font-size:26px;}
+  .circ .big{font-size:60px;font-weight:300;color:var(--coral);line-height:1;}
+  .circ .of{font-size:13px;color:#999;margin-top:2px;}
+  .circ .tap{font-size:14px;color:var(--coral);font-weight:600;margin-top:4px;}
+  .circ .sub{font-size:12px;color:#999;margin-top:2px;}
+  .savebtn{margin:14px 18px 6px;padding:15px;border-radius:30px;text-align:center;font-size:15px;font-weight:600;background:#efecf1;color:#aaa;}
+  .savebtn.on{background:var(--coral);color:#fff;cursor:pointer;}
+  .kt-note{text-align:center;font-size:11.5px;color:#999;padding:2px 24px;}
+  .kt-tip{margin:12px 18px;background:var(--coral-bg);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--coral-d);font-weight:600;text-align:center;}
+
+  /* SUCCESS POPUP */
+  .ov{position:absolute;inset:0;background:rgba(40,30,50,.55);display:none;align-items:center;justify-content:center;padding:26px;z-index:5;}
+  .ov.on{display:flex;animation:fade .3s;}
+  .pop{background:#fff;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);}
+  .pop .ck{width:58px;height:58px;border-radius:50%;background:#e4f3e9;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 14px;}
+  .pop .ck.lock{background:var(--mauve-bg);}
+  .pop h3{font-size:19px;font-weight:700;color:#333;margin-bottom:10px;}
+  .pop p{font-size:12.5px;color:#666;line-height:1.6;margin-bottom:10px;}
+  .pop .cont{margin-top:6px;background:var(--coral);color:#fff;border:none;cursor:pointer;font-size:15px;font-weight:600;padding:14px;border-radius:30px;width:100%;}
+
+  /* CONVERT */
+  .conv{background:linear-gradient(170deg,#fff 0%,#f3ecfa 100%);padding:28px 22px 26px;text-align:center;min-height:720px;}
+  .conv .tada{font-size:34px;}
+  .conv h2{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--mauve);margin:8px 0 8px;line-height:1.25;}
+  .conv p{font-size:13px;color:var(--muted);line-height:1.6;max-width:300px;margin:0 auto 16px;}
+  .rate{display:flex;align-items:center;justify-content:center;gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 auto 18px;max-width:320px;}
+  .rate .it{flex:1;padding:0 4px;}
+  .rate .n{font-size:17px;font-weight:700;color:var(--mauve);}
+  .rate .s{font-size:9.5px;color:var(--muted);letter-spacing:.2px;}
+  .rate .dv{width:1px;align-self:stretch;background:var(--line);}
+  .stores{display:flex;gap:10px;}
+  .store{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;background:var(--mauve);color:#fff;text-decoration:none;padding:13px 10px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(110,75,142,.3);}
+  .store small{display:block;font-size:8.5px;font-weight:500;opacity:.85;}
+  .store .ico{font-size:16px;}
+  .store.alt{background:#fff;color:var(--mauve);border:1.5px solid var(--mauve);box-shadow:none;}
+  .conv .replay{margin-top:14px;background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;}
+  .conv .disc{font-size:10px;color:var(--muted);line-height:1.6;margin-top:16px;}
+  .foot{text-align:center;font-size:10px;color:#b3a7c3;padding:10px 0 2px;}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- 0: INTRO -->
+  <section class="screen on intro" id="s0">
+    <div>
+      <div class="logo-badge"><img src="/images/demo/migynae-logo.webp" alt="MiGynae App logo" width="48" height="48"></div>
+      <div class="pill">Free Kick Tracker</div>
+      <h1>Every kick is your baby saying <em>I'm okay</em></h1>
+      <p>Try the MiGynae Kick Tracker right here - tap along and see how it works in 20 seconds.</p>
+      <button class="btn" onclick="go('s1')">▶  Try it now</button>
+      <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener" style="text-decoration:none">Download the app now</a>
+      <div class="hint">A quick preview - no sign-up needed</div>
+    </div>
+  </section>
+
+  <!-- 1: HOME PREVIEW -->
+  <section class="screen" id="s1">
+    <div class="topbar"><span>MiGynae</span><span style="opacity:.8">· preview</span><button class="b" onclick="go('s0')">✕ exit</button></div>
+    <div class="preview">
+      <img src="/images/demo/app-home-preview.webp" alt="MiGynae app home screen" width="440" height="956">
+      <div class="ptr">Tap “Trackers” to find the Kick Tracker</div>
+      <div class="hot" onclick="go('s2')"><div class="ring"></div></div>
+    </div>
+  </section>
+
+  <!-- 2: KICK TRACKER -->
+  <section class="screen kt" id="s2">
+    <div class="kt-head"><span class="bk" onclick="go('s1')">‹</span><span class="ttl">Kick Counter</span><span class="ic">▣ ⓘ</span></div>
+    <div class="tabs"><div class="tabx a">Tracker</div><div class="tabx b">History</div></div>
+    <div class="stime">
+      <div class="lab"><span>Session time</span><span id="lim" style="visibility:hidden">2h limit</span></div>
+      <div class="clk" id="clk">00<span style="font-size:18px">h</span> 00<span style="font-size:18px">m</span> 00<span style="font-size:18px">s</span></div>
+      <div class="st" id="state">not started</div>
+      <hr>
+    </div>
+    <div class="circwrap">
+      <div class="circ" id="circ" onclick="kick()">
+        <div class="in" id="cin">
+          <div class="feet">👣</div>
+          <div class="tap">Tap for each kick</div>
+          <div class="sub">The first tap starts the session</div>
+        </div>
+      </div>
+    </div>
+    <div class="savebtn" id="save">Save session</div>
+    <div class="kt-note">Count 10 kicks. This is a preview of the real tracker.</div>
+    <div class="kt-tip">💜 Get comfy, lie on your left side, and tap each time baby moves.</div>
+  </section>
+
+  <!-- SUCCESS POPUP -->
+  <div class="ov" id="ov">
+    <div class="pop">
+      <div class="ck lock">🔒</div>
+      <h3>You've logged 10 kicks 🎉</h3>
+      <p id="popmsg">You logged 10 movements. Your count is ready.</p>
+      <p><b>Want to know what this means for your baby?</b> See your result - whether it's reassuring or you should call your doctor - in the MiGynae App.</p>
+      <button class="cont" onclick="go('s3')">See my result in the app  →</button>
+    </div>
+  </div>
+
+  <!-- 3: CONVERT -->
+  <section class="screen conv" id="s3">
+    <div>
+      <div class="tada">🎉</div>
+      <h2>Your result is waiting in the app</h2>
+      <p>Open the MiGynae App to see if your baby's movements are reassuring - and save this session, get reminders, and track your baby's pattern over time. Free.</p>
+      <div class="rate">
+        <div class="it"><div class="n">4.6★</div><div class="s">735 reviews</div></div>
+        <div class="dv"></div>
+        <div class="it"><div class="n">10K+</div><div class="s">downloads</div></div>
+        <div class="dv"></div>
+        <div class="it"><div class="n">Free</div><div class="s">Android &amp; iOS</div></div>
+      </div>
+      <div class="stores">
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener"><span class="ico">▶</span><span><small>GET IT ON</small>Play Store</span></a>
+        <a class="store alt" href="https://apps.apple.com/in/app/migynae/id6748379521" target="_blank" rel="noopener"><span class="ico"></span><span><small>DOWNLOAD ON</small>App Store</span></a>
+      </div>
+      <button class="replay" onclick="reset()">↻ Try the demo again</button>
+      <div class="disc">Preview for general wellbeing. The kick tracker supports but does not replace your doctor's advice. If movements drop or feel reduced, contact your doctor right away.</div>
+    </div>
+    <div class="foot">© 2026 MiGynae · migynae.com</div>
+  </section>
+
+</div>
+
+<script>
+  var cur='s0', n=0, t0=0, timer=null;
+  function go(id){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});
+    var ov=document.getElementById('ov'); if(ov) ov.classList.remove('on');
+    document.getElementById(id).classList.add('on');
+    cur=id;
+    if(id!=='s2'){ } // keep state
+  }
+  function tick(){
+    var e=Math.floor((Date.now()-t0)/1000);
+    var h=String(Math.floor(e/3600)).padStart(2,'0');
+    var m=String(Math.floor(e%3600/60)).padStart(2,'0');
+    var s=String(e%60).padStart(2,'0');
+    document.getElementById('clk').innerHTML=h+'<span style="font-size:18px">h</span> '+m+'<span style="font-size:18px">m</span> '+s+'<span style="font-size:18px">s</span>';
+    window._el=e;
+  }
+  function kick(){
+    if(n>=10) return;
+    if(n===0){ t0=Date.now(); timer=setInterval(tick,250); document.getElementById('clk').classList.add('run'); document.getElementById('state').textContent='running'; document.getElementById('lim').style.visibility='visible'; }
+    n++;
+    var deg=n/10*360;
+    document.getElementById('circ').style.background='conic-gradient(var(--coral) '+deg+'deg,#eee '+deg+'deg)';
+    document.getElementById('cin').innerHTML='<div class="big">'+n+'</div><div class="of">of 10 kicks</div><div class="tap">Tap for each kick</div>';
+    var sv=document.getElementById('save');
+    sv.classList.add('on'); sv.textContent='Save '+n+' kicks to History';
+    sv.onclick=finish;
+    if(n>=10){ setTimeout(finish,450); }
+  }
+  function finish(){
+    if(timer){clearInterval(timer);}
+    var e=window._el||0; var txt=e<60? e+'s' : Math.floor(e/60)+'m '+(e%60)+'s';
+    document.getElementById('popmsg').textContent='You logged '+n+' movements in '+txt+'. Your count is ready.';
+    document.getElementById('ov').classList.add('on');
+  }
+  function reset(){
+    n=0; if(timer)clearInterval(timer); window._el=0;
+    document.getElementById('circ').style.background='conic-gradient(var(--coral) 0deg,#eee 0deg)';
+    document.getElementById('cin').innerHTML='<div class="feet">👣</div><div class="tap">Tap for each kick</div><div class="sub">The first tap starts the session</div>';
+    document.getElementById('clk').classList.remove('run');
+    document.getElementById('clk').innerHTML='00<span style="font-size:18px">h</span> 00<span style="font-size:18px">m</span> 00<span style="font-size:18px">s</span>';
+    document.getElementById('state').textContent='not started';
+    document.getElementById('lim').style.visibility='hidden';
+    var sv=document.getElementById('save'); sv.classList.remove('on'); sv.textContent='Save session'; sv.onclick=null;
+    document.getElementById('ov').classList.remove('on');
+    go('s0');
+  }
+</script>
+</body>
+</html>

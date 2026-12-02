@@ -116,6 +116,9 @@
         .feat-card.accent .feat-card-icon { background: rgba(255,255,255,.2); }
         .feat-card-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; }
         .feat-card-desc { font-size: 0.9rem; color: var(--fp-text-muted); line-height: 1.6; }
+        .feat-try { display: inline-block; margin-top: 12px; font-size: 0.88rem; font-weight: 700; color: var(--primary-color, #CF3476); text-decoration: none; }
+        .feat-try:hover { text-decoration: underline; }
+        .feat-card.accent .feat-try { color: #fff; }
         .feat-kw {
             display: inline-block; margin-top: 14px;
             background: rgba(207,52,118,.1); color: var(--fp-pink);
@@ -328,6 +331,13 @@
 </div>
                 </li>
                 <li><a href="/guides">Guides</a></li>
+                <li class="nav-tools">
+                    <button type="button" class="nav-tools-trigger" aria-haspopup="true">Tools</button>
+                    <ul class="nav-tools-menu">
+                        <li><a href="/kick-tracker">Kick Tracker</a></li>
+                        <li><a href="/contraction-timer">Contraction Timer</a></li>
+                    </ul>
+                </li>
             </ul>
             <div class="mobile-menu" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
                 <span></span>
@@ -371,12 +381,14 @@
                         <div class="feat-card-title">Baby Kick &amp; Movement Tracker</div>
                         <div class="feat-card-desc">Count baby kicks in real time, set daily movement goals, and spot patterns. Never miss a moment of your baby's activity in the third trimester.</div>
                         <span class="feat-kw">baby kick tracker app</span>
+                        <a class="feat-try" href="/kick-tracker">Try it free &rarr;</a>
                     </div>
                     <div class="feat-card">
                         <div class="feat-card-icon">&#9203;</div>
                         <div class="feat-card-title">Contraction Timer</div>
                         <div class="feat-card-desc">Accurately time your contractions during labor. Tap to start, tap to stop. Know instantly when contractions are close enough to head to the hospital.</div>
                         <span class="feat-kw">contraction tracker app</span>
+                        <a class="feat-try" href="/contraction-timer">Try it free &rarr;</a>
                     </div>
                     <div class="feat-card">
                         <div class="feat-card-icon">&#9878;</div>
@@ -536,6 +548,7 @@
                         <div class="tool-info">
                             <h3>Baby Kick &amp; Movement Tracker</h3>
                             <p>Log baby movements with a single tap. Our <strong>baby kick tracker app</strong> counts daily kicks and alerts you if movement drops below your usual pattern — a key safety signal in the third trimester.</p>
+                            <a class="feat-try" href="/kick-tracker">Try the kick tracker free &rarr;</a>
                         </div>
                     </div>
                     <div class="tool-row">
@@ -543,6 +556,7 @@
                         <div class="tool-info">
                             <h3>Contraction Timer</h3>
                             <p>The <strong>contraction tracker app</strong> records duration and frequency automatically. A colour-coded guide tells you when to call your doctor, when to head to the hospital, and when to stay home.</p>
+                            <a class="feat-try" href="/contraction-timer">Try the contraction timer free &rarr;</a>
                         </div>
                     </div>
                     <div class="tool-row">
@@ -660,6 +674,11 @@
   <a href="/blog/periods-and-cycle">Periods &amp; Cycle</a>
   <a href="/blog/womens-health">Women&#39;s Health</a>
 </div>
+                <div class="footer-section">
+                    <h4>Free Tools</h4>
+                    <a href="/kick-tracker">Kick Tracker</a>
+                    <a href="/contraction-timer">Contraction Timer</a>
+                </div>
                 <div class="footer-section">
                     <h4>Download</h4>
                     <a href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener">Android App</a>
