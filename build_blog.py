@@ -833,6 +833,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
         meta_desc = meta_desc[:152] + "..."
     meta_keywords = post.get("metaKeywords", "").strip()
     meta_keywords_tag = f'\n    <meta name="keywords" content="{escape_html(meta_keywords)}">' if meta_keywords else ""
+    seo_comment_block = f"\n    <!--\n{post['seoComment'].strip()}\n    -->" if post.get("seoComment") else ""
     image_alt = post.get("imageAlt") or post["title"]
 
     post_lang = post.get("lang", "en")
@@ -891,6 +892,8 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
             }
         }
     }
+    if meta_keywords:
+        article_schema["keywords"] = meta_keywords
 
     faq_schema_script = ""
     if post.get("faqs"):
@@ -944,7 +947,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
     <title>{escape_html(meta_title)}</title>
-    <meta name="description" content="{escape_html(meta_desc)}">{meta_keywords_tag}
+    <meta name="description" content="{escape_html(meta_desc)}">{meta_keywords_tag}{seo_comment_block}
     <link rel="canonical" href="{canonical_url}">
 {hreflang_tags}
     <meta property="og:type" content="article">
@@ -1114,10 +1117,10 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
 
 def render_guide_page(post, category, subcategory, taxonomy, visible_categories, all_posts, guides_meta):
     """
-    Renders a migrated guide page at /blog/<slug>.
-    Preserves the original page's body content (custom styles, full HTML, schemas)
-    but adds the new canonical URL, og:url, breadcrumbs, category badge, and
-    "More in Category" block using the shared nav/footer.
+    Renders a migrated guide page at /blog/<slug> with full featured banner,
+    H1 heading, medical reviewer badge, scoped guide widget & typography CSS,
+    complete on-page SEO tags, BlogPosting + FAQPage schemas, hreflang tags,
+    breadcrumbs, and "More in Category" + App CTA blocks.
     """
     post_id = post["id"]
     cat_slug = category["slug"]
@@ -1146,46 +1149,115 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
     app_cta_html = build_app_cta_html()
 
     canonical_url = f"{SITE_URL}{get_post_url(post)}"
-    img_url = f"{SITE_URL}/{post['image']}" if not post["image"].startswith("http") else post["image"]
+    img_url = f"{SITE_URL}/{post['image'].lstrip('/')}" if not post["image"].startswith("http") else post["image"]
 
-    meta_desc = post["excerpt"]
+    meta_title = post.get("metaTitle") or f"{post['title']} | MiGynae"
+    meta_desc = post.get("metaDescription") or post["excerpt"]
     if len(meta_desc) > 155:
         meta_desc = meta_desc[:152] + "..."
+    meta_keywords = post.get("metaKeywords", "").strip()
+    meta_keywords_tag = f'\n    <meta name="keywords" content="{escape_html(meta_keywords)}">' if meta_keywords else ""
+    seo_comment_block = f"\n    <!--\n{post['seoComment'].strip()}\n    -->" if post.get("seoComment") else ""
+    image_alt = post.get("imageAlt") or post["title"]
 
-    # Guide-specific metadata (custom styles + original schemas with updated URLs)
+    post_lang = post.get("lang", "en")
+    lang_attr = f'lang="{post_lang}"' + (' dir="ltr"' if post_lang == "hi" else '')
+
+    hreflang_tags = ""
+    if post.get("hreflang_hi"):
+        hi_url = f"{SITE_URL}{post['hreflang_hi']}"
+        en_url = canonical_url
+        hreflang_tags = f"""\n    <link rel="alternate" hreflang="en" href="{en_url}">
+    <link rel="alternate" hreflang="hi" href="{hi_url}">
+    <link rel="alternate" hreflang="x-default" href="{en_url}">"""
+
+    lang_toggle_html = ""
+    if post.get("hreflang_hi"):
+        lang_toggle_html = f"""            <div class="lang-switch-bar" style="margin: 14px 0 20px; padding: 10px 16px; background: #fff5f7; border: 1px solid #fecdd3; border-radius: 10px; display: inline-flex; align-items: center; gap: 10px; font-size: 14.5px;">
+                <span>🌐 This article is also available in Hindi.</span>
+                <a href="{post['hreflang_hi']}" style="color: #cf3476; font-weight: 600; text-decoration: underline;">हिन्दी में पढ़ें →</a>
+            </div>"""
+
+    # BlogPosting schema
+    article_schema = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "inLanguage": post_lang,
+        "headline": meta_title,
+        "description": meta_desc,
+        "image": img_url,
+        "datePublished": post.get("date", "2026-09-15"),
+        "dateModified": post.get("date", "2026-12-02"),
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": canonical_url
+        },
+        "author": {
+            "@type": "Physician",
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)")
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "MiGynae",
+            "url": SITE_URL,
+            "logo": {
+                "@type": "ImageObject",
+                "url": f"{SITE_URL}/favicon-180.png"
+            }
+        }
+    }
+    if meta_keywords:
+        article_schema["keywords"] = meta_keywords
+
+    faq_schema_script = ""
+    if post.get("faqs"):
+        faq_schema = {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "inLanguage": post_lang,
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": q["question"],
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": q["answer"]
+                    }
+                }
+                for q in post["faqs"]
+            ]
+        }
+        faq_schema_script = f"""\n    <script type="application/ld+json">
+{json.dumps(faq_schema, indent=4)}
+    </script>"""
+
+    # Guide-specific metadata (custom styles + original schemas if populated)
     meta = guides_meta.get(post_id, {})
     custom_styles = meta.get("custom_styles", "")
     custom_schemas = meta.get("custom_schemas", [])
 
-    # Build extra schema tags (original schemas, URL-updated)
     extra_schema_tags = ""
     for schema in custom_schemas:
-        # Update canonical url/id fields in schema
-        if isinstance(schema, dict):
-            schema_str = json.dumps(schema, indent=4)
-        else:
-            schema_str = json.dumps(schema, indent=4)
+        schema_str = json.dumps(schema, indent=4)
         extra_schema_tags += f'\n    <script type="application/ld+json">\n{schema_str}\n    </script>'
 
     custom_style_tag = f"\n    <style>\n{custom_styles}\n    </style>" if custom_styles else ""
 
-    # Category badge + date line
     date_str = format_date(post.get("date", ""))
     read_time = escape_html(post.get("readTime", "8 min read"))
 
-    # More in category section
     more_section = ""
     if related_cards:
         more_section = f"""
-        <section class="more-in-category-section" style="margin: 40px auto; max-width: 1120px; padding: 0 20px;">
-            <h2 class="more-in-category-title">More in {escape_html(category["name"])}</h2>
-            <div class="articles-grid">
-                {"".join(related_cards)}
-            </div>
-        </section>"""
+            <section class="more-in-category-section">
+                <h2 class="more-in-category-title">More in {escape_html(category["name"])}</h2>
+                <div class="articles-grid">
+                    {"".join(related_cards)}
+                </div>
+            </section>"""
 
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html {lang_attr}>
 <head>
     <base href="/">
     <meta charset="UTF-8">
@@ -1213,24 +1285,889 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
-    <title>{escape_html(post["title"])} | MiGynae</title>
-    <meta name="description" content="{escape_html(meta_desc)}">
-    <link rel="canonical" href="{canonical_url}">
+    <title>{escape_html(meta_title)}</title>
+    <meta name="description" content="{escape_html(meta_desc)}">{meta_keywords_tag}{seo_comment_block}
+    <link rel="canonical" href="{canonical_url}">{hreflang_tags}
     <meta property="og:type" content="article">
     <meta property="og:url" content="{canonical_url}">
-    <meta property="og:title" content="{escape_html(post["title"])} | MiGynae">
+    <meta property="og:title" content="{escape_html(meta_title)}">
     <meta property="og:description" content="{escape_html(meta_desc)}">
     <meta property="og:image" content="{img_url}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{escape_html(post["title"])} | MiGynae">
+    <meta name="twitter:title" content="{escape_html(meta_title)}">
     <meta name="twitter:description" content="{escape_html(meta_desc)}">
     <script type="application/ld+json">
 {breadcrumbs_json_ld}
-    </script>{extra_schema_tags}{custom_style_tag}
+    </script>
+    <script type="application/ld+json">
+{json.dumps(article_schema, indent=4)}
+    </script>{faq_schema_script}{extra_schema_tags}
     <link rel="stylesheet" href="css/index.min.css">
     <link rel="stylesheet" href="css/landing.min.css">
     <link rel="stylesheet" href="css/blog-redesign.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .post-content-wrap {{
+            max-width: 820px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px 20px 60px;
+        }}
+        .post-title {{
+            font-size: 2.35rem;
+            font-weight: 800;
+            color: #2c3e50;
+            line-height: 1.25;
+            margin: 16px 0 20px;
+        }}
+        .post-banner {{
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            margin: 20px 0 30px;
+            background: #f8f9fa;
+            display: block;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }}
+        /* ---- Scoped Guide Body Typography & Spacing ---- */
+        .guide-body {{
+            --g-primary: #cf3476;
+            --g-primary-dark: #7b4f9e;
+            --g-primary-light: #fff5f7;
+            --g-text-dark: #1f2937;
+            --g-text-body: #374151;
+            --g-text-muted: #6b7280;
+            --g-green: #16a34a;
+            --g-green-dark: #166534;
+            --g-green-light: #f0fdf4;
+            --g-red: #dc2626;
+            --g-red-light: #fef2f2;
+            --g-amber: #d97706;
+            --g-amber-light: #fffbeb;
+            font-size: 1.07rem;
+            line-height: 1.8;
+            color: var(--g-text-body);
+            margin-top: 24px;
+        }}
+        .guide-body p {{
+            margin: 0 0 18px;
+            line-height: 1.8;
+            color: var(--g-text-body);
+        }}
+        .guide-body p:last-child {{
+            margin-bottom: 0;
+        }}
+        .guide-body a {{
+            color: var(--g-primary);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }}
+        .guide-body a:hover {{
+            color: #9f1239;
+        }}
+        .guide-body h2 {{
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--g-text-dark);
+            margin: 36px 0 16px;
+            line-height: 1.3;
+        }}
+        .guide-body h3 {{
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 24px 0 12px;
+            line-height: 1.35;
+        }}
+        .guide-body ul, .guide-body ol {{
+            margin: 0 0 20px;
+            padding-left: 24px;
+        }}
+        .guide-body li {{
+            margin-bottom: 10px;
+            line-height: 1.75;
+        }}
+        .guide-body .article-body {{
+            margin-top: 12px;
+        }}
+        .guide-body .article-body h2 {{
+            font-size: 1.65rem;
+            color: #1f2937;
+            margin: 36px 0 14px;
+        }}
+        .guide-body .article-body p {{
+            margin-bottom: 18px;
+        }}
+        .guide-body .highlight {{
+            color: var(--g-primary-dark);
+            font-weight: 600;
+        }}
+
+        /* ---- Intro Callout Card ---- */
+        .guide-body .intro-card {{
+            background: #fff5f7;
+            border: 1px solid #fecdd3;
+            border-left: 4px solid var(--g-primary);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 0 0 28px;
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: #374151;
+        }}
+        .guide-body .intro-card strong {{
+            color: #9f1239;
+            font-weight: 700;
+        }}
+
+        /* ---- Numbered Section Cards ---- */
+        .guide-body .section {{
+            margin: 30px 0;
+            border-radius: 16px;
+            border: 1px solid #f1e6ef;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+            background: #ffffff;
+        }}
+        .guide-body .section-header {{
+            background: linear-gradient(135deg, #cf3476 0%, #8b5cf6 100%);
+            color: #ffffff;
+            padding: 16px 22px;
+            margin: 0;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }}
+        .guide-body .section-number {{
+            background: rgba(255, 255, 255, 0.24);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 15px;
+            flex-shrink: 0;
+        }}
+        .guide-body .section-header h2 {{
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.3;
+        }}
+        .guide-body .section-body {{
+            padding: 24px 24px;
+            background: #ffffff;
+        }}
+        .guide-body .section-body > p {{
+            margin-bottom: 16px;
+        }}
+        .guide-body .section-body > p:last-child {{
+            margin-bottom: 0;
+        }}
+
+        /* ---- Inner Cards & Two-Column Grid ---- */
+        .guide-body .card {{
+            background: #fdf8fa;
+            border: 1px solid #f5dde8;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 16px 0;
+        }}
+        .guide-body .card:first-child {{
+            margin-top: 0;
+        }}
+        .guide-body .card:last-child {{
+            margin-bottom: 0;
+        }}
+        .guide-body .card-title {{
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--g-primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }}
+        .guide-body .card p {{
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }}
+        .guide-body .card p:last-child {{
+            margin-bottom: 0;
+        }}
+        .guide-body .card.ok {{
+            background: var(--g-green-light);
+            border-color: #bbf7d0;
+        }}
+        .guide-body .card.ok .card-title {{
+            color: var(--g-green-dark);
+        }}
+        .guide-body .card.no {{
+            background: var(--g-red-light);
+            border-color: #fecaca;
+        }}
+        .guide-body .card.no .card-title {{
+            color: var(--g-red);
+        }}
+        .guide-body .card.warn-soft {{
+            background: var(--g-amber-light);
+            border-color: #fde68a;
+        }}
+        .guide-body .card.warn-soft .card-title {{
+            color: #b45309;
+        }}
+        .guide-body .two-col {{
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }}
+        .guide-body .two-col > .card {{
+            margin: 0;
+        }}
+
+        /* ---- Custom Lists ---- */
+        .guide-body ul.check-list,
+        .guide-body ul.cross-list,
+        .guide-body ul.dot-list,
+        .guide-body ul.privacy-list {{
+            list-style: none;
+            padding-left: 0;
+            margin: 8px 0 14px;
+        }}
+        .guide-body ul.check-list li,
+        .guide-body ul.cross-list li,
+        .guide-body ul.privacy-list li {{
+            padding: 6px 0 6px 26px;
+            position: relative;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }}
+        .guide-body ul.check-list li::before,
+        .guide-body ul.privacy-list li::before {{
+            content: "\\2713";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            color: var(--g-green);
+            font-weight: 800;
+        }}
+        .guide-body ul.cross-list li::before {{
+            content: "\\2715";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            color: var(--g-red);
+            font-weight: 800;
+        }}
+        .guide-body ul.dot-list li {{
+            padding: 6px 0 6px 20px;
+            position: relative;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }}
+        .guide-body ul.dot-list li::before {{
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 16px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--g-primary);
+        }}
+        .guide-body ul.dot-list li b {{
+            color: #1f2937;
+        }}
+
+        /* ---- Numbered Tips & Doctor Questions ---- */
+        .guide-body .tip {{
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-top: 1px solid #f1f5f9;
+        }}
+        .guide-body .tip:first-of-type {{
+            border-top: none;
+            padding-top: 4px;
+        }}
+        .guide-body .tip .n {{
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #cf3476, #8b5cf6);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }}
+        .guide-body .tip .tip-body strong {{
+            display: block;
+            font-size: 1.03rem;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }}
+        .guide-body .tip .tip-body span {{
+            font-size: 0.98rem;
+            color: #4b5563;
+            line-height: 1.65;
+        }}
+        .guide-body ol.q-list {{
+            list-style: none;
+            counter-reset: q;
+            padding-left: 0;
+            margin: 8px 0 12px;
+        }}
+        .guide-body ol.q-list li {{
+            position: relative;
+            padding: 10px 0 10px 38px;
+            border-top: 1px solid #f1f5f9;
+            margin-bottom: 0;
+        }}
+        .guide-body ol.q-list li:first-child {{
+            border-top: none;
+        }}
+        .guide-body ol.q-list li::before {{
+            counter-increment: q;
+            content: counter(q);
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #fce7f3;
+            color: #9d174d;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }}
+
+        /* ---- Myths vs Facts ---- */
+        .guide-body .mf-item {{
+            padding: 14px 0;
+            border-top: 1px solid #f1f5f9;
+        }}
+        .guide-body .mf-item:first-child {{
+            border-top: none;
+            padding-top: 4px;
+        }}
+        .guide-body .mf-line {{
+            font-size: 1rem;
+            line-height: 1.65;
+        }}
+        .guide-body .mf-line + .mf-line {{
+            margin-top: 8px;
+        }}
+        .guide-body .mf-tag {{
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 2px 9px;
+            border-radius: 12px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }}
+        .guide-body .mf-tag.myth {{
+            background: #fee2e2;
+            color: #b91c1c;
+        }}
+        .guide-body .mf-tag.fact {{
+            background: #dcfce7;
+            color: #166534;
+        }}
+
+        /* ---- Callout Boxes: Warning, Danger, Reassure, Goal, Quote ---- */
+        .guide-body .warning-box {{
+            background: var(--g-amber-light);
+            border: 1px solid #fde68a;
+            border-left: 4px solid var(--g-amber);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin: 18px 0;
+        }}
+        .guide-body .warning-box .warning-title {{
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.02rem;
+        }}
+        .guide-body .warning-box ul {{
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }}
+        .guide-body .warning-box li {{
+            padding: 4px 0 4px 18px;
+            position: relative;
+            margin-bottom: 4px;
+        }}
+        .guide-body .warning-box li::before {{
+            content: "\\2022";
+            position: absolute;
+            left: 2px;
+            color: var(--g-amber);
+            font-weight: 800;
+        }}
+        .guide-body .danger-box {{
+            background: var(--g-red-light);
+            border: 1px solid #fecaca;
+            border-left: 4px solid var(--g-red);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin: 18px 0;
+        }}
+        .guide-body .danger-box .danger-title {{
+            font-weight: 700;
+            color: #991b1b;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.02rem;
+        }}
+        .guide-body .reassure {{
+            background: var(--g-green-light);
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 18px 0;
+        }}
+        .guide-body .reassure .r-title {{
+            font-weight: 700;
+            color: var(--g-green-dark);
+            margin-bottom: 6px;
+        }}
+        .guide-body .goal-box {{
+            background: #f5f3ff;
+            border: 1px solid #ddd6fe;
+            border-left: 4px solid #7c3aed;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-size: 1rem;
+        }}
+        .guide-body .goal-box strong {{
+            color: #5b21b6;
+        }}
+        .guide-body .note-quote {{
+            background: linear-gradient(135deg, #fff5f7, #ffffff);
+            border: 1px solid #fecdd3;
+            border-left: 4px solid var(--g-primary);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 22px 0;
+            font-style: italic;
+            font-size: 1.03rem;
+        }}
+
+        /* ---- Chips & Timelines ---- */
+        .guide-body .chips {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0 6px;
+        }}
+        .guide-body .chip {{
+            background: #fdf2f8;
+            border: 1px solid #fbcfe8;
+            color: #9d174d;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 20px;
+        }}
+        .guide-body .timeline {{
+            position: relative;
+            margin: 12px 0 8px 6px;
+        }}
+        .guide-body .timeline::before {{
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 8px;
+            bottom: 10px;
+            width: 2px;
+            background: #fbcfe8;
+        }}
+        .guide-body .tl-node {{
+            position: relative;
+            padding: 0 0 18px 28px;
+        }}
+        .guide-body .tl-node:last-child {{
+            padding-bottom: 0;
+        }}
+        .guide-body .tl-node::before {{
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--g-primary);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 2px #fbcfe8;
+        }}
+        .guide-body .tl-1 {{
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }}
+        .guide-body .tl-2 {{
+            font-size: 0.96rem;
+            color: #4b5563;
+            line-height: 1.65;
+        }}
+
+        /* ---- Week Blocks, Exercises, Routines, Q&A Items, Care Tables ---- */
+        .guide-body .week-block {{
+            border: 1px solid #e9d5ff;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 16px 0;
+            background: #ffffff;
+        }}
+        .guide-body .week-block-header {{
+            background: #faf5ff;
+            padding: 12px 18px;
+            border-bottom: 1px solid #e9d5ff;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-weight: 700;
+            color: #6b21a8;
+        }}
+        .guide-body .week-focus {{
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: #f3e8ff;
+            color: #7e22ce;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }}
+        .guide-body .week-block-body {{
+            padding: 16px 18px;
+        }}
+        .guide-body .exercise-item {{
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }}
+        .guide-body .exercise-item:last-child {{
+            border-bottom: none;
+            padding-bottom: 0;
+        }}
+        .guide-body .exercise-icon {{
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #fdf2f8;
+            color: var(--g-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 16px;
+        }}
+        .guide-body .exercise-text strong {{
+            display: block;
+            color: #1f2937;
+            margin-bottom: 3px;
+        }}
+        .guide-body .exercise-text span {{
+            color: #4b5563;
+            font-size: 0.96rem;
+            line-height: 1.6;
+        }}
+        .guide-body .routine-row {{
+            display: flex;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }}
+        .guide-body .routine-row:last-child {{
+            border-bottom: none;
+        }}
+        .guide-body .routine-time {{
+            min-width: 110px;
+            font-weight: 700;
+            color: var(--g-primary-dark);
+            font-size: 0.95rem;
+        }}
+        .guide-body .routine-text {{
+            flex: 1;
+            color: #374151;
+            font-size: 0.98rem;
+        }}
+        .guide-body .qa-item {{
+            position: relative;
+            padding: 12px 16px 12px 36px;
+            background: #fdf8fa;
+            border: 1px solid #f5dde8;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #1f2937;
+        }}
+        .guide-body .qa-item::before {{
+            content: "?";
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--g-primary);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }}
+        .guide-body .care-table-wrap {{
+            overflow-x: auto;
+            margin: 18px 0;
+        }}
+        .guide-body table.care-table {{
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.96rem;
+            border: 1px solid #f3d5de;
+            border-radius: 10px;
+            overflow: hidden;
+        }}
+        .guide-body table.care-table th,
+        .guide-body table.care-table td {{
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #f1f5f9;
+            line-height: 1.6;
+        }}
+        .guide-body table.care-table thead th {{
+            background: #fff1f2;
+            color: #881337;
+            font-weight: 700;
+            border-bottom: 2px solid #fecdd3;
+        }}
+        .guide-body table.care-table tbody th {{
+            background: #fdf8f9;
+            font-weight: 700;
+            color: #1f2937;
+        }}
+        .guide-body table.care-table ul {{
+            margin: 0;
+            padding-left: 18px;
+        }}
+        .guide-body table.care-table li {{
+            margin-bottom: 6px;
+        }}
+
+        /* ---- Inline & Box CTA Widgets ---- */
+        .guide-body .cta-inline {{
+            background: linear-gradient(135deg, #fff5f7 0%, #fef2f4 100%);
+            border: 1px solid #fecdd3;
+            border-left: 4px solid var(--g-primary);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin: 28px 0;
+        }}
+        .guide-body .cta-inline blockquote,
+        .guide-body .cta-inline p {{
+            font-style: italic;
+            color: #881337;
+            font-size: 1.04rem;
+            font-weight: 600;
+            margin: 0 0 14px;
+        }}
+        .guide-body .cta-box,
+        .guide-body .cta-section {{
+            background: linear-gradient(135deg, #fff5f7 0%, #fce7f3 100%);
+            border: 1px solid #fbcfe8;
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            margin: 34px 0 24px;
+        }}
+        .guide-body .cta-section::before {{
+            display: none;
+        }}
+        .guide-body .cta-box h3,
+        .guide-body .cta-section h3 {{
+            margin: 0 0 10px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #881337;
+        }}
+        .guide-body .cta-box p,
+        .guide-body .cta-section p {{
+            color: #4b5563;
+            font-size: 1rem;
+            max-width: 560px;
+            margin: 0 auto 20px;
+        }}
+        .guide-body .dl-row,
+        .guide-body .cta-buttons {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: flex-start;
+            align-items: center;
+        }}
+        .guide-body .cta-box .dl-row,
+        .guide-body .cta-section .cta-buttons {{
+            justify-content: center;
+        }}
+        .guide-body a.dl-btn,
+        .guide-body a.cta-btn {{
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }}
+        .guide-body a.dl-btn:hover,
+        .guide-body a.cta-btn:hover {{
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }}
+        .guide-body .dl-btn-android,
+        .guide-body .cta-btn-android {{
+            background: #111827;
+            color: #ffffff;
+        }}
+        .guide-body .dl-btn-ios,
+        .guide-body .cta-btn-ios {{
+            background: var(--g-primary);
+            color: #ffffff;
+        }}
+
+        /* ---- Interactive FAQ Accordions ---- */
+        .guide-body .faq-block {{
+            margin: 36px 0 24px;
+            padding-top: 24px;
+            border-top: 2px solid #fce7e7;
+        }}
+        .guide-body .faq-block h2 {{
+            margin-top: 0;
+            margin-bottom: 18px;
+        }}
+        .guide-body .faq-block details {{
+            margin-bottom: 12px;
+            border: 1px solid #f1f3f4;
+            border-radius: 10px;
+            padding: 14px 18px;
+            background: #ffffff;
+        }}
+        .guide-body .faq-block summary {{
+            font-weight: 600;
+            cursor: pointer;
+            color: #2c3e50;
+            font-size: 15.5px;
+            line-height: 1.5;
+        }}
+        .guide-body .faq-block details[open] summary {{
+            color: var(--g-primary);
+        }}
+        .guide-body .faq-block .faq-ans,
+        .guide-body .faq-block details p {{
+            margin: 12px 0 4px;
+            color: #4b5563;
+            font-size: 15px;
+            line-height: 1.75;
+        }}
+
+        /* ---- Related Reading Widget ---- */
+        .guide-body .related-reading {{
+            margin: 34px 0 24px;
+            padding: 24px;
+            background: #fdf5f5;
+            border-radius: 12px;
+            border-left: 4px solid #f27289;
+        }}
+        .guide-body .related-reading h3 {{
+            margin: 0 0 14px;
+            color: #2c3e50;
+            font-size: 1.25rem;
+        }}
+        .guide-body .related-reading ul {{
+            margin: 0;
+            padding-left: 20px;
+        }}
+        .guide-body .related-reading li {{
+            margin-bottom: 8px;
+        }}
+        .guide-body .related-reading li:last-child {{
+            margin-bottom: 0;
+        }}
+        .guide-body .related-reading a {{
+            color: #cf3476;
+            font-weight: 600;
+            text-decoration: none;
+        }}
+        .guide-body .related-reading a:hover {{
+            text-decoration: underline;
+        }}
+
+        /* ---- Medical Disclaimer ---- */
+        .guide-body .disclaimer {{
+            margin: 28px 0 12px;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            color: #64748b;
+            line-height: 1.65;
+        }}
+
+        @media (max-width: 700px) {{
+            .post-title {{
+                font-size: 1.8rem;
+            }}
+            .guide-body .two-col {{
+                grid-template-columns: 1fr;
+            }}
+            .guide-body .routine-row {{
+                flex-direction: column;
+                gap: 4px;
+            }}
+            .guide-body .section-body {{
+                padding: 18px 16px;
+            }}
+        }}
+    </style>{custom_style_tag}
 </head>
 <body class="blog-page">
 {header_html}
@@ -1238,21 +2175,33 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
     <main style="padding-top: 90px;">
         {breadcrumbs_html}
 
-        <div class="post-content-wrap" style="max-width: 820px; margin: 0 auto; padding: 20px 20px 40px;">
-            <div class="post-meta-top" style="margin-bottom: 16px;">
+        <article class="post-content-wrap">
+            <div class="post-meta-top">
                 <a href="/blog/{category["slug"]}" class="category-badge">{escape_html(category["name"])}</a>
                 <span style="font-size: 14px; color: #9ca3af; margin-left: 12px;">
                     <i class="far fa-calendar-alt"></i> {date_str} · <i class="far fa-clock"></i> {read_time}
                 </span>
             </div>
-        </div>
 
-        <div class="post-body" style="max-width: 820px; margin: 0 auto; padding: 0 20px 20px;">
-            {post.get("content", "")}
-        </div>
+{lang_toggle_html}
+
+            <h1 class="post-title">{escape_html(post["title"])}</h1>
+
+            <div class="medical-reviewer-banner">
+                <i class="fas fa-user-md"></i>
+                <span>Medically reviewed by {escape_html(post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)"))}</span>
+            </div>
+
+            <img src="/{post['image'].lstrip('/')}" alt="{escape_html(image_alt)}" class="post-banner" width="820" height="440">
+
+            <div class="post-body guide-body">
+                {post.get("content", "")}
+            </div>
 
 {more_section}
+
 {app_cta_html}
+        </article>
     </main>
 
 {footer_html}
@@ -1857,27 +2806,11 @@ def main():
         for s in c.get("subcategories", []):
             sub_map[(c["slug"], s["slug"])] = s
 
-    import shutil
     guide_count = 0
     article_count = 0
-    static_count = 0
-    rendered_post_ids = set()
     for p in posts:
         cat = categories_by_slug[p["category"]]
         sub = sub_map.get((p["category"], p.get("subcategory")))
-        rendered_post_ids.add(p["id"])
-
-        if p.get("format") == "static-html":
-            # Preserve bespoke static HTML body, only sync sitewide header/footer & dual copy
-            rel_path = p["urlPath"].lstrip("/") if p.get("urlPath") else f"blog/{p['id']}"
-            single_path = os.path.join(WORKSPACE_DIR, f"{rel_path}.html")
-            index_path = os.path.join(WORKSPACE_DIR, rel_path, "index.html")
-            update_legacy_post(single_path, taxonomy, visible_categories)
-            if os.path.exists(single_path):
-                os.makedirs(os.path.dirname(index_path), exist_ok=True)
-                shutil.copyfile(single_path, index_path)
-            static_count += 1
-            continue
 
         if p.get("format") == "guide" and p["id"] in GUIDE_SLUGS:
             # Migrated guide — use custom renderer
@@ -1904,18 +2837,20 @@ def main():
                 post_html
             )
 
-    print(f"Rendered {guide_count} guide pages, {article_count} article pages, and synced {static_count} standalone static pages ({guide_count + article_count + static_count} total).")
+    print(f"Rendered {guide_count} guide pages and {article_count} article pages ({guide_count + article_count} total).")
 
-    # 4. Update any remaining standalone legacy blog post pages not yet in blogs.json
+    # 4. Update Legacy Blog Post Pages (the 5 old blog posts not in taxonomy)
     legacy_files = [
-        f"{slug}.html" for slug in LEGACY_BLOG_POST_SLUGS
-        if slug not in rendered_post_ids
+        "9th-month-nutrition-guide.html",
+        "first-trimester-diet-guide.html",
+        "nausea-friendly-diet.html",
+        "pregnancy-101.html",
+        "pregnancy-exercises.html"
     ]
     for lf in legacy_files:
         lp_path = os.path.join(WORKSPACE_DIR, "blog", lf)
         update_legacy_post(lp_path, taxonomy, visible_categories)
-    if legacy_files:
-        print(f"Updated {len(legacy_files)} remaining legacy posts with new navigation.")
+    print("Updated legacy posts with new navigation.")
 
     # 5. Update Standalone Core Pages (Header & Footer)
     core_pages = [
