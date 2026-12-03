@@ -2806,11 +2806,27 @@ def main():
         for s in c.get("subcategories", []):
             sub_map[(c["slug"], s["slug"])] = s
 
+    import shutil
     guide_count = 0
     article_count = 0
+    static_count = 0
+    rendered_post_ids = set()
     for p in posts:
         cat = categories_by_slug[p["category"]]
         sub = sub_map.get((p["category"], p.get("subcategory")))
+        rendered_post_ids.add(p["id"])
+
+        if p.get("format") == "static-html":
+            # Preserve bespoke static HTML body, only sync sitewide header/footer & dual copy
+            rel_path = p["urlPath"].lstrip("/") if p.get("urlPath") else f"blog/{p['id']}"
+            single_path = os.path.join(WORKSPACE_DIR, f"{rel_path}.html")
+            index_path = os.path.join(WORKSPACE_DIR, rel_path, "index.html")
+            update_legacy_post(single_path, taxonomy, visible_categories)
+            if os.path.exists(single_path):
+                os.makedirs(os.path.dirname(index_path), exist_ok=True)
+                shutil.copyfile(single_path, index_path)
+            static_count += 1
+            continue
 
         if p.get("format") == "guide" and p["id"] in GUIDE_SLUGS:
             # Migrated guide — use custom renderer
@@ -2837,20 +2853,18 @@ def main():
                 post_html
             )
 
-    print(f"Rendered {guide_count} guide pages and {article_count} article pages ({guide_count + article_count} total).")
+    print(f"Rendered {guide_count} guide pages, {article_count} article pages, and synced {static_count} standalone static pages ({guide_count + article_count + static_count} total).")
 
-    # 4. Update Legacy Blog Post Pages (the 5 old blog posts not in taxonomy)
+    # 4. Update any remaining standalone legacy blog post pages not yet in blogs.json
     legacy_files = [
-        "9th-month-nutrition-guide.html",
-        "first-trimester-diet-guide.html",
-        "nausea-friendly-diet.html",
-        "pregnancy-101.html",
-        "pregnancy-exercises.html"
+        f"{slug}.html" for slug in LEGACY_BLOG_POST_SLUGS
+        if slug not in rendered_post_ids
     ]
     for lf in legacy_files:
         lp_path = os.path.join(WORKSPACE_DIR, "blog", lf)
         update_legacy_post(lp_path, taxonomy, visible_categories)
-    print("Updated legacy posts with new navigation.")
+    if legacy_files:
+        print(f"Updated {len(legacy_files)} remaining legacy posts with new navigation.")
 
     # 5. Update Standalone Core Pages (Header & Footer)
     core_pages = [
@@ -2917,8 +2931,22 @@ def main():
             write_dual_file(path_single, path_index, stub_content)
         print(f"Generated {len(redirects)} redirect stubs from redirects.json.")
 
+    # 8. Post-build Integrity Guard: prevent CSR Soft 404 or dual-route drift regressions
+    for p in posts:
+        rel_path = p["urlPath"].lstrip("/") if p.get("urlPath") else f"blog/{p['id']}"
+        single_path = os.path.join(WORKSPACE_DIR, f"{rel_path}.html")
+        index_path = os.path.join(WORKSPACE_DIR, rel_path, "index.html")
+        if not (os.path.isfile(single_path) and os.path.isfile(index_path)):
+            raise RuntimeError(f"BUILD INTEGRITY ERROR: Missing dual route for /{rel_path}")
+        with open(single_path, "r", encoding="utf-8") as f1, open(index_path, "r", encoding="utf-8") as f2:
+            c1, c2 = f1.read(), f2.read()
+        if c1 != c2:
+            raise RuntimeError(f"BUILD INTEGRITY ERROR: Dual-route mismatch between {single_path} and {index_path}")
+        if "Blog post not found" in c1 or "Unable to load blog post" in c1 or "fetch('/blogs.json')" in c1:
+            raise RuntimeError(f"BUILD INTEGRITY ERROR: Broken CSR Soft-404 template detected in {single_path}")
+
     print("\nMiGynae Blog Static Build Complete Successfully!")
-    print(f"  Posts rendered: {len(posts)} ({guide_count} guides + {article_count} articles)")
+    print(f"  Posts rendered: {len(posts)} ({guide_count} guides + {article_count} articles + {static_count} standalone static)")
     print(f"  Categories rendered: {len(taxonomy['categories'])} ({len(visible_categories)} visible, {len(empty_categories)} empty/hidden)")
     print(
         f"  Sitemaps: sitemap.xml (index) -> sitemaps/pages-1.xml ({sitemap_counts['pages']} URLs) "
