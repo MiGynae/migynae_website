@@ -180,6 +180,7 @@ def build_header_html(active_link, taxonomy, visible_categories, base_href="/"):
     hiw_active = ' class="active"' if active_link == 'how-it-works' else ''
     resources_active = ' class="active"' if active_link == 'resources' else ''
     guides_active = ' class="active"' if active_link == 'guides' else ''
+    tools_active = ' active' if active_link == 'tools' else ''
 
     return f"""    <header>
         <nav class="container">
@@ -200,8 +201,10 @@ def build_header_html(active_link, taxonomy, visible_categories, base_href="/"):
                 </li>
                 <li><a href="/guides"{guides_active}>Guides</a></li>
                 <li class="nav-tools">
-                    <button type="button" class="nav-tools-trigger" aria-haspopup="true">Tools</button>
+                    <button type="button" class="nav-tools-trigger{tools_active}" aria-haspopup="true">Tools</button>
                     <ul class="nav-tools-menu">
+                        <li><a href="/tools">All Free Tools</a></li>
+                        <li><a href="/ovulation-calculator">Ovulation Calculator</a></li>
                         <li><a href="/kick-tracker">Kick Tracker</a></li>
                         <li><a href="/contraction-timer">Contraction Timer</a></li>
                     </ul>
@@ -236,6 +239,8 @@ def build_footer_html(visible_categories):
                 {topics_html}
                 <div class="footer-section">
                     <h4>Free Tools</h4>
+                    <a href="/tools">All Free Tools</a>
+                    <a href="/ovulation-calculator">Ovulation Calculator</a>
                     <a href="/kick-tracker">Kick Tracker</a>
                     <a href="/contraction-timer">Contraction Timer</a>
                 </div>
@@ -2329,6 +2334,7 @@ SITEMAP_MAX_URLS_PER_FILE = 45000
 
 CORE_PAGE_DEFAULTS = [
     ("/", "weekly", "1.0"),
+    ("/tools", "weekly", "0.9"),
     ("/features", "monthly", "0.8"),
     ("/how-it-works", "monthly", "0.8"),
     ("/resources", "weekly", "0.8"),
@@ -2338,6 +2344,7 @@ CORE_PAGE_DEFAULTS = [
 ]
 
 GUIDE_PAGE_DEFAULTS = [
+    ("/ovulation-calculator", "monthly", "0.9"),
     ("/kick-tracker", "monthly", "0.9"),
     ("/contraction-timer", "monthly", "0.9"),
     ("/irregular-periods-pcos-india", "monthly", "0.8"),
@@ -2861,6 +2868,8 @@ def main():
         ("guides.html", "guides"),
         ("privacy-policy.html", ""),
         ("terms-of-service.html", ""),
+        ("tools.html", "tools"),
+        ("ovulation-calculator.html", "tools"),
         ("kick-tracker.html", "tools"),
         ("contraction-timer.html", "tools")
     ]
@@ -2870,7 +2879,7 @@ def main():
     if os.path.exists(os.path.join(WORKSPACE_DIR, "guides")):
         shutil.copyfile(os.path.join(WORKSPACE_DIR, "guides.html"), os.path.join(WORKSPACE_DIR, "guides", "index.html"))
     # Standalone tool pages are served from both /<slug>.html and /<slug>/index.html
-    for tool_slug in ("kick-tracker", "contraction-timer"):
+    for tool_slug in ("tools", "ovulation-calculator", "kick-tracker", "contraction-timer"):
         tool_src = os.path.join(WORKSPACE_DIR, f"{tool_slug}.html")
         if os.path.exists(tool_src):
             os.makedirs(os.path.join(WORKSPACE_DIR, tool_slug), exist_ok=True)
