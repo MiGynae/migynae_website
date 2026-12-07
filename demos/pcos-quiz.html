@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCOS / PCOD Quiz | MiGynae App</title>
+<!-- DEV: store links set to search; swap for exact listing URLs. Self-contained. Baby pink. -->
+<style>
+  :root{--pink:#f4a6c0;--pink-d:#d9638a;--pink-dd:#c24e78;--soft:#fdeaf1;--mid:#f9cfe0;--line:#f6dde8;--ink:#4a3540;--muted:#9a8591;
+    --serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Color Emoji',sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#f3d4e2;font-family:var(--sans);color:var(--ink);display:flex;justify-content:center;padding:24px 12px;-webkit-font-smoothing:antialiased;}
+  .phone{width:390px;max-width:100%;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(150,80,120,.22);position:relative;min-height:720px;}
+  .screen{display:none;} .screen.on{display:flex;flex-direction:column;animation:fade .3s ease;min-height:720px;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .logo-badge{width:58px;height:58px;border-radius:50%;background:#fff;padding:5px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 8px rgba(150,80,120,.2);}
+  .logo-badge img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+  .intro{background:linear-gradient(165deg,#f4a6c0,#f6c0d4 55%,#fbdbe6);color:#fff;padding:30px 24px;text-align:center;justify-content:center;}
+  .pill{display:inline-block;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.5);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin:0 auto 16px;color:#7d3356;}
+  .intro h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.18;margin-bottom:12px;color:#fff;text-shadow:0 1px 10px rgba(180,90,130,.25);}
+  .intro p{font-size:13.5px;color:#fff;opacity:.95;line-height:1.6;max-width:300px;margin:0 auto 24px;}
+  .btn{display:block;width:100%;border:none;cursor:pointer;font-family:var(--sans);font-size:16px;font-weight:700;padding:16px;border-radius:16px;background:#fff;color:var(--pink-dd);box-shadow:0 6px 18px rgba(0,0,0,.14);}
+  .intro .mini{font-size:11px;color:#fff;opacity:.9;margin-top:14px;}
+  .quiz{padding:20px 22px;}
+  .bar{height:7px;background:var(--mid);border-radius:10px;overflow:hidden;margin:6px 0 4px;}
+  .bar i{display:block;height:100%;background:var(--pink-d);width:0;transition:width .3s;}
+  .qn{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:20px;}
+  .qtop{display:flex;justify-content:space-between;align-items:flex-start;}
+  .back{background:none;border:none;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--pink-d);cursor:pointer;padding:0;}
+  .qtxt{font-family:var(--serif);font-size:23px;line-height:1.32;color:var(--ink);margin-bottom:24px;min-height:108px;}
+  .hint{font-family:var(--sans);font-size:13px;color:var(--muted);font-style:italic;margin-top:10px;}
+  .ans{display:flex;flex-direction:column;gap:11px;}
+  .a{background:var(--soft);border:2px solid transparent;border-radius:16px;padding:16px 18px;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:12px;transition:.12s;}
+  .a.sel{border-color:var(--pink-d);background:#fff;box-shadow:0 2px 12px rgba(217,99,138,.2);}
+  .a .e{font-size:20px;}
+  .res{padding:26px 22px;text-align:center;}
+  .rk{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--pink-d);font-weight:700;margin-bottom:14px;}
+  .gauge{width:200px;height:200px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;}
+  .gauge .in{width:164px;height:164px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .gauge .emo{font-size:38px;} .gauge .lv{font-size:20px;font-weight:800;margin-top:4px;line-height:1.15;padding:0 10px;}
+  .gauge .sc{font-size:12px;color:var(--muted);margin-top:4px;}
+  .rmsg{font-size:14px;color:var(--ink);line-height:1.6;margin:16px 4px 0;}
+  .disc{background:var(--soft);border-radius:14px;padding:15px 16px;margin:18px 0;font-size:12px;color:#8a5a70;line-height:1.6;text-align:left;}
+  .disc b{color:var(--pink-dd);}
+  .cta-h{font-family:var(--serif);font-size:18px;color:var(--pink-dd);font-weight:600;margin-bottom:4px;}
+  .cta-s{font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.5;}
+  .stores{display:flex;gap:10px;}
+  .store{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;background:var(--pink-d);color:#fff;text-decoration:none;padding:13px 10px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(217,99,138,.3);}
+  .store small{display:block;font-size:8.5px;font-weight:500;opacity:.85;} .store .ico{font-size:16px;}
+  .store.alt{background:#fff;color:var(--pink-d);border:1.5px solid var(--pink-d);box-shadow:none;}
+  .replay{margin-top:14px;background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;}
+  .foot{text-align:center;font-size:10px;color:#c3a7bb;padding:14px 0 2px;margin-top:auto;}
+</style></head>
+<body>
+<div class="phone">
+  <section class="screen on intro" id="s0">
+    <div class="logo-badge"><img src="data:image/jpeg;base64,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" alt="MiGynae App logo"></div>
+    <div class="pill">20-question check</div>
+    <h1>Could it be PCOS?</h1>
+    <p>PCOS/PCOD is common and often missed. Answer 20 quick questions about your body and cycle to see where you stand.</p>
+    <button class="btn" onclick="start()">Start the check  →</button>
+    <div class="mini">Private · nothing is saved</div>
+  </section>
+  <section class="screen quiz" id="sq">
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="qtop"><div class="qn" id="qn"></div><button class="back" id="back" type="button" onclick="back()">← Back</button></div>
+    <div class="qtxt" id="qtxt"></div>
+    <div class="ans" id="ans"></div>
+  </section>
+  <section class="screen res" id="sr">
+    <div class="rk">Your result</div>
+    <div class="gauge" id="gauge"><div class="in"><div class="emo" id="remo">💗</div><div class="lv" id="rlv"></div><div class="sc" id="rsc"></div></div></div>
+    <div class="rmsg" id="rmsg"></div>
+    <div class="disc"><b>Please remember:</b> this quiz is not a diagnosis. PCOS/PCOD is confirmed by a doctor using your history, an ultrasound and blood tests. If your score suggests it, book a visit with your gynaecologist for proper evaluation.</div>
+    <div class="cta-h">Take charge of your cycle</div>
+    <div class="cta-s">The MiGynae App has a free period &amp; PCOS tracker, plus diet and exercise plans made for PCOS. Track your symptoms and show your doctor a clear history.</div>
+    <div class="stores">
+      <a class="store" href="https://play.google.com/store/search?q=MiGynae%20Pregnancy%20%26%20Period&c=apps" target="_blank" rel="noopener"><span class="ico">▶</span><span><small>GET IT ON</small>Play Store</span></a>
+      <a class="store alt" href="https://apps.apple.com/search?term=MiGynae%20Pregnancy" target="_blank" rel="noopener"><span class="ico"></span><span><small>DOWNLOAD ON</small>App Store</span></a>
+    </div>
+    <button class="replay" onclick="start()">↻ Retake</button>
+    <div class="foot">© 2026 MiGynae · migynae.com</div>
+  </section>
+</div>
+<script>
+var Q=["Do your periods often come more than 35 days apart, or at unpredictable times?","Do you sometimes skip periods for two months or more?", "Do you have acne that keeps coming back, or started as an adult?", "Extra or coarse hair on your face, chin, chest or back?", "Noticing hair thinning or hair fall on your scalp?", "Weight gain \u2014 especially around the belly \u2014 that's hard to lose?", "Dark, velvety skin patches on your neck, underarms or groin?", "Do you get strong sugar or carb cravings?", "Feeling tired or low on energy a lot of the time?", "Hard to lose weight even with diet and exercise?", "Frequent mood swings, anxiety or low mood?", "Trying to conceive for over 6\u201312 months without success?", "Oily skin or oily scalp?", "Do you get small skin tags (neck/underarms)?", "Family history of PCOS, diabetes or irregular periods?", "Very heavy, or very scanty, periods?", "Frequent pelvic pain or bloating?", "Has a scan ever shown ovarian cysts / polycystic ovaries?", "Hard to predict your fertile days / ovulation?", "Poor sleep, snoring, or waking up unrefreshed?"];
+var HINTS={0:"Answer Yes if either is true."};
+var OPTS=[{e:"✅",t:"Yes",v:1},{e:"🤔",t:"Not sure",v:0.5},{e:"❌",t:"No",v:0}];
+var i=0,score=0,hist=[];
+function start(){i=0;score=0;hist=[];go('sq');render();}
+function back(){if(i>0){i--;score-=hist.pop();render();}}
+function render(){
+  document.getElementById('qn').textContent='Question '+(i+1)+' of '+Q.length;
+  document.getElementById('back').style.visibility=i>0?'visible':'hidden';
+  document.getElementById('qtxt').textContent=Q[i];
+  var h=document.createElement('div');h.className='hint';h.textContent=HINTS[i]||'';document.getElementById('qtxt').appendChild(h);
+  document.getElementById('barfill').style.width=(i/Q.length*100)+'%';
+  var a=document.getElementById('ans'); a.innerHTML='';
+  OPTS.forEach(function(o){var el=document.createElement('div');el.className='a';el.innerHTML='<span class="e">'+o.e+'</span>'+o.t;el.onclick=function(){el.classList.add('sel');score+=o.v;hist.push(o.v);setTimeout(next,150);};a.appendChild(el);});
+}
+function next(){i++;if(i<Q.length)render();else result();}
+function result(){
+  var pct=score/Q.length;
+  var emo,lv,msg,c1,c2;
+  if(pct>=0.5){emo='💗';lv='Strong signs of PCOS';msg='Many of your answers line up with PCOS/PCOD. This is worth a proper check - book a visit with your gynaecologist for an ultrasound and blood tests.';c1='#d9638a';c2='#f6c0d4';}
+  else if(pct>=0.25){emo='🤍';lv='Some signs — worth checking';msg='You have a few signs that can point to PCOS, but also have other causes. Keep tracking your cycle and symptoms, and mention these to your doctor.';c1='#f0a9c4';c2='#fbdbe6';}
+  else{emo='🌸';lv='Few signs right now';msg='Not many PCOS signs at the moment. If your periods become irregular or symptoms build up, re-check and see your doctor.';c1='#f6c6d9';c2='#fdeaf1';}
+  document.getElementById('remo').textContent=emo;
+  document.getElementById('rlv').textContent=lv; document.getElementById('rlv').style.color=c1;
+  document.getElementById('rsc').textContent=Math.round(score)+' of '+Q.length+' signs';
+  var deg=Math.round(pct*360);
+  document.getElementById('gauge').style.background='conic-gradient('+c1+' '+deg+'deg,'+c2+' '+deg+'deg)';
+  go('sr');
+}
+function go(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});document.getElementById(id).classList.add('on');}
+</script>
+</body></html>

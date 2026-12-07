@@ -207,6 +207,7 @@ def build_header_html(active_link, taxonomy, visible_categories, base_href="/"):
                         <li><a href="/ovulation-calculator">Ovulation Calculator</a></li>
                         <li><a href="/kick-tracker">Kick Tracker</a></li>
                         <li><a href="/contraction-timer">Contraction Timer</a></li>
+                        <li><a href="/pcos-quiz">PCOS Quiz</a></li>
                     </ul>
                 </li>
             </ul>
@@ -243,6 +244,7 @@ def build_footer_html(visible_categories):
                     <a href="/ovulation-calculator">Ovulation Calculator</a>
                     <a href="/kick-tracker">Kick Tracker</a>
                     <a href="/contraction-timer">Contraction Timer</a>
+                    <a href="/pcos-quiz">PCOS Quiz</a>
                 </div>
                 <div class="footer-section">
                     <h4>Download</h4>
@@ -2328,7 +2330,7 @@ SITEMAP_SKIP_DIRS = {
     ".git", ".github", "css", "images", "js", "sitemaps",
     "node_modules", ".well-known", "__pycache__",
 }
-SITEMAP_EXCLUDED_ROUTES = {"/404", "/blog-post"}
+SITEMAP_EXCLUDED_ROUTES = {"/404", "/blog-post", "/demos/pcos-quiz"}
 SITEMAP_GOOGLE_VERIFY_RE = re.compile(r"^/google[0-9a-f]+$", re.I)
 SITEMAP_MAX_URLS_PER_FILE = 45000
 
@@ -2347,6 +2349,7 @@ GUIDE_PAGE_DEFAULTS = [
     ("/ovulation-calculator", "monthly", "0.9"),
     ("/kick-tracker", "monthly", "0.9"),
     ("/contraction-timer", "monthly", "0.9"),
+    ("/pcos-quiz", "monthly", "0.9"),
     ("/irregular-periods-pcos-india", "monthly", "0.8"),
     ("/free-period-tracker", "monthly", "0.8"),
     ("/free-kick-tracker", "monthly", "0.8"),
