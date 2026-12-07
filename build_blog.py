@@ -180,6 +180,7 @@ def build_header_html(active_link, taxonomy, visible_categories, base_href="/"):
     hiw_active = ' class="active"' if active_link == 'how-it-works' else ''
     resources_active = ' class="active"' if active_link == 'resources' else ''
     guides_active = ' class="active"' if active_link == 'guides' else ''
+    tools_active = ' active' if active_link == 'tools' else ''
 
     return f"""    <header>
         <nav class="container">
@@ -200,8 +201,10 @@ def build_header_html(active_link, taxonomy, visible_categories, base_href="/"):
                 </li>
                 <li><a href="/guides"{guides_active}>Guides</a></li>
                 <li class="nav-tools">
-                    <button type="button" class="nav-tools-trigger" aria-haspopup="true">Tools</button>
+                    <button type="button" class="nav-tools-trigger{tools_active}" aria-haspopup="true">Tools</button>
                     <ul class="nav-tools-menu">
+                        <li><a href="/tools">All Free Tools</a></li>
+                        <li><a href="/ovulation-calculator">Ovulation Calculator</a></li>
                         <li><a href="/kick-tracker">Kick Tracker</a></li>
                         <li><a href="/contraction-timer">Contraction Timer</a></li>
                         <li><a href="/pcos-quiz">PCOS Quiz</a></li>
@@ -237,6 +240,8 @@ def build_footer_html(visible_categories):
                 {topics_html}
                 <div class="footer-section">
                     <h4>Free Tools</h4>
+                    <a href="/tools">All Free Tools</a>
+                    <a href="/ovulation-calculator">Ovulation Calculator</a>
                     <a href="/kick-tracker">Kick Tracker</a>
                     <a href="/contraction-timer">Contraction Timer</a>
                     <a href="/pcos-quiz">PCOS Quiz</a>
@@ -2331,6 +2336,7 @@ SITEMAP_MAX_URLS_PER_FILE = 45000
 
 CORE_PAGE_DEFAULTS = [
     ("/", "weekly", "1.0"),
+    ("/tools", "weekly", "0.9"),
     ("/features", "monthly", "0.8"),
     ("/how-it-works", "monthly", "0.8"),
     ("/resources", "weekly", "0.8"),
@@ -2340,6 +2346,7 @@ CORE_PAGE_DEFAULTS = [
 ]
 
 GUIDE_PAGE_DEFAULTS = [
+    ("/ovulation-calculator", "monthly", "0.9"),
     ("/kick-tracker", "monthly", "0.9"),
     ("/contraction-timer", "monthly", "0.9"),
     ("/pcos-quiz", "monthly", "0.9"),
@@ -2809,11 +2816,27 @@ def main():
         for s in c.get("subcategories", []):
             sub_map[(c["slug"], s["slug"])] = s
 
+    import shutil
     guide_count = 0
     article_count = 0
+    static_count = 0
+    rendered_post_ids = set()
     for p in posts:
         cat = categories_by_slug[p["category"]]
         sub = sub_map.get((p["category"], p.get("subcategory")))
+        rendered_post_ids.add(p["id"])
+
+        if p.get("format") == "static-html":
+            # Preserve bespoke static HTML body, only sync sitewide header/footer & dual copy
+            rel_path = p["urlPath"].lstrip("/") if p.get("urlPath") else f"blog/{p['id']}"
+            single_path = os.path.join(WORKSPACE_DIR, f"{rel_path}.html")
+            index_path = os.path.join(WORKSPACE_DIR, rel_path, "index.html")
+            update_legacy_post(single_path, taxonomy, visible_categories)
+            if os.path.exists(single_path):
+                os.makedirs(os.path.dirname(index_path), exist_ok=True)
+                shutil.copyfile(single_path, index_path)
+            static_count += 1
+            continue
 
         if p.get("format") == "guide" and p["id"] in GUIDE_SLUGS:
             # Migrated guide — use custom renderer
@@ -2840,20 +2863,18 @@ def main():
                 post_html
             )
 
-    print(f"Rendered {guide_count} guide pages and {article_count} article pages ({guide_count + article_count} total).")
+    print(f"Rendered {guide_count} guide pages, {article_count} article pages, and synced {static_count} standalone static pages ({guide_count + article_count + static_count} total).")
 
-    # 4. Update Legacy Blog Post Pages (the 5 old blog posts not in taxonomy)
+    # 4. Update any remaining standalone legacy blog post pages not yet in blogs.json
     legacy_files = [
-        "9th-month-nutrition-guide.html",
-        "first-trimester-diet-guide.html",
-        "nausea-friendly-diet.html",
-        "pregnancy-101.html",
-        "pregnancy-exercises.html"
+        f"{slug}.html" for slug in LEGACY_BLOG_POST_SLUGS
+        if slug not in rendered_post_ids
     ]
     for lf in legacy_files:
         lp_path = os.path.join(WORKSPACE_DIR, "blog", lf)
         update_legacy_post(lp_path, taxonomy, visible_categories)
-    print("Updated legacy posts with new navigation.")
+    if legacy_files:
+        print(f"Updated {len(legacy_files)} remaining legacy posts with new navigation.")
 
     # 5. Update Standalone Core Pages (Header & Footer)
     core_pages = [
@@ -2864,6 +2885,8 @@ def main():
         ("guides.html", "guides"),
         ("privacy-policy.html", ""),
         ("terms-of-service.html", ""),
+        ("tools.html", "tools"),
+        ("ovulation-calculator.html", "tools"),
         ("kick-tracker.html", "tools"),
         ("contraction-timer.html", "tools")
     ]
@@ -2873,7 +2896,7 @@ def main():
     if os.path.exists(os.path.join(WORKSPACE_DIR, "guides")):
         shutil.copyfile(os.path.join(WORKSPACE_DIR, "guides.html"), os.path.join(WORKSPACE_DIR, "guides", "index.html"))
     # Standalone tool pages are served from both /<slug>.html and /<slug>/index.html
-    for tool_slug in ("kick-tracker", "contraction-timer"):
+    for tool_slug in ("tools", "ovulation-calculator", "kick-tracker", "contraction-timer"):
         tool_src = os.path.join(WORKSPACE_DIR, f"{tool_slug}.html")
         if os.path.exists(tool_src):
             os.makedirs(os.path.join(WORKSPACE_DIR, tool_slug), exist_ok=True)
@@ -2920,8 +2943,22 @@ def main():
             write_dual_file(path_single, path_index, stub_content)
         print(f"Generated {len(redirects)} redirect stubs from redirects.json.")
 
+    # 8. Post-build Integrity Guard: prevent CSR Soft 404 or dual-route drift regressions
+    for p in posts:
+        rel_path = p["urlPath"].lstrip("/") if p.get("urlPath") else f"blog/{p['id']}"
+        single_path = os.path.join(WORKSPACE_DIR, f"{rel_path}.html")
+        index_path = os.path.join(WORKSPACE_DIR, rel_path, "index.html")
+        if not (os.path.isfile(single_path) and os.path.isfile(index_path)):
+            raise RuntimeError(f"BUILD INTEGRITY ERROR: Missing dual route for /{rel_path}")
+        with open(single_path, "r", encoding="utf-8") as f1, open(index_path, "r", encoding="utf-8") as f2:
+            c1, c2 = f1.read(), f2.read()
+        if c1 != c2:
+            raise RuntimeError(f"BUILD INTEGRITY ERROR: Dual-route mismatch between {single_path} and {index_path}")
+        if "Blog post not found" in c1 or "Unable to load blog post" in c1 or "fetch('/blogs.json')" in c1:
+            raise RuntimeError(f"BUILD INTEGRITY ERROR: Broken CSR Soft-404 template detected in {single_path}")
+
     print("\nMiGynae Blog Static Build Complete Successfully!")
-    print(f"  Posts rendered: {len(posts)} ({guide_count} guides + {article_count} articles)")
+    print(f"  Posts rendered: {len(posts)} ({guide_count} guides + {article_count} articles + {static_count} standalone static)")
     print(f"  Categories rendered: {len(taxonomy['categories'])} ({len(visible_categories)} visible, {len(empty_categories)} empty/hidden)")
     print(
         f"  Sitemaps: sitemap.xml (index) -> sitemaps/pages-1.xml ({sitemap_counts['pages']} URLs) "

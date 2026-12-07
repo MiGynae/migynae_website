@@ -105,6 +105,8 @@
   "/terms/": "/terms-of-service",
   "/blog/labour-and-delivery/leaking-vs-labour": "/blog/leaking-vs-labour",
   "/blog/labour-and-delivery/leaking-vs-labour/": "/blog/leaking-vs-labour",
+  "/blog/labour-and-delivery/signs-of-labour/leaking-vs-labour": "/blog/leaking-vs-labour",
+  "/blog/labour-and-delivery/signs-of-labour/leaking-vs-labour/": "/blog/leaking-vs-labour",
   "/blog/sleeping-positions-during-pregnancy": "/blog/pregnancy-fitness/sleeping-positions-during-pregnancy",
   "/blog/sleeping-positions-during-pregnancy/": "/blog/pregnancy-fitness/sleeping-positions-during-pregnancy",
   "/blog/how-to-use-ovulation-test-kit": "/blog/getting-pregnant/how-to-use-ovulation-test-kit",
@@ -112,5 +114,9 @@
   "/blog/pregnancy-weight-gain-chart-by-trimester": "/blog/pregnancy-nutrition/pregnancy-weight-gain-chart-by-trimester",
   "/blog/pregnancy-weight-gain-chart-by-trimester/": "/blog/pregnancy-nutrition/pregnancy-weight-gain-chart-by-trimester",
   "/blog/pregnancy-weight-gain-chart": "/blog/pregnancy-nutrition/pregnancy-weight-gain-chart-by-trimester",
-  "/blog/pregnancy-weight-gain-chart/": "/blog/pregnancy-nutrition/pregnancy-weight-gain-chart-by-trimester"
+  "/blog/pregnancy-weight-gain-chart/": "/blog/pregnancy-nutrition/pregnancy-weight-gain-chart-by-trimester",
+  "/blog/white-discharge-during-pregnancy": "/blog/pregnancy-symptoms/white-discharge-during-pregnancy-normal-or-infection",
+  "/blog/white-discharge-during-pregnancy/": "/blog/pregnancy-symptoms/white-discharge-during-pregnancy-normal-or-infection",
+  "/blog/white-discharge-during-pregnancy-normal-or-infection": "/blog/pregnancy-symptoms/white-discharge-during-pregnancy-normal-or-infection",
+  "/blog/white-discharge-during-pregnancy-normal-or-infection/": "/blog/pregnancy-symptoms/white-discharge-during-pregnancy-normal-or-infection"
 }
