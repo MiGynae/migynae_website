@@ -638,10 +638,24 @@
             .ov-calc-shell { grid-template-columns: 1fr; }
             body { background: #fff; }
         }
+        /* Interactive App Demo Frame */
+        .tl-demo { display: flex; flex-direction: column; align-items: center; padding: 12px 0 28px; }
+        .tl-demo iframe {
+            width: 100%; max-width: 414px; min-height: 760px; border: 0; border-radius: 32px;
+            box-shadow: 0 14px 44px rgba(90, 60, 120, 0.22); background: #e7d9ec; display: block;
+        }
+        .tl-demo-note {
+            max-width: 440px; text-align: center; font-size: 0.86rem; color: #5d6474;
+            margin: 16px auto 0; line-height: 1.55;
+        }
+        @media (max-width: 640px) {
+            .tl-demo { padding: 8px 0 22px; }
+            .tl-demo iframe { min-height: 740px; border-radius: 26px; }
+        }
     </style>
 </head>
 <body>
-                        <header>
+                            <header>
         <nav class="container">
             <a href="/" class="logo" style="text-decoration:none;">
                 <div class="logo-mark">M</div>
@@ -735,7 +749,7 @@
                 <span class="ov-eyebrow"><i class="fas fa-calendar-check"></i> Free Fertility &amp; Cycle Tool</span>
                 <h1>Free Ovulation Calculator &amp; Fertile Window Calendar</h1>
                 <p class="ov-hero-sub">
-                    Enter the first day of your last period and your usual cycle length to estimate your peak ovulation day, 6-day fertile window, next 3 cycles, and earliest pregnancy test date.
+                    Tap the first day of your last period in the interactive MiGynae Ovulation Tracker below to estimate your ovulation day, fertile window, and next period — free, private, and OB-GYN reviewed.
                 </p>
                 <div class="ov-reviewer-bar">
                     <i class="fas fa-user-md"></i>
@@ -747,179 +761,9 @@
 
     <main id="mainContent">
         <div class="ov-app-wrap">
-            <section class="ov-calc-shell" aria-label="Interactive Ovulation Calculator">
-                <!-- Left Panel: Inputs -->
-                <form class="ov-panel" id="ovForm" novalidate>
-                    <div class="ov-panel-head">
-                        <h2><i class="fas fa-sliders-h"></i> Your Cycle Details</h2>
-                        <span class="ov-private-badge"><i class="fas fa-lock"></i> 100% Private</span>
-                    </div>
-
-                    <div class="ov-field">
-                        <label class="ov-label" for="lmpDate">
-                            <span>First day of your last period (LMP)</span>
-                        </label>
-                        <input type="date" id="lmpDate" class="ov-date-input" required>
-                        <div class="ov-quick-dates" aria-label="Quick period start presets">
-                            <button type="button" class="ov-chip" data-days-ago="0">Today</button>
-                            <button type="button" class="ov-chip" data-days-ago="7">1 week ago</button>
-                            <button type="button" class="ov-chip" data-days-ago="14">2 weeks ago</button>
-                            <button type="button" class="ov-chip" data-days-ago="21">3 weeks ago</button>
-                        </div>
-                    </div>
-
-                    <div class="ov-field">
-                        <label class="ov-label" for="cycleRange">
-                            <span>Average cycle length</span>
-                            <span class="ov-label-hint">Day 1 to next Day 1</span>
-                        </label>
-                        <div class="ov-stepper-row">
-                            <button type="button" class="ov-step-btn" id="cycleMinus" aria-label="Decrease cycle length">&minus;</button>
-                            <div class="ov-cycle-display" aria-live="polite">
-                                <strong id="cycleVal">28</strong><span>days</span>
-                            </div>
-                            <button type="button" class="ov-step-btn" id="cyclePlus" aria-label="Increase cycle length">+</button>
-                        </div>
-                        <input type="range" id="cycleRange" class="ov-range" min="21" max="45" value="28" aria-label="Average menstrual cycle length in days">
-                        <div class="ov-range-ticks">
-                            <span>21 days</span>
-                            <span>28 (avg)</span>
-                            <span>35 days</span>
-                            <span>45 days</span>
-                        </div>
-                        <div class="ov-cycle-note" id="cycleNote">
-                            28 days is a textbook average, though any consistent cycle from 21 to 35 days is clinically normal for adults.
-                        </div>
-                    </div>
-
-                    <div class="ov-field">
-                        <span class="ov-label">Cycle regularity</span>
-                        <div class="ov-seg" role="group" aria-label="Cycle regularity">
-                            <button type="button" class="ov-seg-btn is-active" data-reg="regular">Regular (&plusmn;1–2 days)</button>
-                            <button type="button" class="ov-seg-btn" data-reg="irregular">Irregular / PCOS</button>
-                        </div>
-                    </div>
-
-                    <details class="ov-advanced">
-                        <summary>
-                            <span><i class="fas fa-sliders-h" aria-hidden="true"></i> Fine-tune luteal phase &amp; period length (optional)</span>
-                            <i class="fas fa-chevron-down"></i>
-                        </summary>
-                        <div class="ov-advanced-body">
-                            <div class="ov-mini-field">
-                                <label for="lutealSelect">Luteal phase</label>
-                                <select id="lutealSelect" class="ov-select">
-                                    <option value="10">10 days</option>
-                                    <option value="11">11 days</option>
-                                    <option value="12">12 days</option>
-                                    <option value="13">13 days</option>
-                                    <option value="14" selected>14 days (standard)</option>
-                                    <option value="15">15 days</option>
-                                    <option value="16">16 days</option>
-                                </select>
-                            </div>
-                            <div class="ov-mini-field">
-                                <label for="periodLenSelect">Period duration</label>
-                                <select id="periodLenSelect" class="ov-select">
-                                    <option value="3">3 days</option>
-                                    <option value="4">4 days</option>
-                                    <option value="5" selected>5 days (avg)</option>
-                                    <option value="6">6 days</option>
-                                    <option value="7">7 days</option>
-                                    <option value="8">8 days</option>
-                                </select>
-                            </div>
-                        </div>
-                    </details>
-
-                    <button type="submit" class="ov-calc-btn" id="calcSubmitBtn">
-                        <i class="fas fa-calendar-check"></i> Calculate My Fertile Window
-                    </button>
-                    <p class="ov-form-note">Runs privately in your browser — nothing you enter is saved on our servers.</p>
-                </form>
-
-                <!-- Right Panel: Live Results & 3-Cycle Calendar -->
-                <div class="ov-panel" id="resultsPanel" aria-live="polite">
-                    <div class="ov-panel-head">
-                        <h2><i class="fas fa-calendar-alt"></i> Your Estimated Fertility Window</h2>
-                        <span class="ov-label-hint" id="cycleSummaryBadge">28-day cycle &middot; 14-day luteal</span>
-                    </div>
-
-                    <div class="ov-results-top">
-                        <div class="ov-stat-card peak">
-                            <div class="ov-stat-kicker"><i class="fas fa-star"></i> Peak Ovulation Day</div>
-                            <div class="ov-stat-value" id="resOvulation">—</div>
-                            <div class="ov-stat-sub" id="resOvulationDay">Cycle Day 15</div>
-                        </div>
-                        <div class="ov-stat-card fertile">
-                            <div class="ov-stat-kicker"><i class="fas fa-heart"></i> <span id="resFertileLabel">6-Day Fertile Window</span></div>
-                            <div class="ov-stat-value" id="resFertileWindow">—</div>
-                            <div class="ov-stat-sub" id="resFertileSub">Highest chance in final 3 days</div>
-                        </div>
-                        <div class="ov-stat-card period">
-                            <div class="ov-stat-kicker"><i class="fas fa-tint"></i> Next Expected Period</div>
-                            <div class="ov-stat-value" id="resNextPeriod">—</div>
-                            <div class="ov-stat-sub" id="resDueIfConceived">Est. Due Date if conceived: —</div>
-                        </div>
-                        <div class="ov-stat-card test">
-                            <div class="ov-stat-kicker"><i class="fas fa-vial"></i> Best Pregnancy Test Date</div>
-                            <div class="ov-stat-value" id="resTestDate">—</div>
-                            <div class="ov-stat-sub" id="resEarlyTest">Early strip window: —</div>
-                        </div>
-                    </div>
-
-                    <div class="ov-irregular-banner" id="irregularBanner">
-                        <strong>Irregular Cycle / PCOS Mode Active:</strong> Because irregular cycles can shift ovulation earlier or later, we widened your highlighted fertile window. For higher accuracy, pair these dates with <a href="/blog/getting-pregnant/how-to-use-ovulation-test-kit">urine LH ovulation test kits</a> and read our <a href="/irregular-periods-pcos-india">irregular periods &amp; PCOS guide</a>.
-                    </div>
-
-                    <div class="ov-cal-toolbar">
-                        <div class="ov-cycle-tabs" role="tablist" aria-label="Forecast cycles">
-                            <button type="button" class="ov-ctab is-active" data-cycle-idx="0" role="tab" aria-selected="true">Cycle 1</button>
-                            <button type="button" class="ov-ctab" data-cycle-idx="1" role="tab" aria-selected="false">Cycle 2</button>
-                            <button type="button" class="ov-ctab" data-cycle-idx="2" role="tab" aria-selected="false">Cycle 3</button>
-                        </div>
-                        <div class="ov-cal-actions">
-                            <button type="button" class="ov-action-btn" id="downloadIcsBtn"><i class="fas fa-bell"></i> Save Reminder (.ics)</button>
-                            <button type="button" class="ov-action-btn" id="printResultBtn"><i class="fas fa-print"></i> Print</button>
-                        </div>
-                    </div>
-
-                    <div class="ov-cal-months" id="calendarContainer"></div>
-
-                    <div class="ov-legend" aria-label="Calendar legend">
-                        <span><i class="ov-dot peak"></i> Peak Ovulation</span>
-                        <span><i class="ov-dot fertile"></i> Fertile Window</span>
-                        <span><i class="ov-dot period"></i> Expected Period</span>
-                        <span><i class="ov-dot test"></i> Best Test Date</span>
-                    </div>
-
-                    <h3 class="ov-forecast-title">Next 3 Cycles Forecast</h3>
-                    <div class="ov-table-wrap">
-                        <table class="ov-table">
-                            <thead>
-                                <tr>
-                                    <th>Cycle</th>
-                                    <th>Fertile Window</th>
-                                    <th>Peak Ovulation</th>
-                                    <th>Next Period</th>
-                                    <th>Est. Due Date*</th>
-                                </tr>
-                            </thead>
-                            <tbody id="forecastTbody"></tbody>
-                        </table>
-                    </div>
-
-                    <div class="ov-inline-cta">
-                        <div>
-                            <h3>Want alerts that adapt to your real cycle?</h3>
-                            <p>Log periods, symptoms &amp; fertile days free in the MiGynae App — with OB-GYN Q&amp;A, zero paywalls, and English &amp; Hindi guidance.</p>
-                        </div>
-                        <div class="ov-inline-btns">
-                            <a href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" class="ov-store-pill android" target="_blank" rel="noopener" data-cta="android"><i class="fab fa-google-play"></i> Android Free</a>
-                            <a href="https://apps.apple.com/in/app/migynae/id6748379521" class="ov-store-pill ios" target="_blank" rel="noopener" data-cta="ios"><i class="fab fa-apple"></i> iOS Free</a>
-                        </div>
-                    </div>
-                </div>
+            <section class="tl-demo" aria-label="Interactive Ovulation Tracker demo">
+                <iframe id="demoFrame" src="/demos/ovulation-tracker.html" title="Interactive demo of the MiGynae Ovulation Tracker" width="414" height="808"></iframe>
+                <p class="tl-demo-note">Preview of the real tracker. Log your periods, get daily fertility insights, and set fertile window reminders in the free MiGynae app.</p>
             </section>
         </div>
 
@@ -1114,7 +958,7 @@
         </div>
     </main>
 
-                        <footer>
+                            <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
@@ -1173,378 +1017,24 @@
         </div>
     </footer>
 
-    <script>
+        <script>
         (function () {
-            var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            var FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-            var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
-            var lmpInput = document.getElementById('lmpDate');
-            var cycleRange = document.getElementById('cycleRange');
-            var cycleVal = document.getElementById('cycleVal');
-            var cycleNote = document.getElementById('cycleNote');
-            var cycleMinus = document.getElementById('cycleMinus');
-            var cyclePlus = document.getElementById('cyclePlus');
-            var lutealSelect = document.getElementById('lutealSelect');
-            var periodLenSelect = document.getElementById('periodLenSelect');
-            var regButtons = document.querySelectorAll('.ov-seg-btn[data-reg]');
-            var quickDateBtns = document.querySelectorAll('.ov-chip[data-days-ago]');
-            var cycleTabs = document.querySelectorAll('.ov-ctab[data-cycle-idx]');
-            var ovForm = document.getElementById('ovForm');
-
-            var resOvulation = document.getElementById('resOvulation');
-            var resOvulationDay = document.getElementById('resOvulationDay');
-            var resFertileLabel = document.getElementById('resFertileLabel');
-            var resFertileWindow = document.getElementById('resFertileWindow');
-            var resFertileSub = document.getElementById('resFertileSub');
-            var resNextPeriod = document.getElementById('resNextPeriod');
-            var resDueIfConceived = document.getElementById('resDueIfConceived');
-            var resTestDate = document.getElementById('resTestDate');
-            var resEarlyTest = document.getElementById('resEarlyTest');
-            var cycleSummaryBadge = document.getElementById('cycleSummaryBadge');
-            var irregularBanner = document.getElementById('irregularBanner');
-            var calendarContainer = document.getElementById('calendarContainer');
-            var forecastTbody = document.getElementById('forecastTbody');
-            var downloadIcsBtn = document.getElementById('downloadIcsBtn');
-            var printResultBtn = document.getElementById('printResultBtn');
-
-            var state = {
-                isIrregular: false,
-                activeCycleIdx: 0,
-                cycles: []
-            };
-
-            function toIsoLocal(date) {
-                var y = date.getFullYear();
-                var m = String(date.getMonth() + 1).padStart(2, '0');
-                var d = String(date.getDate()).padStart(2, '0');
-                return y + '-' + m + '-' + d;
+            var f = document.getElementById('demoFrame');
+            if (!f) return;
+            function fit() {
+                try {
+                    var d = f.contentDocument;
+                    var ph = d.querySelector('.phone');
+                    if (!ph) return;
+                    var h = Math.ceil(ph.getBoundingClientRect().height) + 48;
+                    if (h > 400) f.style.height = h + 'px';
+                } catch (e) {}
             }
-
-            function parseIsoLocal(str) {
-                var parts = (str || '').split('-');
-                if (parts.length !== 3) return null;
-                var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-                return isNaN(d.getTime()) ? null : d;
-            }
-
-            function addDays(date, days) {
-                var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-                d.setDate(d.getDate() + days);
-                return d;
-            }
-
-            function sameDay(a, b) {
-                return a.getFullYear() === b.getFullYear() &&
-                       a.getMonth() === b.getMonth() &&
-                       a.getDate() === b.getDate();
-            }
-
-            function inRange(d, start, end) {
-                var t = d.getTime();
-                return t >= start.getTime() && t <= end.getTime();
-            }
-
-            function fmtShort(d) {
-                return d.getDate() + ' ' + MONTHS[d.getMonth()];
-            }
-
-            function fmtMed(d) {
-                return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
-            }
-
-            function fmtRange(a, b) {
-                if (a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()) {
-                    return a.getDate() + ' – ' + b.getDate() + ' ' + MONTHS[b.getMonth()];
-                }
-                return fmtShort(a) + ' – ' + fmtShort(b);
-            }
-
-            function updateCycleNote(len) {
-                if (len < 21 || len > 35) {
-                    cycleNote.className = 'ov-cycle-note warn';
-                    cycleNote.textContent = 'Cycles longer than 35 days can make ovulation timing less predictable (common with PCOS or thyroid changes). Consider enabling Irregular / PCOS mode or pairing with LH strips.';
-                } else if (len === 28) {
-                    cycleNote.className = 'ov-cycle-note';
-                    cycleNote.textContent = '28 days is the classic textbook average, though any consistent cycle from 21 to 35 days is clinically normal for adults.';
-                } else {
-                    cycleNote.className = 'ov-cycle-note';
-                    cycleNote.textContent = len + ' days falls within the healthy adult cycle range (21–35 days). Estimated ovulation adjusts automatically to your cycle length.';
-                }
-            }
-
-            function computeCycles() {
-                var lmp = parseIsoLocal(lmpInput.value);
-                if (!lmp) return;
-                var cycleLen = Math.min(45, Math.max(21, parseInt(cycleRange.value, 10) || 28));
-                var lutealLen = Math.min(16, Math.max(10, parseInt(lutealSelect.value, 10) || 14));
-                var periodLen = Math.min(8, Math.max(3, parseInt(periodLenSelect.value, 10) || 5));
-
-                cycleVal.textContent = cycleLen;
-                updateCycleNote(cycleLen);
-
-                var cycles = [];
-                for (var i = 0; i < 3; i++) {
-                    var start = addDays(lmp, i * cycleLen);
-                    var periodEnd = addDays(start, periodLen - 1);
-                    var nextPeriod = addDays(start, cycleLen);
-                    var ovCycleDay = cycleLen - lutealLen;
-                    var ovDay = addDays(start, ovCycleDay - 1);
-                    var fertileStart = addDays(ovDay, state.isIrregular ? -7 : -5);
-                    var fertileEnd = addDays(ovDay, state.isIrregular ? 2 : 0);
-                    var earlyTest = addDays(ovDay, 10);
-                    var bestTest = nextPeriod;
-                    var dueDate = addDays(ovDay, 267);
-
-                    cycles.push({
-                        index: i,
-                        start: start,
-                        periodEnd: periodEnd,
-                        nextPeriod: nextPeriod,
-                        ovDay: ovDay,
-                        ovCycleDay: ovCycleDay,
-                        fertileStart: fertileStart,
-                        fertileEnd: fertileEnd,
-                        earlyTest: earlyTest,
-                        bestTest: bestTest,
-                        dueDate: dueDate
-                    });
-                }
-                state.cycles = cycles;
-                renderResults(cycleLen, lutealLen);
-            }
-
-            function renderMonthGrid(year, month, cycle) {
-                var today = new Date();
-                var firstDay = new Date(year, month, 1);
-                var startWeekday = firstDay.getDay();
-                var daysInMonth = new Date(year, month + 1, 0).getDate();
-
-                var html = '<div class="ov-month-box">';
-                html += '<div class="ov-month-title">' + FULL_MONTHS[month] + ' ' + year + '</div>';
-                html += '<div class="ov-weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>';
-                html += '<div class="ov-days">';
-
-                for (var e = 0; e < startWeekday; e++) {
-                    html += '<span class="ov-day is-empty"></span>';
-                }
-
-                for (var day = 1; day <= daysInMonth; day++) {
-                    var d = new Date(year, month, day);
-                    var classes = ['ov-day'];
-                    var title = '';
-
-                    if (sameDay(d, cycle.ovDay)) {
-                        classes.push('is-ovulation');
-                        title = 'Estimated Peak Ovulation Day';
-                    } else if (inRange(d, cycle.fertileStart, cycle.fertileEnd)) {
-                        classes.push('is-fertile');
-                        title = 'Fertile Window';
-                    } else if (sameDay(d, cycle.bestTest)) {
-                        classes.push('is-test');
-                        title = 'Best Home Pregnancy Test Date (Expected Period Day)';
-                    } else if (inRange(d, cycle.start, cycle.periodEnd)) {
-                        classes.push('is-period');
-                        title = 'Period Days';
-                    }
-                    if (sameDay(d, today)) {
-                        classes.push('is-today');
-                    }
-
-                    html += '<span class="' + classes.join(' ') + '"' + (title ? ' title="' + title + '"' : '') + '>' + day + '</span>';
-                }
-
-                html += '</div></div>';
-                return html;
-            }
-
-            function renderResults(cycleLen, lutealLen) {
-                var c = state.cycles[state.activeCycleIdx] || state.cycles[0];
-                if (!c) return;
-
-                cycleSummaryBadge.textContent = cycleLen + '-day cycle · ' + lutealLen + '-day luteal' + (state.isIrregular ? ' · Irregular mode' : '');
-                resOvulation.textContent = fmtMed(c.ovDay);
-                resOvulationDay.textContent = 'Cycle ' + (c.index + 1) + ' · Approx. Cycle Day ' + c.ovCycleDay;
-
-                resFertileLabel.textContent = state.isIrregular ? 'Wider Fertile Window (10 Days)' : '6-Day Fertile Window';
-                resFertileWindow.textContent = fmtRange(c.fertileStart, c.fertileEnd);
-                resFertileSub.textContent = state.isIrregular
-                    ? 'Expanded for variable cycles; confirm with LH strips'
-                    : 'Peak conception odds: ' + fmtRange(addDays(c.ovDay, -2), c.ovDay);
-
-                resNextPeriod.textContent = fmtMed(c.nextPeriod);
-                resDueIfConceived.textContent = 'Est. Due Date if conceived: ' + fmtShort(c.dueDate) + ' ' + c.dueDate.getFullYear();
-
-                resTestDate.textContent = fmtShort(c.bestTest) + ' ' + c.bestTest.getFullYear();
-                resEarlyTest.textContent = 'Early sensitive test: from ' + fmtShort(c.earlyTest);
-
-                irregularBanner.classList.toggle('is-visible', state.isIrregular);
-
-                // Render month(s) covering fertile window + ovulation + next period test day
-                var monthsToShow = [];
-                function addMonthKey(d) {
-                    var key = d.getFullYear() + '-' + d.getMonth();
-                    for (var k = 0; k < monthsToShow.length; k++) {
-                        if (monthsToShow[k].key === key) return;
-                    }
-                    monthsToShow.push({ key: key, year: d.getFullYear(), month: d.getMonth() });
-                }
-                addMonthKey(c.fertileStart);
-                addMonthKey(c.ovDay);
-                if (monthsToShow.length < 2) {
-                    addMonthKey(c.bestTest);
-                }
-                if (monthsToShow.length > 2) {
-                    monthsToShow = monthsToShow.slice(0, 2);
-                }
-
-                var calHtml = '';
-                monthsToShow.forEach(function (m) {
-                    calHtml += renderMonthGrid(m.year, m.month, c);
-                });
-                calendarContainer.innerHTML = calHtml;
-
-                // Render 3-Cycle Forecast Table
-                var rowsHtml = '';
-                state.cycles.forEach(function (cy) {
-                    var cls = cy.index === state.activeCycleIdx ? ' class="is-current-cycle"' : '';
-                    rowsHtml += '<tr' + cls + '>' +
-                        '<td>Cycle ' + (cy.index + 1) + '</td>' +
-                        '<td>' + fmtRange(cy.fertileStart, cy.fertileEnd) + '</td>' +
-                        '<td><strong>' + fmtShort(cy.ovDay) + ' ' + cy.ovDay.getFullYear() + '</strong></td>' +
-                        '<td>' + fmtShort(cy.nextPeriod) + ' ' + cy.nextPeriod.getFullYear() + '</td>' +
-                        '<td>' + fmtShort(cy.dueDate) + ' ' + cy.dueDate.getFullYear() + '</td>' +
-                        '</tr>';
-                });
-                forecastTbody.innerHTML = rowsHtml;
-
-                cycleTabs.forEach(function (tab) {
-                    var active = Number(tab.getAttribute('data-cycle-idx')) === state.activeCycleIdx;
-                    tab.classList.toggle('is-active', active);
-                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
-                });
-            }
-
-            function formatIcsDate(d) {
-                return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-            }
-
-            function downloadIcs() {
-                var c = state.cycles[state.activeCycleIdx] || state.cycles[0];
-                if (!c) return;
-                var nowStamp = formatIcsDate(new Date()) + 'T090000Z';
-                var lines = [
-                    'BEGIN:VCALENDAR',
-                    'VERSION:2.0',
-                    'PRODID:-//MiGynae//Ovulation Calculator//EN',
-                    'BEGIN:VEVENT',
-                    'UID:migynae-fertile-' + formatIcsDate(c.fertileStart) + '@migynaeapp.com',
-                    'DTSTAMP:' + nowStamp,
-                    'DTSTART;VALUE=DATE:' + formatIcsDate(c.fertileStart),
-                    'DTEND;VALUE=DATE:' + formatIcsDate(addDays(c.fertileEnd, 1)),
-                    'SUMMARY:MiGynae: Estimated Fertile Window',
-                    'DESCRIPTION:Estimated fertile window calculated on migynaeapp.com/tools/ovulation-calculator. For educational planning only.',
-                    'END:VEVENT',
-                    'BEGIN:VEVENT',
-                    'UID:migynae-ovulation-' + formatIcsDate(c.ovDay) + '@migynaeapp.com',
-                    'DTSTAMP:' + nowStamp,
-                    'DTSTART;VALUE=DATE:' + formatIcsDate(c.ovDay),
-                    'DTEND;VALUE=DATE:' + formatIcsDate(addDays(c.ovDay, 1)),
-                    'SUMMARY:MiGynae: Estimated Peak Ovulation Day',
-                    'DESCRIPTION:Estimated peak ovulation day calculated on migynaeapp.com/tools/ovulation-calculator.',
-                    'END:VEVENT',
-                    'END:VCALENDAR'
-                ];
-                var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-                var url = URL.createObjectURL(blob);
-                var a = document.createElement('a');
-                a.href = url;
-                a.download = 'migynae-ovulation-reminder.ics';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-
-                if (typeof gtag === 'function') {
-                    gtag('event', 'tool_calendar_download', { tool_name: 'ovulation_calculator' });
-                }
-            }
-
-            // Initialize default LMP to 10 days ago
-            var defaultLmp = addDays(new Date(), -10);
-            lmpInput.value = toIsoLocal(defaultLmp);
-            computeCycles();
-
-            // Event Listeners
-            lmpInput.addEventListener('change', computeCycles);
-            cycleRange.addEventListener('input', computeCycles);
-            lutealSelect.addEventListener('change', computeCycles);
-            periodLenSelect.addEventListener('change', computeCycles);
-
-            cycleMinus.addEventListener('click', function () {
-                var v = Math.max(21, (parseInt(cycleRange.value, 10) || 28) - 1);
-                cycleRange.value = v;
-                computeCycles();
-            });
-            cyclePlus.addEventListener('click', function () {
-                var v = Math.min(45, (parseInt(cycleRange.value, 10) || 28) + 1);
-                cycleRange.value = v;
-                computeCycles();
-            });
-
-            quickDateBtns.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    var ago = parseInt(btn.getAttribute('data-days-ago'), 10) || 0;
-                    lmpInput.value = toIsoLocal(addDays(new Date(), -ago));
-                    computeCycles();
-                });
-            });
-
-            regButtons.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    state.isIrregular = btn.getAttribute('data-reg') === 'irregular';
-                    regButtons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-                    computeCycles();
-                });
-            });
-
-            cycleTabs.forEach(function (tab) {
-                tab.addEventListener('click', function () {
-                    state.activeCycleIdx = parseInt(tab.getAttribute('data-cycle-idx'), 10) || 0;
-                    computeCycles();
-                    if (typeof gtag === 'function') {
-                        gtag('event', 'tool_cycle_tab_switch', { tool_name: 'ovulation_calculator', cycle_index: state.activeCycleIdx + 1 });
-                    }
-                });
-            });
-
-            ovForm.addEventListener('submit', function (e) {
-                e.preventDefault();
-                computeCycles();
-                if (window.innerWidth <= 960) {
-                    document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-                if (typeof gtag === 'function') {
-                    gtag('event', 'tool_calculated', {
-                        tool_name: 'ovulation_calculator',
-                        cycle_length: parseInt(cycleRange.value, 10) || 28,
-                        is_irregular: state.isIrregular
-                    });
-                }
-            });
-
-            downloadIcsBtn.addEventListener('click', downloadIcs);
-            printResultBtn.addEventListener('click', function () { window.print(); });
-
-            document.querySelectorAll('[data-cta]').forEach(function (el) {
-                el.addEventListener('click', function () {
-                    if (typeof gtag === 'function') {
-                        gtag('event', 'tool_app_cta_click', { tool_name: 'ovulation_calculator', platform: el.getAttribute('data-cta') });
-                    }
-                });
+            f.addEventListener('load', function () {
+                fit();
+                try { new ResizeObserver(fit).observe(f.contentDocument.querySelector('.phone')); } catch (e) { setInterval(fit, 500); }
             });
         })();
-
         (function () {
             var toggle = document.querySelector('.mobile-menu');
             var nav = document.querySelector('.nav-links');

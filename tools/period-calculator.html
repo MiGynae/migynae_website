@@ -557,10 +557,24 @@
             .pc-calc-shell { grid-template-columns: 1fr; }
             body { background: #fff; }
         }
+        /* Interactive App Demo Frame */
+        .tl-demo { display: flex; flex-direction: column; align-items: center; padding: 12px 0 28px; }
+        .tl-demo iframe {
+            width: 100%; max-width: 414px; min-height: 760px; border: 0; border-radius: 32px;
+            box-shadow: 0 14px 44px rgba(90, 60, 120, 0.22); background: #e7d9ec; display: block;
+        }
+        .tl-demo-note {
+            max-width: 440px; text-align: center; font-size: 0.86rem; color: #5d6474;
+            margin: 16px auto 0; line-height: 1.55;
+        }
+        @media (max-width: 640px) {
+            .tl-demo { padding: 8px 0 22px; }
+            .tl-demo iframe { min-height: 740px; border-radius: 26px; }
+        }
     </style>
 </head>
 <body>
-            <header>
+                <header>
         <nav class="container">
             <a href="/" class="logo" style="text-decoration:none;">
                 <div class="logo-mark">M</div>
@@ -654,7 +668,7 @@
                 <span class="pc-eyebrow"><i class="fas fa-tint"></i> Free Cycle &amp; Period Tracker</span>
                 <h1>Free Period Calculator &amp; 6-Month Cycle Calendar</h1>
                 <p class="pc-hero-sub">
-                    Predict your next 6 periods, PMS window, current cycle phase, and fertile days in seconds. Built for 21 to 45 day cycles — 100% free, private, and OB-GYN reviewed.
+                    Try the interactive MiGynae Period Tracker below to log period days, flow, and spotting — and learn how to predict your next period, PMS window, and fertile days.
                 </p>
                 <div class="pc-reviewer-bar">
                     <i class="fas fa-user-md"></i>
@@ -666,159 +680,9 @@
 
     <main id="mainContent">
         <div class="pc-app-wrap">
-            <section class="pc-calc-shell" aria-label="Interactive Period Calculator">
-                <!-- Left Panel: Inputs -->
-                <form class="pc-panel" id="pcForm" novalidate>
-                    <div class="pc-panel-head">
-                        <h2><i class="fas fa-sliders-h"></i> Enter Your Cycle Info</h2>
-                        <span class="pc-private-badge"><i class="fas fa-lock"></i> 100% Private</span>
-                    </div>
-
-                    <div class="pc-field">
-                        <label class="pc-label" for="pcLmpDate">
-                            <span>First day of your last period</span>
-                        </label>
-                        <input type="date" id="pcLmpDate" class="pc-date-input" required>
-                        <div class="pc-quick-dates" aria-label="Quick start date presets">
-                            <button type="button" class="pc-chip" data-days-ago="0">Today</button>
-                            <button type="button" class="pc-chip" data-days-ago="7">1 week ago</button>
-                            <button type="button" class="pc-chip" data-days-ago="14">2 weeks ago</button>
-                            <button type="button" class="pc-chip" data-days-ago="21">3 weeks ago</button>
-                        </div>
-                    </div>
-
-                    <div class="pc-field">
-                        <label class="pc-label" for="pcBleedRange">
-                            <span>How long does your period last?</span>
-                            <span class="pc-label-hint">Bleeding days</span>
-                        </label>
-                        <div class="pc-stepper-row">
-                            <button type="button" class="pc-step-btn" id="pcBleedMinus" aria-label="Decrease period duration">&minus;</button>
-                            <div class="pc-num-display" aria-live="polite">
-                                <strong id="pcBleedVal">5</strong><span>days</span>
-                            </div>
-                            <button type="button" class="pc-step-btn" id="pcBleedPlus" aria-label="Increase period duration">+</button>
-                        </div>
-                        <input type="range" id="pcBleedRange" class="pc-range" min="2" max="10" value="5" aria-label="Period bleeding length in days">
-                        <div class="pc-range-ticks">
-                            <span>2 days</span>
-                            <span>5 (avg)</span>
-                            <span>7 days</span>
-                            <span>10 days</span>
-                        </div>
-                        <div class="pc-note-box" id="pcBleedNote">
-                            Typical menstrual bleeding lasts 2 to 7 days, heaviest in the first 1–2 days.
-                        </div>
-                    </div>
-
-                    <div class="pc-field">
-                        <label class="pc-label" for="pcCycleRange">
-                            <span>Average menstrual cycle length</span>
-                            <span class="pc-label-hint">Day 1 to next Day 1</span>
-                        </label>
-                        <div class="pc-stepper-row">
-                            <button type="button" class="pc-step-btn" id="pcCycleMinus" aria-label="Decrease cycle length">&minus;</button>
-                            <div class="pc-num-display" aria-live="polite">
-                                <strong id="pcCycleVal">28</strong><span>days</span>
-                            </div>
-                            <button type="button" class="pc-step-btn" id="pcCyclePlus" aria-label="Increase cycle length">+</button>
-                        </div>
-                        <input type="range" id="pcCycleRange" class="pc-range" min="21" max="45" value="28" aria-label="Average menstrual cycle length in days">
-                        <div class="pc-range-ticks">
-                            <span>21 days</span>
-                            <span>28 (avg)</span>
-                            <span>35 days</span>
-                            <span>45 days</span>
-                        </div>
-                        <div class="pc-note-box" id="pcCycleNote">
-                            28 days is the classic textbook average, though any regular cycle from 21 to 35 days is normal for adults.
-                        </div>
-                    </div>
-
-                    <button type="submit" class="pc-calc-btn" id="pcSubmitBtn">
-                        <i class="fas fa-calendar-check"></i> Predict My Next 6 Periods
-                    </button>
-                    <p class="pc-form-note">Calculations run privately inside your browser — zero sign-up required.</p>
-                </form>
-
-                <!-- Right Panel: Results Dashboard -->
-                <div class="pc-panel" id="pcResultsPanel" aria-live="polite">
-                    <div class="pc-panel-head">
-                        <h2><i class="fas fa-calendar-alt"></i> Your 6-Month Period Calendar</h2>
-                        <span class="pc-label-hint" id="pcSummaryBadge">28-day cycle &middot; 5-day period</span>
-                    </div>
-
-                    <div class="pc-results-top">
-                        <div class="pc-stat-card next-period">
-                            <div class="pc-stat-kicker"><i class="fas fa-tint"></i> Next Expected Period</div>
-                            <div class="pc-stat-value" id="resNextStart">—</div>
-                            <div class="pc-stat-sub" id="resNextCountdown">Expected duration: —</div>
-                        </div>
-                        <div class="pc-stat-card pms">
-                            <div class="pc-stat-kicker"><i class="fas fa-cloud"></i> Estimated PMS Window</div>
-                            <div class="pc-stat-value" id="resPmsWindow">—</div>
-                            <div class="pc-stat-sub">5 days before next bleeding starts</div>
-                        </div>
-                        <div class="pc-stat-card fertile">
-                            <div class="pc-stat-kicker"><i class="fas fa-heart"></i> Upcoming Fertile Window</div>
-                            <div class="pc-stat-value" id="resFertile">—</div>
-                            <div class="pc-stat-sub">Planning pregnancy? <a href="/tools/ovulation-calculator">Open Ovulation Calc &rarr;</a></div>
-                        </div>
-                        <div class="pc-stat-card phase">
-                            <div class="pc-stat-kicker"><i class="fas fa-sync-alt"></i> Today&#39;s Cycle Phase</div>
-                            <div class="pc-stat-value" id="resCurrentPhase">—</div>
-                            <div class="pc-stat-sub" id="resPhaseTip">Based on your last period start date</div>
-                        </div>
-                    </div>
-
-                    <div class="pc-cal-toolbar">
-                        <div class="pc-view-tabs" role="tablist" aria-label="Calendar range tabs">
-                            <button type="button" class="pc-vtab is-active" data-pair="0" role="tab" aria-selected="true">Months 1–2</button>
-                            <button type="button" class="pc-vtab" data-pair="1" role="tab" aria-selected="false">Months 3–4</button>
-                            <button type="button" class="pc-vtab" data-pair="2" role="tab" aria-selected="false">Months 5–6</button>
-                        </div>
-                        <div class="pc-cal-actions">
-                            <button type="button" class="pc-action-btn" id="pcDownloadIcs"><i class="fas fa-bell"></i> Save Reminders (.ics)</button>
-                            <button type="button" class="pc-action-btn" id="pcPrintBtn"><i class="fas fa-print"></i> Print</button>
-                        </div>
-                    </div>
-
-                    <div class="pc-cal-months" id="pcCalendarGrid"></div>
-
-                    <div class="pc-legend" aria-label="Calendar legend">
-                        <span><i class="pc-dot period"></i> Predicted Period</span>
-                        <span><i class="pc-dot pms"></i> PMS Window</span>
-                        <span><i class="pc-dot fertile"></i> Fertile Window</span>
-                        <span><i class="pc-dot ovulation"></i> Est. Ovulation</span>
-                    </div>
-
-                    <h3 class="pc-forecast-title">Next 6 Predicted Periods</h3>
-                    <div class="pc-table-wrap">
-                        <table class="pc-table">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Expected Period Dates</th>
-                                    <th>PMS Window</th>
-                                    <th>Est. Fertile Window</th>
-                                    <th>Est. Ovulation</th>
-                                </tr>
-                            </thead>
-                            <tbody id="pcForecastBody"></tbody>
-                        </table>
-                    </div>
-
-                    <div class="pc-inline-cta">
-                        <div>
-                            <h3>Track real cycle patterns free — no paywall</h3>
-                            <p>Log periods, cramps, mood &amp; flow in the MiGynae App so predictions adapt to your actual body every month.</p>
-                        </div>
-                        <div class="pc-inline-btns">
-                            <a href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" class="pc-store-pill android" target="_blank" rel="noopener" data-cta="android"><i class="fab fa-google-play"></i> Android Free</a>
-                            <a href="https://apps.apple.com/in/app/migynae/id6748379521" class="pc-store-pill ios" target="_blank" rel="noopener" data-cta="ios"><i class="fab fa-apple"></i> iOS Free</a>
-                        </div>
-                    </div>
-                </div>
+            <section class="tl-demo" aria-label="Interactive Period Tracker demo">
+                <iframe id="demoFrame" src="/demos/period-tracker.html" title="Interactive demo of the MiGynae Period Tracker" width="414" height="808"></iframe>
+                <p class="tl-demo-note">Preview of the real tracker. Log flow and spotting, predict your ovulation and next period, and get reminders in the free MiGynae app.</p>
             </section>
         </div>
 
@@ -975,7 +839,7 @@
         </div>
     </main>
 
-            <footer>
+                <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
@@ -1034,357 +898,24 @@
         </div>
     </footer>
 
-    <script>
+        <script>
         (function () {
-            var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            var FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-            var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
-            var lmpInput = document.getElementById('pcLmpDate');
-            var bleedRange = document.getElementById('pcBleedRange');
-            var bleedVal = document.getElementById('pcBleedVal');
-            var bleedNote = document.getElementById('pcBleedNote');
-            var bleedMinus = document.getElementById('pcBleedMinus');
-            var bleedPlus = document.getElementById('pcBleedPlus');
-            var cycleRange = document.getElementById('pcCycleRange');
-            var cycleVal = document.getElementById('pcCycleVal');
-            var cycleNote = document.getElementById('pcCycleNote');
-            var cycleMinus = document.getElementById('pcCycleMinus');
-            var cyclePlus = document.getElementById('pcCyclePlus');
-            var pcForm = document.getElementById('pcForm');
-
-            var resNextStart = document.getElementById('resNextStart');
-            var resNextCountdown = document.getElementById('resNextCountdown');
-            var resPmsWindow = document.getElementById('resPmsWindow');
-            var resFertile = document.getElementById('resFertile');
-            var resCurrentPhase = document.getElementById('resCurrentPhase');
-            var resPhaseTip = document.getElementById('resPhaseTip');
-            var summaryBadge = document.getElementById('pcSummaryBadge');
-            var calendarGrid = document.getElementById('pcCalendarGrid');
-            var forecastBody = document.getElementById('pcForecastBody');
-            var viewTabs = document.querySelectorAll('.pc-vtab[data-pair]');
-            var quickBtns = document.querySelectorAll('.pc-chip[data-days-ago]');
-            var downloadIcsBtn = document.getElementById('pcDownloadIcs');
-            var printBtn = document.getElementById('pcPrintBtn');
-
-            var state = { pairIdx: 0, predictions: [], allCycles: [], baseMonthDate: null };
-
-            function toIsoLocal(d) {
-                return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            var f = document.getElementById('demoFrame');
+            if (!f) return;
+            function fit() {
+                try {
+                    var d = f.contentDocument;
+                    var ph = d.querySelector('.phone');
+                    if (!ph) return;
+                    var h = Math.ceil(ph.getBoundingClientRect().height) + 48;
+                    if (h > 400) f.style.height = h + 'px';
+                } catch (e) {}
             }
-            function parseIsoLocal(str) {
-                var p = (str || '').split('-');
-                if (p.length !== 3) return null;
-                var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-                return isNaN(d.getTime()) ? null : d;
-            }
-            function addDays(d, n) {
-                var c = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-                c.setDate(c.getDate() + n);
-                return c;
-            }
-            function diffDays(a, b) {
-                var utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
-                var utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
-                return Math.round((utcA - utcB) / 86400000);
-            }
-            function sameDay(a, b) {
-                return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-            }
-            function inRange(d, s, e) {
-                var t = d.getTime();
-                return t >= s.getTime() && t <= e.getTime();
-            }
-            function fmtShort(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
-            function fmtMed(d) { return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
-            function fmtRange(a, b) {
-                if (a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()) {
-                    return a.getDate() + ' – ' + b.getDate() + ' ' + MONTHS[b.getMonth()];
-                }
-                return fmtShort(a) + ' – ' + fmtShort(b);
-            }
-
-            function updateNotes(bleedLen, cycleLen) {
-                if (bleedLen > 7) {
-                    bleedNote.className = 'pc-note-box warn';
-                    bleedNote.innerHTML = 'Bleeding longer than 7 days may indicate heavy or prolonged periods. Read our <a href="/blog/periods-and-cycle/heavy-periods-causes-and-symptoms">heavy periods guide</a> or consult a doctor.';
-                } else {
-                    bleedNote.className = 'pc-note-box';
-                    bleedNote.textContent = bleedLen + ' days falls within the typical 2–7 day menstrual bleeding duration.';
-                }
-                if (cycleLen > 35) {
-                    cycleNote.className = 'pc-note-box warn';
-                    cycleNote.innerHTML = 'Cycles longer than 35 days are common with PCOS or thyroid changes. Try our <a href="/tools/pcos-quiz">2-min PCOS Quiz</a> and log dates monthly.';
-                } else if (cycleLen === 28) {
-                    cycleNote.className = 'pc-note-box';
-                    cycleNote.textContent = '28 days is the classic textbook average, though any regular cycle from 21 to 35 days is normal for adults.';
-                } else {
-                    cycleNote.className = 'pc-note-box';
-                    cycleNote.textContent = cycleLen + ' days falls within the healthy adult cycle range (21–35 days).';
-                }
-            }
-
-            function getTodayPhase(lmp, cycleLen, bleedLen) {
-                var today = new Date();
-                var todayClean = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-                var elapsed = diffDays(todayClean, lmp);
-                if (elapsed < 0) {
-                    return { title: 'Upcoming Cycle', tip: 'Selected start date is in the future.' };
-                }
-                var cycleDay = (elapsed % cycleLen) + 1;
-                var ovDayNum = Math.max(bleedLen + 1, cycleLen - 14);
-                var fertileStartNum = Math.max(bleedLen + 1, ovDayNum - 5);
-                if (cycleDay <= bleedLen) {
-                    return { title: 'Cycle Day ' + cycleDay + ' · Period', tip: 'Menstrual phase — prioritise hydration, iron-rich foods & rest.' };
-                }
-                if (cycleDay < fertileStartNum) {
-                    return { title: 'Cycle Day ' + cycleDay + ' · Follicular', tip: 'Post-period follicular phase — energy typically rises as oestrogen climbs.' };
-                }
-                if (cycleDay <= ovDayNum) {
-                    return { title: 'Cycle Day ' + cycleDay + ' · Fertile Window', tip: 'Approaching/at estimated ovulation — peak fertility days.' };
-                }
-                if (cycleDay >= cycleLen - 4) {
-                    return { title: 'Cycle Day ' + cycleDay + ' · PMS Window', tip: 'Late luteal phase — next period expected within ' + (cycleLen - cycleDay + 1) + ' days.' };
-                }
-                return { title: 'Cycle Day ' + cycleDay + ' · Luteal Phase', tip: 'Post-ovulation progesterone phase leading toward your next period.' };
-            }
-
-            function compute() {
-                var lmp = parseIsoLocal(lmpInput.value);
-                if (!lmp) return;
-                var bleedLen = Math.min(10, Math.max(2, parseInt(bleedRange.value, 10) || 5));
-                var cycleLen = Math.min(45, Math.max(21, parseInt(cycleRange.value, 10) || 28));
-
-                bleedVal.textContent = bleedLen;
-                cycleVal.textContent = cycleLen;
-                updateNotes(bleedLen, cycleLen);
-                summaryBadge.textContent = cycleLen + '-day cycle · ' + bleedLen + '-day period';
-
-                // Cycle 0 is the entered LMP cycle; cycles 1..7 give 6 full upcoming predictions + full 6-month calendar coverage
-                var allCycles = [];
-                for (var i = 0; i <= 7; i++) {
-                    var start = addDays(lmp, i * cycleLen);
-                    var end = addDays(start, bleedLen - 1);
-                    var nextStart = addDays(start, cycleLen);
-                    var ovDay = addDays(start, (cycleLen - 14) - 1);
-                    var fertileStart = addDays(ovDay, -5);
-                    var fertileEnd = ovDay;
-                    var pmsStart = addDays(start, -5);
-                    var pmsEnd = addDays(start, -1);
-                    allCycles.push({
-                        idx: i,
-                        start: start,
-                        end: end,
-                        nextStart: nextStart,
-                        ovDay: ovDay,
-                        fertileStart: fertileStart,
-                        fertileEnd: fertileEnd,
-                        pmsStart: pmsStart,
-                        pmsEnd: pmsEnd
-                    });
-                }
-
-                state.allCycles = allCycles;
-                state.predictions = allCycles.slice(1, 7); // Next 6 predicted periods
-                state.baseMonthDate = new Date(allCycles[1].start.getFullYear(), allCycles[1].start.getMonth(), 1);
-                // If current cycle's period or fertile window falls in the month right before next period, start calendar at LMP's month if recent
-                var today = new Date();
-                var todayClean = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-                if (diffDays(todayClean, lmp) >= 0 && diffDays(todayClean, lmp) <= cycleLen) {
-                    state.baseMonthDate = new Date(todayClean.getFullYear(), todayClean.getMonth(), 1);
-                }
-
-                // Summary cards
-                var nextP = state.predictions[0];
-                var daysUntil = diffDays(nextP.start, todayClean);
-                resNextStart.textContent = fmtMed(nextP.start);
-                if (daysUntil > 1) {
-                    resNextCountdown.textContent = 'In ' + daysUntil + ' days · Bleeding: ' + fmtRange(nextP.start, nextP.end);
-                } else if (daysUntil === 1) {
-                    resNextCountdown.textContent = 'Expected tomorrow · ' + fmtRange(nextP.start, nextP.end);
-                } else if (daysUntil === 0) {
-                    resNextCountdown.textContent = 'Expected today · ' + fmtRange(nextP.start, nextP.end);
-                } else {
-                    resNextCountdown.textContent = 'Predicted window: ' + fmtRange(nextP.start, nextP.end);
-                }
-
-                resPmsWindow.textContent = fmtRange(nextP.pmsStart, nextP.pmsEnd);
-
-                // Pick upcoming fertile window (cycle 0 if not yet passed, else cycle 1)
-                var activeFertileCycle = allCycles[0].fertileEnd.getTime() >= todayClean.getTime() ? allCycles[0] : allCycles[1];
-                resFertile.textContent = fmtRange(activeFertileCycle.fertileStart, activeFertileCycle.fertileEnd);
-
-                var phaseInfo = getTodayPhase(lmp, cycleLen, bleedLen);
-                resCurrentPhase.textContent = phaseInfo.title;
-                resPhaseTip.textContent = phaseInfo.tip;
-
-                // Render 6-period forecast table
-                var rowsHtml = '';
-                state.predictions.forEach(function (cy, idx) {
-                    var periodLabel = cy.start.getFullYear() === cy.end.getFullYear()
-                        ? (fmtRange(cy.start, cy.end) + ' ' + cy.start.getFullYear())
-                        : (fmtShort(cy.start) + ' ' + cy.start.getFullYear() + ' – ' + fmtShort(cy.end) + ' ' + cy.end.getFullYear());
-                    rowsHtml += '<tr>' +
-                        '<td>' + (idx + 1) + '</td>' +
-                        '<td><strong>' + periodLabel + '</strong></td>' +
-                        '<td>' + fmtRange(cy.pmsStart, cy.pmsEnd) + '</td>' +
-                        '<td>' + fmtRange(cy.fertileStart, cy.fertileEnd) + '</td>' +
-                        '<td>' + fmtShort(cy.ovDay) + '</td>' +
-                        '</tr>';
-                });
-                forecastBody.innerHTML = rowsHtml;
-
-                renderCalendarPair();
-            }
-
-            function classifyDay(d) {
-                // Priority: Period > Ovulation > Fertile > PMS
-                for (var i = 0; i < state.allCycles.length; i++) {
-                    if (inRange(d, state.allCycles[i].start, state.allCycles[i].end)) {
-                        return { cls: 'is-period', title: 'Expected Period Day' };
-                    }
-                }
-                for (var j = 0; j < state.allCycles.length; j++) {
-                    if (sameDay(d, state.allCycles[j].ovDay)) {
-                        return { cls: 'is-ovulation', title: 'Estimated Ovulation Day' };
-                    }
-                }
-                for (var k = 0; k < state.allCycles.length; k++) {
-                    if (inRange(d, state.allCycles[k].fertileStart, state.allCycles[k].fertileEnd)) {
-                        return { cls: 'is-fertile', title: 'Estimated Fertile Window' };
-                    }
-                }
-                for (var m = 1; m < state.allCycles.length; m++) {
-                    if (inRange(d, state.allCycles[m].pmsStart, state.allCycles[m].pmsEnd)) {
-                        return { cls: 'is-pms', title: 'Estimated PMS Window' };
-                    }
-                }
-                return { cls: '', title: '' };
-            }
-
-            function renderMonth(year, month) {
-                var today = new Date();
-                var firstDay = new Date(year, month, 1);
-                var startWk = firstDay.getDay();
-                var daysInMonth = new Date(year, month + 1, 0).getDate();
-
-                var html = '<div class="pc-month-box">';
-                html += '<div class="pc-month-title">' + FULL_MONTHS[month] + ' ' + year + '</div>';
-                html += '<div class="pc-weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>';
-                html += '<div class="pc-days">';
-                for (var e = 0; e < startWk; e++) html += '<span class="pc-day is-empty"></span>';
-                for (var day = 1; day <= daysInMonth; day++) {
-                    var d = new Date(year, month, day);
-                    var info = classifyDay(d);
-                    var cls = ['pc-day'];
-                    if (info.cls) cls.push(info.cls);
-                    if (sameDay(d, today)) cls.push('is-today');
-                    html += '<span class="' + cls.join(' ') + '"' + (info.title ? ' title="' + info.title + '"' : '') + '>' + day + '</span>';
-                }
-                html += '</div></div>';
-                return html;
-            }
-
-            function renderCalendarPair() {
-                if (!state.baseMonthDate) return;
-                var startOffset = state.pairIdx * 2;
-                var m1 = new Date(state.baseMonthDate.getFullYear(), state.baseMonthDate.getMonth() + startOffset, 1);
-                var m2 = new Date(state.baseMonthDate.getFullYear(), state.baseMonthDate.getMonth() + startOffset + 1, 1);
-                calendarGrid.innerHTML = renderMonth(m1.getFullYear(), m1.getMonth()) + renderMonth(m2.getFullYear(), m2.getMonth());
-                viewTabs.forEach(function (t) {
-                    var act = Number(t.getAttribute('data-pair')) === state.pairIdx;
-                    t.classList.toggle('is-active', act);
-                    t.setAttribute('aria-selected', act ? 'true' : 'false');
-                });
-            }
-
-            function formatIcsDate(d) {
-                return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-            }
-
-            function downloadIcs() {
-                if (!state.predictions.length) return;
-                var stamp = formatIcsDate(new Date()) + 'T090000Z';
-                var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MiGynae//Period Calculator//EN'];
-                state.predictions.slice(0, 3).forEach(function (cy, idx) {
-                    lines.push(
-                        'BEGIN:VEVENT',
-                        'UID:migynae-period-' + (idx + 1) + '-' + formatIcsDate(cy.start) + '@migynaeapp.com',
-                        'DTSTAMP:' + stamp,
-                        'DTSTART;VALUE=DATE:' + formatIcsDate(cy.start),
-                        'DTEND;VALUE=DATE:' + formatIcsDate(addDays(cy.end, 1)),
-                        'SUMMARY:MiGynae: Expected Period (Cycle ' + (idx + 1) + ')',
-                        'DESCRIPTION:Predicted period dates from migynaeapp.com/tools/period-calculator.',
-                        'END:VEVENT'
-                    );
-                });
-                lines.push('END:VCALENDAR');
-                var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-                var url = URL.createObjectURL(blob);
-                var a = document.createElement('a');
-                a.href = url;
-                a.download = 'migynae-period-reminders.ics';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-                if (typeof gtag === 'function') {
-                    gtag('event', 'tool_calendar_download', { tool_name: 'period_calculator' });
-                }
-            }
-
-            // Initialize default LMP 14 days ago
-            lmpInput.value = toIsoLocal(addDays(new Date(), -14));
-            compute();
-
-            lmpInput.addEventListener('change', compute);
-            bleedRange.addEventListener('input', compute);
-            cycleRange.addEventListener('input', compute);
-            bleedMinus.addEventListener('click', function () { bleedRange.value = Math.max(2, (parseInt(bleedRange.value, 10) || 5) - 1); compute(); });
-            bleedPlus.addEventListener('click', function () { bleedRange.value = Math.min(10, (parseInt(bleedRange.value, 10) || 5) + 1); compute(); });
-            cycleMinus.addEventListener('click', function () { cycleRange.value = Math.max(21, (parseInt(cycleRange.value, 10) || 28) - 1); compute(); });
-            cyclePlus.addEventListener('click', function () { cycleRange.value = Math.min(45, (parseInt(cycleRange.value, 10) || 28) + 1); compute(); });
-
-            quickBtns.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    lmpInput.value = toIsoLocal(addDays(new Date(), -(parseInt(btn.getAttribute('data-days-ago'), 10) || 0)));
-                    compute();
-                });
-            });
-
-            viewTabs.forEach(function (tab) {
-                tab.addEventListener('click', function () {
-                    state.pairIdx = parseInt(tab.getAttribute('data-pair'), 10) || 0;
-                    renderCalendarPair();
-                });
-            });
-
-            pcForm.addEventListener('submit', function (e) {
-                e.preventDefault();
-                compute();
-                if (window.innerWidth <= 960) {
-                    document.getElementById('pcResultsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-                if (typeof gtag === 'function') {
-                    gtag('event', 'tool_calculated', {
-                        tool_name: 'period_calculator',
-                        cycle_length: parseInt(cycleRange.value, 10) || 28,
-                        bleed_length: parseInt(bleedRange.value, 10) || 5
-                    });
-                }
-            });
-
-            downloadIcsBtn.addEventListener('click', downloadIcs);
-            printBtn.addEventListener('click', function () { window.print(); });
-            document.querySelectorAll('[data-cta]').forEach(function (el) {
-                el.addEventListener('click', function () {
-                    if (typeof gtag === 'function') {
-                        gtag('event', 'tool_app_cta_click', { tool_name: 'period_calculator', platform: el.getAttribute('data-cta') });
-                    }
-                });
+            f.addEventListener('load', function () {
+                fit();
+                try { new ResizeObserver(fit).observe(f.contentDocument.querySelector('.phone')); } catch (e) { setInterval(fit, 500); }
             });
         })();
-
         (function () {
             var toggle = document.querySelector('.mobile-menu');
             var nav = document.querySelector('.nav-links');

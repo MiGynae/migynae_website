@@ -2333,7 +2333,7 @@ def write_dual_file(path_single, path_index, html_content):
         f.write(html_content)
 
 SITEMAP_SKIP_DIRS = {
-    ".git", ".github", "css", "images", "js", "sitemaps",
+    ".git", ".github", "css", "demos", "images", "js", "sitemaps",
     "node_modules", ".well-known", "__pycache__",
 }
 SITEMAP_EXCLUDED_ROUTES = {"/404", "/blog-post", "/demos/pcos-quiz"}

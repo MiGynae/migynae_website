@@ -473,10 +473,24 @@
             .wm-stat-grid, .wm-answers-grid, .wm-related ul { grid-template-columns: minmax(0, 1fr); }
             .wm-article { padding: 24px 18px; }
         }
+        /* Interactive App Demo Frame */
+        .tl-demo { display: flex; flex-direction: column; align-items: center; padding: 12px 0 28px; }
+        .tl-demo iframe {
+            width: 100%; max-width: 414px; min-height: 760px; border: 0; border-radius: 32px;
+            box-shadow: 0 14px 44px rgba(90, 60, 120, 0.22); background: #e7d9ec; display: block;
+        }
+        .tl-demo-note {
+            max-width: 440px; text-align: center; font-size: 0.86rem; color: #5d6474;
+            margin: 16px auto 0; line-height: 1.55;
+        }
+        @media (max-width: 640px) {
+            .tl-demo { padding: 8px 0 22px; }
+            .tl-demo iframe { min-height: 740px; border-radius: 26px; }
+        }
     </style>
 </head>
 <body>
-            <header>
+                <header>
         <nav class="container">
             <a href="/" class="logo" style="text-decoration:none;">
                 <div class="logo-mark">M</div>
@@ -570,7 +584,7 @@
                 <span class="wm-eyebrow"><i class="fas fa-calendar-week"></i> Free Pregnancy Converter</span>
                 <h1>Pregnancy Weeks to Months Calculator &amp; Chart</h1>
                 <p class="wm-hero-sub">
-                    Instantly convert pregnancy weeks (1 to 42) into months and trimesters—complete with Indian fruit baby size comparisons, fetal development milestones, and recommended India prenatal scans.
+                    Use the interactive MiGynae Due Date &amp; Pregnancy Weeks preview below to find your current week and explore your baby&#39;s fruit size from weeks 4 to 40, plus our complete weeks-to-months chart.
                 </p>
                 <div class="wm-reviewer-bar">
                     <i class="fas fa-user-md"></i>
@@ -582,125 +596,9 @@
 
     <main id="mainContent">
         <div class="wm-app-wrap">
-            <section class="wm-shell" aria-label="Interactive Pregnancy Weeks to Months Calculator">
-                <!-- Left Panel: Controls -->
-                <div class="wm-panel">
-                    <div class="wm-panel-head">
-                        <h2><i class="fas fa-sliders-h"></i> Choose Your Week</h2>
-                    </div>
-
-                    <div class="wm-mode-tabs" role="tablist" aria-label="Input mode">
-                        <button type="button" class="wm-mode-btn is-active" data-mode="week" role="tab" aria-selected="true">By Week (1–42)</button>
-                        <button type="button" class="wm-mode-btn" data-mode="lmp" role="tab" aria-selected="false">By Last Period (LMP)</button>
-                    </div>
-
-                    <div class="wm-mode-pane is-active" id="paneWeek">
-                        <label class="wm-label" for="wmRange">
-                            <span>How many weeks pregnant?</span>
-                        </label>
-                        <div class="wm-stepper">
-                            <button type="button" class="wm-step-btn" id="wmMinus" aria-label="Previous week">&minus;</button>
-                            <div class="wm-week-display" aria-live="polite">
-                                <strong id="wmWeekVal">24</strong><span>weeks</span>
-                            </div>
-                            <button type="button" class="wm-step-btn" id="wmPlus" aria-label="Next week">+</button>
-                        </div>
-                        <input type="range" id="wmRange" class="wm-range" min="1" max="42" value="24" aria-label="Pregnancy week slider from 1 to 42">
-                        <div class="wm-ticks">
-                            <span>Wk 1</span>
-                            <span>Wk 14 (2nd)</span>
-                            <span>Wk 28 (3rd)</span>
-                            <span>Wk 42</span>
-                        </div>
-
-                        <p class="wm-quick-label">Most-Searched Weeks</p>
-                        <div class="wm-chips" id="wmQuickChips">
-                            <button type="button" class="wm-chip" data-wk="8">8 wks</button>
-                            <button type="button" class="wm-chip" data-wk="12">12 wks</button>
-                            <button type="button" class="wm-chip" data-wk="16">16 wks</button>
-                            <button type="button" class="wm-chip" data-wk="20">20 wks</button>
-                            <button type="button" class="wm-chip is-active" data-wk="24">24 wks</button>
-                            <button type="button" class="wm-chip" data-wk="26">26 wks</button>
-                            <button type="button" class="wm-chip" data-wk="28">28 wks</button>
-                            <button type="button" class="wm-chip" data-wk="32">32 wks</button>
-                            <button type="button" class="wm-chip" data-wk="36">36 wks</button>
-                            <button type="button" class="wm-chip" data-wk="40">40 wks</button>
-                        </div>
-                    </div>
-
-                    <div class="wm-mode-pane" id="paneLmp">
-                        <label class="wm-label" for="wmLmpInput">
-                            <span>First day of your last period (LMP)</span>
-                        </label>
-                        <input type="date" id="wmLmpInput" class="wm-date-input">
-                        <div class="wm-lmp-note" id="wmLmpResult">
-                            Enter your LMP date to calculate your current gestational week and estimated due date automatically.
-                        </div>
-                    </div>
-
-                    <a href="/tools/pregnancy-due-date-calculator" class="wm-cross-link">
-                        Want EDD by Ultrasound, Conception or IVF? Open Due Date Calculator &rarr;
-                    </a>
-                </div>
-
-                <!-- Right Panel: Live Dashboard -->
-                <div class="wm-panel" aria-live="polite">
-                    <div class="wm-panel-head">
-                        <h2><i class="fas fa-baby"></i> <span id="wmHeadingWeek">Week 24 Pregnancy Summary</span></h2>
-                    </div>
-
-                    <div class="wm-progress-box">
-                        <div class="wm-prog-meta">
-                            <span id="wmProgLabel">Week 24 of 40 (60% complete)</span>
-                            <span id="wmWeeksLeft">16 weeks to due date</span>
-                        </div>
-                        <div class="wm-prog-track"><div class="wm-prog-fill" id="wmProgFill"></div></div>
-                        <div class="wm-tri-labels">
-                            <span>1st Trimester (1–13)</span>
-                            <span style="text-align:center;">2nd Trimester (14–27)</span>
-                            <span style="text-align:right;">3rd Trimester (28–40)</span>
-                        </div>
-                    </div>
-
-                    <div class="wm-stat-grid">
-                        <div class="wm-stat month">
-                            <div class="wm-stat-kicker"><i class="fas fa-calendar"></i> Pregnancy Month</div>
-                            <div class="wm-stat-val" id="wmMonthMain">6th Month</div>
-                            <div class="wm-stat-sub" id="wmMonthExact">~5.5 exact calendar months (24 &divide; 4.345)</div>
-                        </div>
-                        <div class="wm-stat trimester">
-                            <div class="wm-stat-kicker"><i class="fas fa-layer-group"></i> Trimester &amp; Term</div>
-                            <div class="wm-stat-val" id="wmTrimesterVal">2nd Trimester</div>
-                            <div class="wm-stat-sub" id="wmTermNote">Second trimester spans Weeks 14–27</div>
-                        </div>
-                        <div class="wm-stat size">
-                            <div class="wm-stat-kicker"><i class="fas fa-apple-alt"></i> Approx. Baby Size</div>
-                            <div class="wm-stat-val" id="wmBabySize">Ear of Corn / Bhutta</div>
-                            <div class="wm-stat-sub" id="wmBabyStats">Length ~30 cm &middot; Weight ~600 g</div>
-                        </div>
-                        <div class="wm-stat scan">
-                            <div class="wm-stat-kicker"><i class="fas fa-stethoscope"></i> India Scan / Test Window</div>
-                            <div class="wm-stat-val" id="wmScanTitle">OGTT Glucose Screening</div>
-                            <div class="wm-stat-sub" id="wmScanDesc">Gestational diabetes &amp; Hb check (24–28 wks)</div>
-                        </div>
-                    </div>
-
-                    <div class="wm-milestone-box">
-                        <h3><i class="fas fa-heart"></i> What&#39;s Happening at <span id="wmMileWk">Week 24</span></h3>
-                        <p id="wmMileText">Your baby's lungs are developing surfactant, inner-ear balance is maturing, and kicks feel noticeably stronger and more patterned.</p>
-                    </div>
-
-                    <div class="wm-inline-cta">
-                        <div>
-                            <h3>Get weekly baby updates &amp; Indian diet plans free</h3>
-                            <p>Track week-by-week growth, scan reminders, daily kicks, and OB-GYN answers in the MiGynae App.</p>
-                        </div>
-                        <div class="wm-inline-btns">
-                            <a href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" class="wm-store-pill android" target="_blank" rel="noopener" data-cta="android"><i class="fab fa-google-play"></i> Android Free</a>
-                            <a href="https://apps.apple.com/in/app/migynae/id6748379521" class="wm-store-pill ios" target="_blank" rel="noopener" data-cta="ios"><i class="fab fa-apple"></i> iOS Free</a>
-                        </div>
-                    </div>
-                </div>
+            <section class="tl-demo" aria-label="Interactive Pregnancy Weeks &amp; Baby Size Calculator demo">
+                <iframe id="demoFrame" src="/demos/due-date-calculator.html" title="Interactive demo of the MiGynae Due Date &amp; Pregnancy Weeks Calculator" width="414" height="828"></iframe>
+                <p class="tl-demo-note">Preview of the real week-by-week tracker. Calculate your current week from your last period, explore baby&#39;s fruit size from weeks 4 to 40, and unlock the full guide in the free MiGynae app.</p>
             </section>
         </div>
 
@@ -708,7 +606,7 @@
             <article class="wm-article">
                 <h2>Complete Pregnancy Weeks to Months &amp; Trimesters Chart</h2>
                 <p>
-                    Click any row below to inspect its exact baby size and Indian prenatal test window in the calculator above. Because a calendar month averages <strong>4.345 weeks</strong> (not 4 weeks), 40 gestational weeks span 9 full calendar months (just over 9 calendar months from LMP):
+                    Click any row below to jump straight to that week&#39;s baby size preview in the interactive tracker above. Because a calendar month averages <strong>4.345 weeks</strong> (not 4 weeks), 40 gestational weeks span 9 full calendar months (just over 9 calendar months from LMP):
                 </p>
                 <div class="wm-table-wrap">
                     <table class="wm-table" id="wmChartTable">
@@ -825,7 +723,7 @@
         </div>
     </main>
 
-            <footer>
+                <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
@@ -884,221 +782,38 @@
         </div>
     </footer>
 
-    <script>
+        <script>
         (function () {
-            var WEEK_DATA = {
-                1:  { size: 'Pre-conception', stats: 'Cycle begins · Follicle preparing', scan: 'Start Folic Acid', scanDesc: 'Begin daily folic acid & preconception prep', mile: 'Pregnancy counting starts on Day 1 of your last period so doctors have a consistent medical timeline.' },
-                2:  { size: 'Egg Maturing', stats: 'Ovulation approaching', scan: 'Fertile Window', scanDesc: 'Ovulation & fertilisation typically occur around end of Week 2', mile: 'Your ovary prepares to release a mature egg; fertilisation occurs near the end of Week 2 in a 28-day cycle.' },
-                3:  { size: 'Microscopic Seed', stats: 'Cell cluster (~0.1 mm)', scan: 'Implantation Begins', scanDesc: 'Too early for most home urine tests', mile: 'The fertilised egg travels to your uterus and begins implanting into the nutrient-rich lining.' },
-                4:  { size: 'Mustard Seed (Rai)', stats: 'Length ~2 mm', scan: 'Home Pregnancy Test', scanDesc: 'Take UPT around missed period day & book 1st OB visit', mile: 'hCG rises quickly; the amniotic sac and early placenta start forming right as your period is missed.' },
-                5:  { size: 'Sesame Seed (Til)', stats: 'Length ~3 mm', scan: 'Initial Prenatal Labs', scanDesc: 'Confirm pregnancy & review thyroid/Hb/folic acid', mile: 'The neural tube (future brain & spinal cord) and tiny primitive heart tube begin developing.' },
-                6:  { size: 'Sweet Pea / Dal', stats: 'Length ~6 mm', scan: 'Early Dating Scan (6–8 wks)', scanDesc: 'Confirms gestational sac & early heartbeat', mile: 'Tiny arm and leg buds appear, and a rhythmic cardiac flicker can often be spotted on early ultrasound.' },
-                7:  { size: 'Blueberry / Black Chana', stats: 'Length ~1.3 cm', scan: 'Dating / Viability Scan', scanDesc: 'Baseline blood group, CBC, TSH & sugar tests', mile: 'Facial features like eye lenses and tiny nostrils begin shaping; morning sickness may peak now.' },
-                8:  { size: 'Rajma Bean', stats: 'Length ~1.6 cm · ~1 g', scan: 'First OB-GYN Booking', scanDesc: 'Complete first-trimester blood & urine panel', mile: 'Webbed fingers and toes form, and your baby makes tiny spontaneous movements too small to feel yet.' },
-                9:  { size: 'Grape (Angoor)', stats: 'Length ~2.3 cm · ~2 g', scan: 'Plan NT Scan Window', scanDesc: 'Book your 11–13 week NT/NB ultrasound early', mile: 'All essential organ foundations are in place as your embryo transitions into the fetal stage.' },
-                10: { size: 'Gooseberry (Amla)', stats: 'Length ~3.1 cm · ~4 g', scan: 'Prep for Screening', scanDesc: 'Review Double Marker & NT scan options with doctor', mile: 'Vital organs including kidneys, liver, and brain begin functioning and tiny fingernails start forming.' },
-                11: { size: 'Fig (Anjeer)', stats: 'Length ~4.1 cm · ~7 g', scan: 'NT / NB Scan Opens', scanDesc: 'Nuchal translucency scan + Double Marker (11–13+6 wks)', mile: 'Baby is stretching and kicking inside; tooth buds and distinct fingers and toes are developing.' },
-                12: { size: 'Indian Lime (Nimbu)', stats: 'Length ~5.4 cm · ~14 g', scan: 'NT Scan + Double Marker', scanDesc: 'Key 1st-trimester chromosomal screening window', mile: 'Reflexes are emerging—baby can curl tiny toes and make sucking movements; nausea often begins easing soon.' },
-                13: { size: 'Pea Pod / Matar', stats: 'Length ~7.4 cm · ~23 g', scan: 'End of 1st Trimester', scanDesc: 'Final week for NT/NB scan (up to 13w 6d)', mile: 'Vocal cords and unique fingerprints are forming as you wrap up the first trimester milestone.' },
-                14: { size: 'Lemon (Bada Nimbu)', stats: 'Length ~8.7 cm · ~43 g', scan: '2nd Trimester Checkup', scanDesc: 'Iron, calcium & protein nutrition ramp up', mile: 'Welcome to the 2nd trimester! Baby can squint, frown, and practice gentle breathing motions.' },
-                15: { size: 'Small Apple (Seb)', stats: 'Length ~10.1 cm · ~70 g', scan: 'Routine Antenatal Visit', scanDesc: 'BP, weight & haemoglobin monitoring', mile: 'Bones are hardening and baby can sense bright light filtering through your belly wall.' },
-                16: { size: 'Sweet Lime (Mosambi)', stats: 'Length ~11.6 cm · ~100 g', scan: 'Quadruple Marker (If Needed)', scanDesc: 'Offered 15–20 wks if Double Marker was missed', mile: 'Baby hears your heartbeat and voice; eyes move gently behind closed lids and posture straightens.' },
-                17: { size: 'Pomegranate (Anaar)', stats: 'Length ~13 cm · ~140 g', scan: 'Book Anomaly Scan', scanDesc: 'Schedule Level-2 TIFFA scan for Weeks 18–20', mile: 'Protective body fat begins forming under baby\'s skin and the umbilical cord grows thicker and stronger.' },
-                18: { size: 'Capsicum (Shimla Mirch)', stats: 'Length ~14.2 cm · ~190 g', scan: 'Anomaly (TIFFA) Scan Opens', scanDesc: 'Detailed organ scan between Weeks 18 and 22', mile: 'Ears reach their final position and baby can yawn and hiccup—some mums notice faint flutters now.' },
-                19: { size: 'Ripe Mango (Aam)', stats: 'Length ~15.3 cm · ~240 g', scan: 'Level-2 Anomaly Scan', scanDesc: 'Checks baby\'s heart, brain, spine & placenta', mile: 'Creamy protective vernix coats your baby\'s skin and sensory brain regions for taste and hearing develop rapidly.' },
-                20: { size: 'Banana (Kela)', stats: 'Length ~25.6 cm · ~300 g', scan: 'Prime Anomaly Scan Week', scanDesc: 'Halfway mark! Complete TIFFA ultrasound by 22 wks', mile: 'You are halfway to full term! Baby swallows amniotic fluid regularly and movements grow clearer.' },
-                21: { size: 'Carrot (Gajar)', stats: 'Length ~26.7 cm · ~360 g', scan: 'Anomaly Scan Follow-up', scanDesc: 'Review fetal echo / cervical length if advised', mile: 'Baby\'s taste buds are active and kicks become more coordinated—often busiest when you lie down to rest.' },
-                22: { size: 'Small Papaya', stats: 'Length ~27.8 cm · ~430 g', scan: 'Routine OB-GYN Checkup', scanDesc: 'Confirm placenta position & review iron/calcium', mile: 'Eyebrows, eyelashes, and tiny fingernails are clearly formed; baby responds to familiar soothing voices.' },
-                23: { size: 'Large Brinjal (Baingan)', stats: 'Length ~28.9 cm · ~500 g', scan: 'Prep for Sugar Test', scanDesc: 'OGTT glucose screen comes up between 24–28 wks', mile: 'Lungs begin preparing for life outside the womb and rapid eye movements occur during baby\'s sleep cycles.' },
-                24: { size: 'Ear of Corn (Bhutta)', stats: 'Length ~30 cm · ~600 g', scan: 'OGTT Glucose Screening', scanDesc: 'Gestational diabetes & CBC/Hb check (24–28 wks)', mile: 'Baby\'s lungs start producing surfactant, inner-ear balance matures, and kicks feel noticeably stronger.' },
-                25: { size: 'Cauliflower (Phool Gobhi)', stats: 'Length ~34.6 cm · ~660 g', scan: 'Glucose & Hb Check', scanDesc: 'Check blood sugar, anaemia & blood pressure', mile: 'Baby fills out with healthy fat deposits, hands can make tight fists, and sleep-wake cycles emerge.' },
-                26: { size: 'Bottle Gourd (Lauki)', stats: 'Length ~35.6 cm · ~760 g', scan: 'Tdap Vaccine Planning', scanDesc: 'Usually given between Weeks 27 and 36', mile: 'Eyes begin opening for the first time and baby reacts to loud sounds or gentle belly touches.' },
-                27: { size: 'Cabbage (Patta Gobhi)', stats: 'Length ~36.6 cm · ~875 g', scan: 'Tdap / Anti-D (If Rh-)', scanDesc: 'End of 2nd trimester checkup & vaccination', mile: 'Brain tissue grooves deepen rapidly; you are finishing the second trimester strong.' },
-                28: { size: 'Small Coconut (Nariyal)', stats: 'Length ~37.6 cm · ~1.0 kg', scan: 'Start Daily Kick Counts', scanDesc: '3rd trimester begins · Growth scan 28–32 wks', mile: 'Welcome to the 3rd trimester! Begin daily baby kick counting and watch your baby\'s regular active times.' },
-                29: { size: 'Muskmelon (Kharbuja)', stats: 'Length ~38.6 cm · ~1.15 kg', scan: 'Growth Scan Window', scanDesc: 'Checks fetal weight, amniotic fluid (AFI) & Doppler', mile: 'Muscles and lungs continue maturing rapidly—prioritise iron, calcium, and protein every day.' },
-                30: { size: 'Large Cabbage', stats: 'Length ~39.9 cm · ~1.3 kg', scan: 'Growth & Doppler Scan', scanDesc: 'Bi-weekly OB visits start around now', mile: 'Baby\'s brain controls body temperature better and lanugo (soft body hair) begins shedding.' },
-                31: { size: 'Green Coconut (Daab)', stats: 'Length ~41.1 cm · ~1.5 kg', scan: 'Antenatal BP & Urine Check', scanDesc: 'Watch for swelling, headaches & daily kick count', mile: 'All five senses are now active; baby may start settling toward a head-down position soon.' },
-                32: { size: 'Medium Papaya (Papeeta)', stats: 'Length ~42.4 cm · ~1.7 kg', scan: 'Growth Scan (32 wks)', scanDesc: 'Verify baby\'s weight percentile & fluid levels', mile: 'Toenails and fingernails are fully formed and baby practices rhythmic breathing movements daily.' },
-                33: { size: 'Pineapple (Ananas)', stats: 'Length ~43.7 cm · ~1.9 kg', scan: 'Antenatal Visit + Hb', scanDesc: 'Check haemoglobin before delivery month', mile: 'Skull bones stay flexible for delivery while your baby\'s immune system receives protective antibodies from you.' },
-                34: { size: 'Medium Melon', stats: 'Length ~45 cm · ~2.15 kg', scan: 'Pack Hospital Bag', scanDesc: 'Discuss birth plan & pain relief with OB-GYN', mile: 'Central nervous system and lungs mature rapidly; space gets cosier so kicks feel more like rolls and stretches.' },
-                35: { size: 'Honeydew Melon', stats: 'Length ~46.2 cm · ~2.4 kg', scan: 'Pre-Delivery Labs', scanDesc: 'Review GBS / CBC / scan reports with doctor', mile: 'Kidneys are fully developed and baby gains roughly 200–250 grams per week in healthy subcutaneous fat.' },
-                36: { size: 'Large Papaya', stats: 'Length ~47.4 cm · ~2.6 kg', scan: 'Final Growth + Doppler Scan', scanDesc: 'Confirms head-down position, AFI & placental flow', mile: 'Weekly OB-GYN visits begin! Baby may drop lower into your pelvis ("lightening"), easing rib pressure.' },
-                37: { size: 'Winter Melon (Petha)', stats: 'Length ~48.6 cm · ~2.9 kg', scan: 'Early Term Reached!', scanDesc: 'Weekly checkups · Keep Contraction Timer handy', mile: 'Baby is clinically Early Term—organs are ready to transition outside the womb and lungs keep polishing.' },
-                38: { size: 'Pumpkin (Kaddu)', stats: 'Length ~49.8 cm · ~3.1 kg', scan: 'Weekly OB Checkup', scanDesc: 'Watch for labour signs, leaking fluid & 5-1-1 rule', mile: 'Firm grasp reflex, fully matured vocal cords, and steady brain growth continue as birth approaches.' },
-                39: { size: 'Small Watermelon (Tarbooz)', stats: 'Length ~50.7 cm · ~3.3 kg', scan: 'Full Term Reached!', scanDesc: 'Weekly NST / checkup as advised by doctor', mile: 'Clinically Full Term! Baby\'s brain and lungs are mature, and skin is smooth and plump.' },
-                40: { size: 'Watermelon (Tarbooz)', stats: 'Length ~51.2 cm · ~3.4 kg', scan: 'Estimated Due Date Week', scanDesc: 'Only ~5% deliver on exact EDD; stay in touch with OB', mile: 'You have reached 40 weeks! Stay alert to contractions, water breaking, and normal baby movement patterns.' },
-                41: { size: 'Watermelon (Late Term)', stats: 'Length ~51.7 cm · ~3.55 kg', scan: 'Late-Term Monitoring', scanDesc: 'NST & amniotic fluid checks; discuss induction plan', mile: 'Your doctor will monitor baby\'s heartbeat and amniotic fluid closely to keep late-term delivery safe.' },
-                42: { size: 'Watermelon (Post-Term)', stats: 'Length ~52 cm · ~3.65 kg', scan: 'Post-Term Obstetric Care', scanDesc: 'Close hospital monitoring or planned induction', mile: 'At 42 weeks, doctors typically recommend active delivery planning to keep both mum and baby healthy.' }
-            };
-
-            function getMonthInfo(w) {
-                var running;
-                if (w <= 4) running = '1st Month';
-                else if (w <= 8) running = '2nd Month';
-                else if (w <= 13) running = '3rd Month';
-                else if (w <= 17) running = '4th Month';
-                else if (w <= 22) running = '5th Month';
-                else if (w <= 27) running = '6th Month';
-                else if (w <= 31) running = '7th Month';
-                else if (w <= 35) running = '8th Month';
-                else if (w <= 40) running = '9th Month';
-                else running = '9+ Months (Late Term)';
-
-                var calMonths = (w / 4.345).toFixed(1);
-                var tri = w <= 13 ? '1st Trimester' : (w <= 27 ? '2nd Trimester' : '3rd Trimester');
-                var term;
-                if (w < 14) term = 'First trimester spans Weeks 1–13';
-                else if (w < 28) term = 'Second trimester spans Weeks 14–27';
-                else if (w < 37) term = 'Third trimester spans Weeks 28–40';
-                else if (w <= 38) term = 'Early Term (37–38+6 weeks)';
-                else if (w <= 40) term = 'Full Term (39–40+6 weeks)';
-                else if (w === 41) term = 'Late Term (41–41+6 weeks)';
-                else term = 'Post-Term (42+ weeks)';
-
-                return { running: running, calMonths: calMonths, tri: tri, term: term };
+            var f = document.getElementById('demoFrame');
+            if (!f) return;
+            function fit() {
+                try {
+                    var d = f.contentDocument;
+                    var ph = d.querySelector('.phone');
+                    if (!ph) return;
+                    var h = Math.ceil(ph.getBoundingClientRect().height) + 48;
+                    if (h > 400) f.style.height = h + 'px';
+                } catch (e) {}
             }
-
-            var rangeEl = document.getElementById('wmRange');
-            var weekValEl = document.getElementById('wmWeekVal');
-            var minusBtn = document.getElementById('wmMinus');
-            var plusBtn = document.getElementById('wmPlus');
-            var chips = document.querySelectorAll('#wmQuickChips .wm-chip');
-            var modeBtns = document.querySelectorAll('.wm-mode-btn');
-            var paneWeek = document.getElementById('paneWeek');
-            var paneLmp = document.getElementById('paneLmp');
-            var lmpInput = document.getElementById('wmLmpInput');
-            var lmpResult = document.getElementById('wmLmpResult');
-            var chartRows = document.querySelectorAll('#wmChartTable tbody tr');
-
-            var headingWeek = document.getElementById('wmHeadingWeek');
-            var progLabel = document.getElementById('wmProgLabel');
-            var weeksLeft = document.getElementById('wmWeeksLeft');
-            var progFill = document.getElementById('wmProgFill');
-            var monthMain = document.getElementById('wmMonthMain');
-            var monthExact = document.getElementById('wmMonthExact');
-            var trimesterVal = document.getElementById('wmTrimesterVal');
-            var termNote = document.getElementById('wmTermNote');
-            var babySize = document.getElementById('wmBabySize');
-            var babyStats = document.getElementById('wmBabyStats');
-            var scanTitle = document.getElementById('wmScanTitle');
-            var scanDesc = document.getElementById('wmScanDesc');
-            var mileWk = document.getElementById('wmMileWk');
-            var mileText = document.getElementById('wmMileText');
-
-            var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-            function addDays(d, n) { var r = new Date(d.getFullYear(), d.getMonth(), d.getDate()); r.setDate(r.getDate() + n); return r; }
-            function toIsoLocal(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-
-            function renderWeek(wk, extraDaysText) {
-                wk = Math.min(42, Math.max(1, parseInt(wk, 10) || 24));
-                rangeEl.value = wk;
-                weekValEl.textContent = wk;
-
-                var info = getMonthInfo(wk);
-                var data = WEEK_DATA[wk] || WEEK_DATA[24];
-                var pct = Math.min(100, Math.round((wk / 40) * 100));
-                var rem = Math.max(0, 40 - wk);
-
-                headingWeek.textContent = 'Week ' + wk + (extraDaysText ? ' (' + extraDaysText + ')' : '') + ' Pregnancy Summary';
-                progLabel.textContent = 'Week ' + wk + ' of 40 (' + pct + '% complete)';
-                weeksLeft.textContent = rem > 0 ? (rem + (rem === 1 ? ' week' : ' weeks') + ' to 40-week mark') : 'Reached 40-week full-term mark';
-                progFill.style.width = pct + '%';
-
-                monthMain.textContent = info.running;
-                monthExact.textContent = '~' + info.calMonths + ' exact calendar months (' + wk + ' ÷ 4.345)';
-                trimesterVal.textContent = info.tri;
-                termNote.textContent = info.term;
-                babySize.textContent = data.size;
-                babyStats.textContent = data.stats;
-                scanTitle.textContent = data.scan;
-                scanDesc.textContent = data.scanDesc;
-                mileWk.textContent = 'Week ' + wk;
-                mileText.textContent = data.mile;
-
-                chips.forEach(function (c) { c.classList.toggle('is-active', Number(c.getAttribute('data-wk')) === wk); });
-                chartRows.forEach(function (row) {
-                    var txt = row.cells[1].textContent;
-                    var m = txt.match(/(\d+)\s*[–-]\s*(\d+)/);
-                    var hit = m && wk >= Number(m[1]) && wk <= Number(m[2]);
-                    row.classList.toggle('is-highlighted', !!hit);
-                });
-            }
-
-            function computeFromLmp() {
-                var parts = (lmpInput.value || '').split('-');
-                if (parts.length !== 3) return;
-                var lmp = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-                var today = new Date();
-                var diffD = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(lmp.getFullYear(), lmp.getMonth(), lmp.getDate())) / 86400000);
-                var edd = addDays(lmp, 280);
-                var eddStr = edd.getDate() + ' ' + MONTHS[edd.getMonth()] + ' ' + edd.getFullYear();
-
-                if (diffD < 0) {
-                    lmpResult.textContent = 'Please select an LMP date in the past.';
-                    return;
-                }
-                var wks = Math.floor(diffD / 7);
-                var remD = diffD % 7;
-                var clampedWk = Math.min(42, Math.max(1, wks));
-                lmpResult.innerHTML = 'You are approximately <strong>' + wks + ' weeks, ' + remD + ' days</strong> pregnant &middot; Est. Due Date: <strong>' + eddStr + '</strong>.';
-                renderWeek(clampedWk, wks + 'w ' + remD + 'd');
-                if (typeof gtag === 'function') {
-                    gtag('event', 'tool_calculated', { tool_name: 'pregnancy_weeks_to_months', mode: 'lmp', week: clampedWk });
-                }
-            }
-
-            // Defaults
-            lmpInput.value = toIsoLocal(addDays(new Date(), -168)); // 24 weeks ago
-            renderWeek(24);
-
-            rangeEl.addEventListener('input', function () { renderWeek(rangeEl.value); });
-            minusBtn.addEventListener('click', function () { renderWeek((parseInt(rangeEl.value, 10) || 24) - 1); });
-            plusBtn.addEventListener('click', function () { renderWeek((parseInt(rangeEl.value, 10) || 24) + 1); });
-
-            chips.forEach(function (chip) {
-                chip.addEventListener('click', function () {
-                    renderWeek(chip.getAttribute('data-wk'));
-                    if (typeof gtag === 'function') {
-                        gtag('event', 'tool_calculated', { tool_name: 'pregnancy_weeks_to_months', mode: 'quick_chip', week: Number(chip.getAttribute('data-wk')) });
-                    }
-                });
+            f.addEventListener('load', function () {
+                fit();
+                try { new ResizeObserver(fit).observe(f.contentDocument.querySelector('.phone')); } catch (e) { setInterval(fit, 500); }
             });
-
-            chartRows.forEach(function (row) {
+            var rows = document.querySelectorAll('#wmChartTable tbody tr[data-jump-wk]');
+            rows.forEach(function (row) {
+                row.style.cursor = 'pointer';
                 row.addEventListener('click', function () {
-                    var targetWk = row.getAttribute('data-jump-wk');
-                    if (targetWk) {
-                        renderWeek(targetWk);
-                        document.getElementById('mainContent').scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                });
-            });
-
-            modeBtns.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    var mode = btn.getAttribute('data-mode');
-                    modeBtns.forEach(function (b) {
-                        var act = b === btn;
-                        b.classList.toggle('is-active', act);
-                        b.setAttribute('aria-selected', act ? 'true' : 'false');
-                    });
-                    paneWeek.classList.toggle('is-active', mode === 'week');
-                    paneLmp.classList.toggle('is-active', mode === 'lmp');
-                    if (mode === 'lmp') computeFromLmp();
-                });
-            });
-
-            lmpInput.addEventListener('change', computeFromLmp);
-            document.querySelectorAll('[data-cta]').forEach(function (el) {
-                el.addEventListener('click', function () {
-                    if (typeof gtag === 'function') {
-                        gtag('event', 'tool_app_cta_click', { tool_name: 'pregnancy_weeks_to_months', platform: el.getAttribute('data-cta') });
-                    }
+                    var wk = Math.min(40, Math.max(4, Number(row.getAttribute('data-jump-wk')) || 14));
+                    try {
+                        if (f.contentWindow && typeof f.contentWindow.openWeek === 'function') {
+                            f.contentWindow.openWeek(wk);
+                            fit();
+                        }
+                    } catch (e) {}
+                    f.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 });
             });
         })();
-
         (function () {
             var toggle = document.querySelector('.mobile-menu');
             var nav = document.querySelector('.nav-links');

@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<title>Try the Ovulation Tracker | MiGynae App</title>
+<style>
+  :root{--coral:#e4868e;--coral-d:#d4616f;--coralbg:#fdeef0;--ink:#2b2730;--muted:#8c8690;--line:#f0e6ee;--teal:#4fa69f;--gold:#c99a5b;
+    --serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Color Emoji',sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#e7d9ec;font-family:var(--sans);color:var(--ink);display:flex;justify-content:center;padding:24px 12px;-webkit-font-smoothing:antialiased;}
+  .phone{width:390px;max-width:100%;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(90,60,120,.22);position:relative;min-height:760px;}
+  .screen{display:none;} .screen.on{display:block;animation:fade .35s ease;}
+  .intro.on,.res.on{display:flex;flex-direction:column;justify-content:center;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .logo-badge{width:56px;height:56px;border-radius:50%;background:#fff;padding:4px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 6px rgba(90,60,120,.18);}
+  .logo-badge img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+  .intro{background:linear-gradient(160deg,#9a6bbd,#c479a9 55%,#e4868e);color:#fff;padding:26px 22px 28px;text-align:center;min-height:760px;}
+  .pill{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin:0 auto 16px;}
+  .intro h1{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.2;margin-bottom:12px;}
+  .intro h1 em{font-style:normal;color:#ffe3ea;}
+  .intro p{font-size:13.5px;color:#fdeef0;line-height:1.6;max-width:300px;margin:0 auto 22px;}
+  .btn{display:block;width:100%;border:none;cursor:pointer;font-family:var(--sans);font-size:15px;font-weight:700;padding:15px;border-radius:14px;background:#fff;color:var(--coral-d);box-shadow:0 6px 18px rgba(0,0,0,.18);}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);box-shadow:none;margin-top:10px;font-size:13px;font-weight:600;padding:12px;text-decoration:none}
+  .intro .hint{font-size:11px;color:#ffe3ea;margin-top:14px;}
+  .topbar{background:var(--coral-d);color:#fff;padding:10px 16px;font-size:12px;display:flex;align-items:center;gap:8px;}
+  .topbar .b{margin-left:auto;background:rgba(255,255,255,.2);border:none;color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer;}
+  .preview{position:relative;background:#000;}
+  .preview>img{width:100%;display:block;}
+  .hot{position:absolute;left:5%;width:90%;cursor:pointer;background:transparent;}
+  .hot .ring{position:absolute;inset:4px;border:3px solid var(--coral-d);border-radius:22px;animation:pulse 1.3s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,97,111,.5)}70%{box-shadow:0 0 0 14px rgba(212,97,111,0)}100%{box-shadow:0 0 0 0 rgba(212,97,111,0)}}
+  .ptr{position:absolute;left:50%;transform:translateX(-50%);background:var(--coral-d);color:#fff;font-size:12px;font-weight:600;padding:8px 13px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:bob 1.1s infinite;z-index:2;}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+  /* date input */
+  .di{background:#fff;min-height:760px;padding:22px 20px;}
+  .di h2{font-family:var(--serif);font-size:24px;color:var(--ink);line-height:1.25;margin-bottom:6px;}
+  .di h2 .hl{color:var(--coral-d);}
+  .di .dsub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.5;}
+  .mrow{display:flex;align-items:center;justify-content:center;gap:16px;padding:4px 0 10px;}
+  .mrow .mn{font-size:16px;font-weight:600;}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+  .dow{text-align:center;font-size:10px;color:#aaa;font-weight:600;padding:6px 0;}
+  .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .cell .num{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#333;border:1.5px solid #f2eef2;}
+  .cell.mut .num{color:#d8d2da;border-color:#f7f4f8;cursor:default;}
+  .cell:active .num{background:var(--coralbg);}
+  .ditip{text-align:center;font-size:12px;color:var(--coral-d);background:var(--coralbg);margin-top:16px;padding:12px;border-radius:12px;font-weight:600;}
+  /* result */
+  .res{background:linear-gradient(175deg,#fff,#fdeef0);min-height:760px;padding:26px 22px;text-align:center;}
+  .res .rk{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--coral-d);font-weight:700;margin-bottom:10px;}
+  .ocirc{width:300px;height:300px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--teal) 0deg 70deg,var(--gold) 70deg 150deg,#f0e6ee 150deg);}
+  .ocirc .in{width:250px;height:250px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #f3e8ef;}
+  .ocirc .lab{font-size:13px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+  .ocirc .big{font-family:var(--serif);font-size:54px;color:var(--teal);font-weight:600;line-height:1.05;margin-top:4px;}
+  .ocirc .egg{font-size:30px;margin-bottom:4px;}
+  .facts{display:flex;gap:10px;margin:14px 0 4px;}
+  .fact{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;}
+  .fact .ft{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .fact .fv{font-size:16px;font-weight:700;color:var(--coral-d);line-height:1.2;}
+  .fact.ovf .fv{color:var(--teal);}
+  .reassure{font-family:var(--serif);font-size:19px;color:var(--ink);margin:20px 0 4px;line-height:1.3;}
+  .reassure em{font-style:normal;color:var(--coral-d);}
+  .applock{background:var(--coralbg);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:12.5px;color:#8a5560;line-height:1.55;}
+  .applock b{color:var(--coral-d);}
+  .stores{display:flex;gap:10px;margin-top:4px;}
+  .store{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;background:var(--coral-d);color:#fff;text-decoration:none;padding:13px 10px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(212,97,111,.3);}
+  .store small{display:block;font-size:8.5px;font-weight:500;opacity:.85;} .store .ico{font-size:16px;}
+  .store.alt{background:#fff;color:var(--coral-d);border:1.5px solid var(--coral-d);box-shadow:none;}
+  .replay{margin-top:14px;background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;}
+  .disc{font-size:10px;color:var(--muted);line-height:1.6;margin-top:14px;}
+  .foot{text-align:center;font-size:10px;color:#c3a7bb;padding:12px 0 2px;}
+</style></head>
+<body>
+<div class="phone">
+  <!-- 0 INTRO -->
+  <section class="screen on intro" id="s0">
+    <div>
+      <div class="logo-badge"><img src="/images/demo/migynae-logo.webp" alt="MiGynae App logo" width="48" height="48"></div>
+      <div class="pill">Free Ovulation Tracker</div>
+      <h1>Find your <em>most fertile days</em></h1>
+      <p>Trying to conceive? Enter your last period date and see your ovulation day in seconds.</p>
+      <button class="btn" onclick="go('s1')">▶  Try it now</button>
+      <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener">Download the app now</a>
+      <div class="hint">A quick preview - no sign-up needed</div>
+    </div>
+  </section>
+  <!-- 1 JOURNEY -->
+  <section class="screen" id="s1">
+    <div class="topbar"><span>MiGynae</span><span style="opacity:.8">· preview</span><button class="b" onclick="go('s0')">✕ exit</button></div>
+    <div class="preview">
+      <img src="/images/demo/app-journey-preview.jpg" alt="Where are you in your journey" width="440" height="956">
+      <div class="ptr" style="top:60%">Tap “Trying to conceive”</div>
+      <div class="hot" style="top:64%;height:13%" onclick="go('s2')"><div class="ring"></div></div>
+    </div>
+  </section>
+  <!-- 2 DATE INPUT -->
+  <section class="screen di" id="s2">
+    <h2>When did your <span class="hl">last period</span> start?</h2>
+    <div class="dsub">Tap the first day of your last period and we'll find your fertile window.</div>
+    <div class="mrow"><div class="mn">November 2026</div></div>
+    <div class="grid" id="grid"></div>
+    <div class="ditip" id="ditip">👆 Tap any day above to see your ovulation date</div>
+  </section>
+  <!-- 3 RESULT -->
+  <section class="screen res" id="s3">
+    <div>
+      <div class="rk">Your fertile window</div>
+      <div class="ocirc"><div class="in"><div class="egg">🌸</div><div class="lab">Ovulation</div><div class="big" id="ovday">Dec 4</div></div></div>
+      <div class="facts">
+        <div class="fact ovf"><div class="ft">Most fertile</div><div class="fv" id="fw">Nov 30 – Dec 5</div></div>
+        <div class="fact"><div class="ft">Next period</div><div class="fv" id="np">~ Dec 18</div></div>
+      </div>
+      <div class="reassure">Your <em>best chance</em> is here. 💛</div>
+      <div class="applock">📲 This is a quick estimate. <b>Track your real cycle in the MiGynae App</b> for daily fertility insights, pregnancy probability and reminders on your most fertile days - and far better predictions after a few cycles.</div>
+      <div class="stores">
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener"><span class="ico">▶</span><span><small>GET IT ON</small>Play Store</span></a>
+        <a class="store alt" href="https://apps.apple.com/in/app/migynae/id6748379521" target="_blank" rel="noopener"><span class="ico"></span><span><small>DOWNLOAD ON</small>App Store</span></a>
+      </div>
+      <button class="replay" onclick="reset()">↻ Try another date</button>
+      <div class="disc">Estimates only, based on a 28-day cycle. Cycles vary - not reliable for contraception. For guidance, see your doctor.</div>
+    </div>
+    <div class="foot">© 2026 MiGynae · migynaeapp.com</div>
+  </section>
+</div>
+<script>
+var DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function buildGrid(){
+  var g=document.getElementById('grid'); g.innerHTML='';
+  DOW.forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;g.appendChild(e);});
+  for(var d=1;d<=30;d++){ // Nov 2026, Nov1=Sunday
+    var c=document.createElement('div'); c.className='cell';
+    c.innerHTML='<div class="num">'+d+'</div>';
+    (function(day){c.onclick=function(){compute(day);};})(d);
+    g.appendChild(c);
+  }
+}
+function fdate(dt){return MON[dt.getMonth()]+' '+dt.getDate();}
+function compute(day){
+  var lmp=new Date(2026,10,day); // Nov
+  var ov=new Date(lmp); ov.setDate(ov.getDate()+14);
+  var f1=new Date(ov); f1.setDate(f1.getDate()-5);
+  var f2=new Date(ov); f2.setDate(f2.getDate()+1);
+  var np=new Date(lmp); np.setDate(np.getDate()+28);
+  document.getElementById('ovday').textContent=fdate(ov);
+  document.getElementById('fw').textContent=fdate(f1)+' – '+fdate(f2);
+  document.getElementById('np').textContent='~ '+fdate(np);
+  go('s3');
+}
+function go(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});document.getElementById(id).classList.add('on');}
+function reset(){go('s2');}
+buildGrid();
+</script>
+</body></html>
