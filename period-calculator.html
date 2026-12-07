@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var p = window.location.pathname;
+        if (p.endsWith('.html')) {
+          var c = p.replace(/\.html$/, '');
+          if (c === '/index' || c.endsWith('/index')) c = c.slice(0, -5) || '/';
+          window.location.replace(c + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRTYHVLS8B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YRTYHVLS8B');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+    <title>Free Period Calculator &amp; 6-Month Cycle Calendar | MiGynae</title>
+    <meta name="description" content="Predict your next 6 periods, PMS window &amp; fertile days free with MiGynae&#39;s OB-GYN reviewed period calculator. Supports 21–45 day cycles &amp; irregular periods.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://migynaeapp.com/period-calculator">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://migynaeapp.com/period-calculator">
+    <meta property="og:title" content="Free Period Calculator &amp; 6-Month Cycle Calendar | MiGynae">
+    <meta property="og:description" content="Calculate your next period date, 6-month menstrual calendar, PMS window &amp; estimated fertile days online — 100% free, private &amp; doctor-reviewed.">
+    <meta property="og:image" content="https://migynaeapp.com/images/free-period-tracker-app-migynae.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Period Calculator &amp; 6-Month Cycle Calendar | MiGynae">
+    <meta name="twitter:description" content="Calculate your next period date, 6-month menstrual calendar, PMS window &amp; estimated fertile days online — 100% free, private &amp; doctor-reviewed.">
+    <meta name="twitter:image" content="https://migynaeapp.com/images/free-period-tracker-app-migynae.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://migynaeapp.com/period-calculator#app",
+          "name": "MiGynae Free Period Calculator & Cycle Tracker",
+          "url": "https://migynaeapp.com/period-calculator",
+          "applicationCategory": "HealthApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript",
+          "description": "Free online period calculator and menstrual cycle tracker that predicts your next 6 periods, PMS window, current cycle phase, and fertile days for cycles from 21 to 45 days.",
+          "featureList": [
+            "Next 6 menstrual period date predictions",
+            "Interactive 6-month visual period & cycle calendar",
+            "Current cycle day and menstrual phase indicator",
+            "PMS window and estimated fertile days forecast",
+            "Supports cycle lengths from 21 to 45 days and period durations from 2 to 10 days",
+            "Downloadable .ics period reminder calendar file with 100% browser privacy"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://migynaeapp.com/#organization",
+            "name": "MiGynae",
+            "url": "https://migynaeapp.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://migynaeapp.com/images/logo.webp"
+            }
+          }
+        },
+        {
+          "@type": "MedicalWebPage",
+          "@id": "https://migynaeapp.com/period-calculator#webpage",
+          "url": "https://migynaeapp.com/period-calculator",
+          "headline": "Free Period Calculator & 6-Month Menstrual Cycle Calendar",
+          "description": "Estimate your next 6 period dates, PMS days, current cycle phase, and fertile window online with OB-GYN reviewed cycle guidance.",
+          "inLanguage": "en-IN",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://migynaeapp.com/#website",
+            "name": "MiGynae",
+            "url": "https://migynaeapp.com/"
+          },
+          "author": {
+            "@type": "Physician",
+            "name": "Dr. Shuchita Batra",
+            "medicalSpecialty": "https://schema.org/Gynecologic"
+          },
+          "reviewedBy": {
+            "@type": "Physician",
+            "name": "Dr. Shuchita Batra",
+            "medicalSpecialty": "https://schema.org/Gynecologic"
+          },
+          "mainEntity": {
+            "@id": "https://migynaeapp.com/period-calculator#app"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://migynaeapp.com/period-calculator#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://migynaeapp.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Free Tools",
+              "item": "https://migynaeapp.com/tools"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Period Calculator",
+              "item": "https://migynaeapp.com/period-calculator"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://migynaeapp.com/period-calculator#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I calculate my next period date?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Count from Day 1 of your last period (the first day of full bleeding, not light spotting) and add your average menstrual cycle length. For example, if your last period started on 1 December and your average cycle is 28 days, your next period is expected around 29 December."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I calculate my average menstrual cycle length?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Record the first day of bleeding for three consecutive periods, count the number of days between each start date (excluding the start day of the next period), and average the numbers. Most healthy adult cycles fall between 21 and 35 days."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many days of bleeding is normal for a period?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Normal menstrual bleeding lasts between 2 and 7 days, with the heaviest flow typically during the first 1 to 2 days. If your period regularly lasts longer than 7 days, or if you soak through a pad or tampon every 1 to 2 hours or pass clots larger than a 5-rupee coin, consult a gynaecologist."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is it normal for my period date to shift by a few days every month?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. A menstrual cycle is not a mechanical clock—normal variation of 2 to 4 days (and up to 7 days occasionally) is very common due to stress, travel, illness, sleep disruption, or exercise changes. Consistently unpredictable gaps of more than 7 to 9 days warrant checking for PCOS or thyroid imbalance."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why is my period late if I am not pregnant?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Common non-pregnancy causes of a delayed period include high emotional or physical stress, polycystic ovary syndrome (PCOS/PCOD), hypothyroidism or hyperthyroidism, rapid weight loss or gain, heavy training, breastfeeding, or stopping hormonal birth control. Always take a pregnancy test first if pregnancy is possible."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "When does PMS usually start before a period?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Premenstrual syndrome (PMS) symptoms—such as bloating, breast tenderness, fatigue, food cravings, headaches, or mood shifts—typically begin 5 to 7 days before your period starts during the late luteal phase and ease within 1 to 2 days after bleeding begins."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can a period calculator work if I have irregular periods or PCOS?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "An online period calculator estimates future dates using a fixed average, so predictions are wider when cycles are irregular. Logging your real start dates and symptoms every month in a free period tracker app like MiGynae helps spot trends and gives your OB-GYN an accurate 3-to-6-month log."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use a period calculator to avoid pregnancy?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Ovulation can shift unpredictably in any cycle, so calendar-estimated fertile and non-fertile days are not reliable as sole contraception. Speak with your gynaecologist about dependable birth control methods."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="/css/index.min.css">
+    <link rel="stylesheet" href="/css/landing.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/blog-redesign.css">
+    <style>
+        :root {
+            --pc-pink: #CF3476;
+            --pc-pink-dark: #a8255e;
+            --pc-pink-soft: #fdebf2;
+            --pc-purple: #7B4F9E;
+            --pc-purple-soft: #f3edf8;
+            --pc-teal: #1d7f7c;
+            --pc-teal-soft: #e6f6f5;
+            --pc-amber-soft: #fff6e0;
+            --pc-amber: #a35d00;
+            --pc-cream: #fef9f7;
+            --pc-border: #ece3ea;
+            --pc-ink: #242938;
+            --pc-muted: #5d6474;
+        }
+        body { background: #fbf9fb; color: var(--pc-ink); }
+
+        .pc-hero {
+            padding: 108px 0 34px;
+            background: radial-gradient(circle at 14% 20%, rgba(207, 52, 118, 0.09), transparent 44%),
+                        radial-gradient(circle at 86% 18%, rgba(123, 79, 158, 0.10), transparent 46%),
+                        linear-gradient(180deg, #fff8fb 0%, #fbf9fb 100%);
+        }
+        .pc-hero-inner { max-width: 820px; margin: 0 auto; text-align: center; }
+        .pc-breadcrumbs {
+            display: flex; justify-content: center; margin-bottom: 12px;
+            font-size: 0.84rem; color: var(--pc-muted);
+        }
+        .pc-breadcrumbs ol {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 0;
+        }
+        .pc-breadcrumbs a { color: var(--pc-muted); text-decoration: none; }
+        .pc-breadcrumbs a:hover { color: var(--pc-pink); text-decoration: underline; }
+        .pc-breadcrumbs li[aria-current="page"] { color: var(--pc-ink); font-weight: 600; }
+
+        .pc-eyebrow {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: var(--pc-pink-soft); color: var(--pc-pink-dark);
+            font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
+        }
+        .pc-hero h1 {
+            font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; line-height: 1.15;
+            letter-spacing: -0.025em; margin: 0 0 12px; color: var(--pc-ink);
+        }
+        .pc-hero-sub {
+            font-size: 1.03rem; line-height: 1.65; color: var(--pc-muted);
+            max-width: 650px; margin: 0 auto 16px;
+        }
+        .pc-reviewer-bar {
+            display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+            font-size: 0.83rem; color: var(--pc-muted); background: #fff;
+            border: 1px solid var(--pc-border); border-radius: 999px; padding: 6px 16px;
+            box-shadow: 0 2px 10px rgba(36, 41, 56, 0.04);
+        }
+        .pc-reviewer-bar i { color: var(--pc-pink); }
+
+        /* Calculator Layout */
+        .pc-app-wrap { max-width: 1080px; width: 100%; margin: 0 auto; padding: 0 20px; }
+        .pc-calc-shell {
+            display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 24px; align-items: start;
+            margin-top: 8px; margin-bottom: 44px;
+        }
+        .pc-panel {
+            background: #fff; border: 1.5px solid var(--pc-border); border-radius: 24px;
+            padding: 26px; box-shadow: 0 12px 36px rgba(123, 79, 158, 0.07);
+            min-width: 0; max-width: 100%; overflow: hidden;
+        }
+        .pc-panel-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #f3ecf1;
+        }
+        .pc-panel-head h2 {
+            font-size: 1.15rem; font-weight: 800; margin: 0; color: var(--pc-ink);
+            display: flex; align-items: center; gap: 9px;
+        }
+        .pc-panel-head h2 i { color: var(--pc-pink); }
+        .pc-private-badge {
+            font-size: 0.72rem; font-weight: 700; color: #166534; background: #e8f6ee;
+            padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+        }
+
+        /* Form Inputs */
+        .pc-field { margin-bottom: 20px; }
+        .pc-label {
+            display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+            font-size: 0.92rem; font-weight: 700; color: var(--pc-ink); margin-bottom: 8px;
+        }
+        .pc-label-hint { font-size: 0.78rem; font-weight: 500; color: var(--pc-muted); }
+        .pc-date-input {
+            width: 100%; padding: 13px 14px; font-size: 1rem; font-family: inherit; font-weight: 600;
+            color: var(--pc-ink); background: #fff; border: 1.5px solid #dfd3dc; border-radius: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .pc-date-input:focus {
+            outline: none; border-color: var(--pc-pink);
+            box-shadow: 0 0 0 4px rgba(207, 52, 118, 0.12);
+        }
+        .pc-quick-dates { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .pc-chip {
+            border: 1px solid #e6dae3; background: #faf6f9; color: var(--pc-muted);
+            font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+            cursor: pointer; font-family: inherit; transition: all 0.15s;
+        }
+        .pc-chip:hover { border-color: var(--pc-pink); color: var(--pc-pink-dark); background: var(--pc-pink-soft); }
+
+        .pc-stepper-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .pc-step-btn {
+            width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid #e2d6df;
+            background: #fff; color: var(--pc-pink-dark); font-size: 1.15rem; font-weight: 700;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.15s; flex-shrink: 0;
+        }
+        .pc-step-btn:hover { background: var(--pc-pink-soft); border-color: var(--pc-pink); }
+        .pc-num-display {
+            flex: 1; text-align: center; background: var(--pc-cream); border: 1px solid var(--pc-border);
+            border-radius: 12px; padding: 8px 10px;
+        }
+        .pc-num-display strong { font-size: 1.22rem; font-weight: 800; color: var(--pc-pink-dark); }
+        .pc-num-display span { font-size: 0.84rem; color: var(--pc-muted); margin-left: 4px; }
+        .pc-range { width: 100%; accent-color: var(--pc-pink); cursor: pointer; height: 6px; }
+        .pc-range-ticks { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--pc-muted); margin-top: 4px; }
+        .pc-note-box {
+            margin-top: 8px; font-size: 0.8rem; line-height: 1.5; padding: 8px 11px;
+            border-radius: 10px; background: #f6f2f9; color: var(--pc-purple);
+        }
+        .pc-note-box.warn { background: var(--pc-amber-soft); color: var(--pc-amber); }
+        .pc-note-box a { color: inherit; font-weight: 700; }
+
+        .pc-calc-btn {
+            width: 100%; border: none; border-radius: 14px; padding: 15px 18px;
+            font-family: inherit; font-size: 1rem; font-weight: 800; color: #fff;
+            background: linear-gradient(135deg, var(--pc-pink) 0%, var(--pc-pink-dark) 100%);
+            box-shadow: 0 10px 24px rgba(207, 52, 118, 0.30); cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+        .pc-calc-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(207, 52, 118, 0.38); }
+        .pc-form-note { text-align: center; font-size: 0.78rem; color: var(--pc-muted); margin: 11px 0 0; line-height: 1.5; }
+
+        /* Results Dashboard */
+        .pc-results-top {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px;
+        }
+        .pc-stat-card { border-radius: 16px; padding: 16px 18px; border: 1px solid transparent; min-width: 0; }
+        .pc-stat-card.next-period {
+            background: linear-gradient(140deg, var(--pc-pink) 0%, var(--pc-pink-dark) 100%);
+            color: #fff; box-shadow: 0 10px 22px rgba(207, 52, 118, 0.26);
+        }
+        .pc-stat-card.pms { background: var(--pc-amber-soft); border-color: #f4dca6; }
+        .pc-stat-card.fertile { background: var(--pc-purple-soft); border-color: #dfd1ee; }
+        .pc-stat-card.phase { background: var(--pc-teal-soft); border-color: #c2e7e5; }
+        .pc-stat-kicker {
+            font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+            opacity: 0.92; margin-bottom: 5px; display: flex; align-items: center; gap: 6px;
+        }
+        .pc-stat-card.pms .pc-stat-kicker { color: var(--pc-amber); }
+        .pc-stat-card.fertile .pc-stat-kicker { color: var(--pc-purple); }
+        .pc-stat-card.phase .pc-stat-kicker { color: var(--pc-teal); }
+        .pc-stat-value { font-size: 1.18rem; font-weight: 800; line-height: 1.25; margin-bottom: 3px; }
+        .pc-stat-sub { font-size: 0.78rem; opacity: 0.9; line-height: 1.4; }
+        .pc-stat-card:not(.next-period) .pc-stat-sub { color: var(--pc-muted); }
+        .pc-stat-card a { color: var(--pc-purple); font-weight: 700; }
+
+        /* Calendar Toolbar & Grids */
+        .pc-cal-toolbar {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            margin-bottom: 12px;
+        }
+        .pc-view-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .pc-vtab {
+            border: 1.5px solid #e5dae3; background: #fff; color: var(--pc-muted);
+            padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+            cursor: pointer; font-family: inherit; transition: all 0.15s;
+        }
+        .pc-vtab.is-active { background: var(--pc-purple); border-color: var(--pc-purple); color: #fff; }
+        .pc-cal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .pc-action-btn {
+            border: 1px solid #dfd3dc; background: #fff; color: var(--pc-ink);
+            padding: 6px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 700;
+            cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+            transition: all 0.15s;
+        }
+        .pc-action-btn:hover { border-color: var(--pc-pink); color: var(--pc-pink-dark); background: var(--pc-pink-soft); }
+
+        .pc-cal-months {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+            margin-bottom: 14px;
+        }
+        .pc-month-box {
+            border: 1px solid var(--pc-border); border-radius: 16px; padding: 14px; background: #fff; min-width: 0;
+        }
+        .pc-month-title { text-align: center; font-size: 0.94rem; font-weight: 800; color: var(--pc-ink); margin-bottom: 10px; }
+        .pc-weekdays, .pc-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+        .pc-weekdays span { font-size: 0.7rem; font-weight: 700; color: #8c829a; padding-bottom: 6px; text-transform: uppercase; }
+        .pc-day {
+            height: 33px; display: flex; align-items: center; justify-content: center;
+            font-size: 0.81rem; font-weight: 600; border-radius: 9px; color: var(--pc-ink);
+        }
+        .pc-day.is-empty { visibility: hidden; }
+        .pc-day.is-today { box-shadow: inset 0 0 0 1.5px #242938; }
+        .pc-day.is-period {
+            background: linear-gradient(135deg, var(--pc-pink), var(--pc-pink-dark));
+            color: #fff; font-weight: 800;
+        }
+        .pc-day.is-pms { background: #fff2cc; color: #8a4f00; font-weight: 700; }
+        .pc-day.is-fertile { background: #ede2f7; color: #5b2e86; font-weight: 700; }
+        .pc-day.is-ovulation {
+            background: var(--pc-purple); color: #fff; font-weight: 800;
+            box-shadow: 0 3px 8px rgba(123, 79, 158, 0.35);
+        }
+
+        .pc-legend {
+            display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: center;
+            padding: 10px 12px; background: #faf6fa; border-radius: 12px; margin-bottom: 18px;
+            font-size: 0.78rem; color: var(--pc-muted); font-weight: 600;
+        }
+        .pc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .pc-dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+        .pc-dot.period { background: var(--pc-pink); }
+        .pc-dot.pms { background: #f8da85; }
+        .pc-dot.fertile { background: #d6bdf0; }
+        .pc-dot.ovulation { background: var(--pc-purple); }
+
+        /* Forecast Table */
+        .pc-forecast-title { font-size: 0.92rem; font-weight: 800; color: var(--pc-ink); margin: 0 0 8px; }
+        .pc-table-wrap {
+            width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--pc-border); border-radius: 14px; margin-bottom: 18px;
+        }
+        .pc-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        .pc-table th {
+            background: #f6eff8; color: var(--pc-purple); font-weight: 700; text-align: left;
+            padding: 10px 12px; white-space: nowrap;
+        }
+        .pc-table td {
+            padding: 10px 12px; border-top: 1px solid #f1e9f0; color: var(--pc-ink); white-space: nowrap;
+        }
+        .pc-table tr:first-child td { background: #fff9fb; font-weight: 600; }
+
+        /* Inline App CTA */
+        .pc-inline-cta {
+            background: linear-gradient(135deg, #2d1b42 0%, #5c2d7a 55%, #b12966 100%);
+            color: #fff; border-radius: 18px; padding: 20px 22px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        }
+        .pc-inline-cta h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 4px; color: #fff; }
+        .pc-inline-cta p { font-size: 0.85rem; margin: 0; color: rgba(255, 255, 255, 0.88); max-width: 390px; line-height: 1.5; }
+        .pc-inline-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .pc-store-pill {
+            display: inline-flex; align-items: center; gap: 7px; padding: 10px 15px;
+            border-radius: 11px; text-decoration: none; font-size: 0.83rem; font-weight: 700;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+        .pc-store-pill:hover { opacity: 0.92; transform: translateY(-1px); }
+        .pc-store-pill.android { background: #fff; color: #242938; }
+        .pc-store-pill.ios { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.45); }
+
+        /* Editorial Article */
+        .pc-content-wrap { max-width: 820px; width: 100%; margin: 0 auto; padding: 0 20px 72px; }
+        .pc-toc {
+            background: #fff; border: 1px solid var(--pc-border); border-radius: 16px;
+            padding: 18px 22px; margin-bottom: 30px;
+        }
+        .pc-toc-title { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pc-purple); margin: 0 0 10px; }
+        .pc-toc ul { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 0; }
+        .pc-toc a { font-size: 0.88rem; font-weight: 600; color: var(--pc-ink); text-decoration: none; }
+        .pc-toc a:hover { color: var(--pc-pink); text-decoration: underline; }
+
+        .pc-article {
+            background: #fff; border: 1px solid var(--pc-border); border-radius: 22px;
+            padding: 36px 38px; box-shadow: 0 6px 24px rgba(36, 41, 56, 0.04);
+            min-width: 0; max-width: 100%; overflow: hidden;
+        }
+        .pc-article h2 {
+            font-size: 1.48rem; font-weight: 800; color: var(--pc-pink-dark);
+            margin: 34px 0 12px; line-height: 1.28; scroll-margin-top: 96px;
+        }
+        .pc-article h2:first-child { margin-top: 0; }
+        .pc-article h3 { font-size: 1.06rem; font-weight: 700; color: var(--pc-ink); margin: 18px 0 8px; }
+        .pc-article p { font-size: 0.99rem; line-height: 1.78; color: var(--pc-ink); margin: 0 0 14px; }
+        .pc-article ul { padding-left: 20px; margin: 0 0 16px; }
+        .pc-article li { font-size: 0.97rem; line-height: 1.7; margin-bottom: 8px; color: var(--pc-ink); }
+        .pc-article a { color: var(--pc-pink-dark); font-weight: 600; }
+
+        .pc-phases-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 22px;
+        }
+        .pc-phase-card {
+            background: var(--pc-cream); border: 1px solid var(--pc-border); border-radius: 14px; padding: 16px 18px;
+        }
+        .pc-phase-card .p-tag {
+            display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+            background: var(--pc-pink-soft); color: var(--pc-pink-dark);
+        }
+        .pc-phase-card h3 { margin: 0 0 6px; font-size: 1rem; }
+        .pc-phase-card p { font-size: 0.9rem; line-height: 1.6; color: var(--pc-muted); margin: 0; }
+
+        .pc-callout {
+            background: #fff8e6; border-left: 4px solid #f09c00; border-radius: 0 14px 14px 0;
+            padding: 18px 20px; margin: 18px 0 22px;
+        }
+        .pc-callout-title { font-weight: 800; color: #9c5b00; margin: 0 0 8px; font-size: 1rem; }
+        .pc-callout ul:last-child, .pc-callout p:last-child { margin-bottom: 0; }
+
+        .pc-faq details { border-top: 1px solid #efe7ed; padding: 4px 0; }
+        .pc-faq details:first-of-type { border-top: none; }
+        .pc-faq summary {
+            font-weight: 700; font-size: 0.99rem; cursor: pointer; padding: 14px 0;
+            color: var(--pc-ink); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        }
+        .pc-faq summary::-webkit-details-marker { display: none; }
+        .pc-faq summary::after { content: '+'; color: var(--pc-pink); font-size: 1.35rem; font-weight: 500; }
+        .pc-faq details[open] summary { color: var(--pc-pink-dark); }
+        .pc-faq details[open] summary::after { content: '−'; }
+        .pc-faq .pc-ans { font-size: 0.95rem; line-height: 1.72; color: var(--pc-muted); padding: 0 0 14px; }
+
+        .pc-related {
+            margin-top: 28px; background: #faf7fb; border: 1px solid var(--pc-border);
+            border-radius: 16px; padding: 20px 24px;
+        }
+        .pc-related h3 { margin: 0 0 10px; font-size: 1rem; color: var(--pc-ink); }
+        .pc-related ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+        .pc-related li { margin: 0; font-size: 0.9rem; }
+        .pc-related a { text-decoration: none; color: var(--pc-pink-dark); font-weight: 600; }
+        .pc-related a:hover { text-decoration: underline; }
+
+        .pc-disclaimer {
+            font-size: 0.82rem; color: var(--pc-muted); text-align: center;
+            margin: 24px 0 0; padding-top: 18px; border-top: 1px solid #f0e8ee; line-height: 1.6;
+        }
+
+        @media (max-width: 960px) {
+            .pc-calc-shell { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 680px) {
+            .pc-hero { padding: 96px 0 26px; }
+            .pc-app-wrap, .pc-content-wrap { padding-left: 14px; padding-right: 14px; }
+            .pc-panel { padding: 20px 16px; border-radius: 20px; }
+            .pc-results-top, .pc-cal-months, .pc-phases-grid, .pc-related ul { grid-template-columns: minmax(0, 1fr); }
+            .pc-article { padding: 24px 18px; }
+        }
+        @media print {
+            header, footer, .app-cta-banner, .pc-inline-cta, .pc-cal-actions, .pc-toc, .pc-related { display: none !important; }
+            .pc-calc-shell { grid-template-columns: 1fr; }
+            body { background: #fff; }
+        }
+    </style>
+</head>
+<body>
+        <header>
+        <nav class="container">
+            <a href="/" class="logo" style="text-decoration:none;">
+                <div class="logo-mark">M</div>
+                <p class="logo-title" aria-label="MiGynae">MiGynae</p>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/features">Features</a></li>
+                <li><a href="/how-it-works">How It Works</a></li>
+                <li><a href="/resources">Resources</a></li>
+                <li class="nav-item-has-menu">
+                    <a href="/blog" class="mega-menu-trigger" aria-haspopup="true" aria-expanded="false">
+                        Blog <i class="fas fa-chevron-down chevron-icon"></i>
+                    </a>
+                    <div class="mega-menu" id="blogMegaMenu" role="menu" aria-label="Blog Topics">
+  <div class="mega-menu-grid">
+    <div class="mega-menu-col">
+      <div class="mega-menu-col-title">Trying to Conceive</div>
+      <ul class="mega-menu-list">
+        <li><a href="/blog/getting-pregnant">Getting Pregnant</a></li>
+      </ul>
+    </div>
+    <div class="mega-menu-col">
+      <div class="mega-menu-col-title">Pregnancy</div>
+      <ul class="mega-menu-list">
+        <li><a href="/blog/pregnancy-symptoms">Pregnancy Symptoms</a></li>
+        <li><a href="/blog/pregnancy-health">Pregnancy Health</a></li>
+        <li><a href="/blog/scans-and-tests">Scans &amp; Tests</a></li>
+        <li><a href="/blog/pregnancy-nutrition">Pregnancy Nutrition &amp; Diet</a></li>
+        <li><a href="/blog/pregnancy-fitness">Pregnancy Fitness &amp; Yoga</a></li>
+        <li><a href="/blog/pregnancy-lifestyle">Pregnancy Lifestyle</a></li>
+      </ul>
+    </div>
+    <div class="mega-menu-col">
+      <div class="mega-menu-col-title">Labour &amp; Baby</div>
+      <ul class="mega-menu-list">
+        <li><a href="/blog/labour-and-delivery">Labour &amp; Delivery</a></li>
+        <li><a href="/blog/postpartum-recovery">Postpartum &amp; Recovery</a></li>
+        <li><a href="/blog/baby-care">Baby Care &amp; Development</a></li>
+      </ul>
+    </div>
+    <div class="mega-menu-col">
+      <div class="mega-menu-col-title">Women&#39;s Health</div>
+      <ul class="mega-menu-list">
+        <li><a href="/blog/periods-and-cycle">Periods &amp; Cycle</a></li>
+        <li><a href="/blog/womens-health">Women&#39;s Health</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mega-menu-footer">
+    <span>Explore clinical guides, symptom relief &amp; trimester care</span>
+    <a href="/blog">View All Blog Articles &rarr;</a>
+  </div>
+</div>
+                </li>
+                <li><a href="/guides">Guides</a></li>
+                <li class="nav-tools">
+                    <button type="button" class="nav-tools-trigger active" aria-haspopup="true">Tools</button>
+                    <ul class="nav-tools-menu">
+                        <li><a href="/tools">All Free Tools</a></li>
+                        <li><a href="/period-calculator">Period Calculator</a></li>
+                        <li><a href="/ovulation-calculator">Ovulation Calculator</a></li>
+                        <li><a href="/pregnancy-due-date-calculator">Due Date Calculator</a></li>
+                        <li><a href="/pregnancy-weeks-to-months-calculator">Weeks to Months</a></li>
+                        <li><a href="/kick-tracker">Kick Tracker</a></li>
+                        <li><a href="/contraction-timer">Contraction Timer</a></li>
+                        <li><a href="/pcos-quiz">PCOS Quiz</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="mobile-menu" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="pc-hero">
+        <div class="container">
+            <div class="pc-hero-inner">
+                <nav class="pc-breadcrumbs" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li aria-hidden="true">&rsaquo;</li>
+                        <li><a href="/tools">Free Tools</a></li>
+                        <li aria-hidden="true">&rsaquo;</li>
+                        <li aria-current="page">Period Calculator</li>
+                    </ol>
+                </nav>
+                <span class="pc-eyebrow"><i class="fas fa-tint"></i> Free Cycle &amp; Period Tracker</span>
+                <h1>Free Period Calculator &amp; 6-Month Cycle Calendar</h1>
+                <p class="pc-hero-sub">
+                    Predict your next 6 periods, PMS window, current cycle phase, and fertile days in seconds. Built for 21 to 45 day cycles — 100% free, private, and OB-GYN reviewed.
+                </p>
+                <div class="pc-reviewer-bar">
+                    <i class="fas fa-user-md"></i>
+                    <span>Medically reviewed by <strong>Dr. Shuchita Batra, MBBS, MD (OB-GYN)</strong> &middot; Updated 7 Dec 2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="mainContent">
+        <div class="pc-app-wrap">
+            <section class="pc-calc-shell" aria-label="Interactive Period Calculator">
+                <!-- Left Panel: Inputs -->
+                <form class="pc-panel" id="pcForm" novalidate>
+                    <div class="pc-panel-head">
+                        <h2><i class="fas fa-sliders-h"></i> Enter Your Cycle Info</h2>
+                        <span class="pc-private-badge"><i class="fas fa-lock"></i> 100% Private</span>
+                    </div>
+
+                    <div class="pc-field">
+                        <label class="pc-label" for="pcLmpDate">
+                            <span>First day of your last period</span>
+                        </label>
+                        <input type="date" id="pcLmpDate" class="pc-date-input" required>
+                        <div class="pc-quick-dates" aria-label="Quick start date presets">
+                            <button type="button" class="pc-chip" data-days-ago="0">Today</button>
+                            <button type="button" class="pc-chip" data-days-ago="7">1 week ago</button>
+                            <button type="button" class="pc-chip" data-days-ago="14">2 weeks ago</button>
+                            <button type="button" class="pc-chip" data-days-ago="21">3 weeks ago</button>
+                        </div>
+                    </div>
+
+                    <div class="pc-field">
+                        <label class="pc-label" for="pcBleedRange">
+                            <span>How long does your period last?</span>
+                            <span class="pc-label-hint">Bleeding days</span>
+                        </label>
+                        <div class="pc-stepper-row">
+                            <button type="button" class="pc-step-btn" id="pcBleedMinus" aria-label="Decrease period duration">&minus;</button>
+                            <div class="pc-num-display" aria-live="polite">
+                                <strong id="pcBleedVal">5</strong><span>days</span>
+                            </div>
+                            <button type="button" class="pc-step-btn" id="pcBleedPlus" aria-label="Increase period duration">+</button>
+                        </div>
+                        <input type="range" id="pcBleedRange" class="pc-range" min="2" max="10" value="5" aria-label="Period bleeding length in days">
+                        <div class="pc-range-ticks">
+                            <span>2 days</span>
+                            <span>5 (avg)</span>
+                            <span>7 days</span>
+                            <span>10 days</span>
+                        </div>
+                        <div class="pc-note-box" id="pcBleedNote">
+                            Typical menstrual bleeding lasts 2 to 7 days, heaviest in the first 1–2 days.
+                        </div>
+                    </div>
+
+                    <div class="pc-field">
+                        <label class="pc-label" for="pcCycleRange">
+                            <span>Average menstrual cycle length</span>
+                            <span class="pc-label-hint">Day 1 to next Day 1</span>
+                        </label>
+                        <div class="pc-stepper-row">
+                            <button type="button" class="pc-step-btn" id="pcCycleMinus" aria-label="Decrease cycle length">&minus;</button>
+                            <div class="pc-num-display" aria-live="polite">
+                                <strong id="pcCycleVal">28</strong><span>days</span>
+                            </div>
+                            <button type="button" class="pc-step-btn" id="pcCyclePlus" aria-label="Increase cycle length">+</button>
+                        </div>
+                        <input type="range" id="pcCycleRange" class="pc-range" min="21" max="45" value="28" aria-label="Average menstrual cycle length in days">
+                        <div class="pc-range-ticks">
+                            <span>21 days</span>
+                            <span>28 (avg)</span>
+                            <span>35 days</span>
+                            <span>45 days</span>
+                        </div>
+                        <div class="pc-note-box" id="pcCycleNote">
+                            28 days is the classic textbook average, though any regular cycle from 21 to 35 days is normal for adults.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="pc-calc-btn" id="pcSubmitBtn">
+                        <i class="fas fa-calendar-check"></i> Predict My Next 6 Periods
+                    </button>
+                    <p class="pc-form-note">Calculations run privately inside your browser — zero sign-up required.</p>
+                </form>
+
+                <!-- Right Panel: Results Dashboard -->
+                <div class="pc-panel" id="pcResultsPanel" aria-live="polite">
+                    <div class="pc-panel-head">
+                        <h2><i class="fas fa-calendar-alt"></i> Your 6-Month Period Calendar</h2>
+                        <span class="pc-label-hint" id="pcSummaryBadge">28-day cycle &middot; 5-day period</span>
+                    </div>
+
+                    <div class="pc-results-top">
+                        <div class="pc-stat-card next-period">
+                            <div class="pc-stat-kicker"><i class="fas fa-tint"></i> Next Expected Period</div>
+                            <div class="pc-stat-value" id="resNextStart">—</div>
+                            <div class="pc-stat-sub" id="resNextCountdown">Expected duration: —</div>
+                        </div>
+                        <div class="pc-stat-card pms">
+                            <div class="pc-stat-kicker"><i class="fas fa-cloud"></i> Estimated PMS Window</div>
+                            <div class="pc-stat-value" id="resPmsWindow">—</div>
+                            <div class="pc-stat-sub">5 days before next bleeding starts</div>
+                        </div>
+                        <div class="pc-stat-card fertile">
+                            <div class="pc-stat-kicker"><i class="fas fa-heart"></i> Upcoming Fertile Window</div>
+                            <div class="pc-stat-value" id="resFertile">—</div>
+                            <div class="pc-stat-sub">Planning pregnancy? <a href="/ovulation-calculator">Open Ovulation Calc &rarr;</a></div>
+                        </div>
+                        <div class="pc-stat-card phase">
+                            <div class="pc-stat-kicker"><i class="fas fa-sync-alt"></i> Today&#39;s Cycle Phase</div>
+                            <div class="pc-stat-value" id="resCurrentPhase">—</div>
+                            <div class="pc-stat-sub" id="resPhaseTip">Based on your last period start date</div>
+                        </div>
+                    </div>
+
+                    <div class="pc-cal-toolbar">
+                        <div class="pc-view-tabs" role="tablist" aria-label="Calendar range tabs">
+                            <button type="button" class="pc-vtab is-active" data-pair="0" role="tab" aria-selected="true">Months 1–2</button>
+                            <button type="button" class="pc-vtab" data-pair="1" role="tab" aria-selected="false">Months 3–4</button>
+                            <button type="button" class="pc-vtab" data-pair="2" role="tab" aria-selected="false">Months 5–6</button>
+                        </div>
+                        <div class="pc-cal-actions">
+                            <button type="button" class="pc-action-btn" id="pcDownloadIcs"><i class="fas fa-bell"></i> Save Reminders (.ics)</button>
+                            <button type="button" class="pc-action-btn" id="pcPrintBtn"><i class="fas fa-print"></i> Print</button>
+                        </div>
+                    </div>
+
+                    <div class="pc-cal-months" id="pcCalendarGrid"></div>
+
+                    <div class="pc-legend" aria-label="Calendar legend">
+                        <span><i class="pc-dot period"></i> Predicted Period</span>
+                        <span><i class="pc-dot pms"></i> PMS Window</span>
+                        <span><i class="pc-dot fertile"></i> Fertile Window</span>
+                        <span><i class="pc-dot ovulation"></i> Est. Ovulation</span>
+                    </div>
+
+                    <h3 class="pc-forecast-title">Next 6 Predicted Periods</h3>
+                    <div class="pc-table-wrap">
+                        <table class="pc-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Expected Period Dates</th>
+                                    <th>PMS Window</th>
+                                    <th>Est. Fertile Window</th>
+                                    <th>Est. Ovulation</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pcForecastBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="pc-inline-cta">
+                        <div>
+                            <h3>Track real cycle patterns free — no paywall</h3>
+                            <p>Log periods, cramps, mood &amp; flow in the MiGynae App so predictions adapt to your actual body every month.</p>
+                        </div>
+                        <div class="pc-inline-btns">
+                            <a href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" class="pc-store-pill android" target="_blank" rel="noopener" data-cta="android"><i class="fab fa-google-play"></i> Android Free</a>
+                            <a href="https://apps.apple.com/in/app/migynae/id6748379521" class="pc-store-pill ios" target="_blank" rel="noopener" data-cta="ios"><i class="fab fa-apple"></i> iOS Free</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- OB-GYN Reviewed Guide -->
+        <div class="pc-content-wrap">
+            <nav class="pc-toc" aria-label="On this page">
+                <p class="pc-toc-title">In This Clinical Guide</p>
+                <ul>
+                    <li><a href="#how-to-calculate">How to Calculate Next Period</a></li>
+                    <li><a href="#four-phases">4 Phases of Your Cycle</a></li>
+                    <li><a href="#normal-vs-irregular">Normal vs. Irregular Cycles</a></li>
+                    <li><a href="#late-period-causes">Why Periods Arrive Late</a></li>
+                    <li><a href="#when-to-see-doctor">When to See an OB-GYN</a></li>
+                    <li><a href="#faq">FAQs</a></li>
+                </ul>
+            </nav>
+
+            <article class="pc-article">
+                <h2 id="how-to-calculate">How to Calculate Your Next Period Date</h2>
+                <p>
+                    Calculating your next period starts with knowing two simple numbers: <strong>Day 1 of your last period</strong> (the first day of actual bleeding, not faint pre-period spotting) and your <strong>average cycle length</strong> (the total days from Day 1 of one period to the day before your next period begins).
+                </p>
+                <p>
+                    Simply add your average cycle length to your last period start date. For instance, if your last period began on <strong>5 December</strong> and your cycles typically last <strong>30 days</strong>, your next period is expected around <strong>4 January</strong>. Tracking 3 or more cycles in the <a href="/free-period-tracker">MiGynae Free Period Tracker</a> gives you a far sharper personal average than guessing 28 days.
+                </p>
+
+                <h2 id="four-phases">The 4 Phases of a Menstrual Cycle</h2>
+                <p>
+                    Your period is just one chapter of a continuous hormonal rhythm. Understanding all four phases explains why energy, skin, mood, and discharge shift through the month:
+                </p>
+                <div class="pc-phases-grid">
+                    <div class="pc-phase-card">
+                        <span class="p-tag">Phase 1 &middot; Days 1–5</span>
+                        <h3>Menstrual Phase</h3>
+                        <p>The uterine lining sheds as menstrual bleeding when pregnancy has not occurred. Progesterone and oestrogen are at their lowest levels.</p>
+                    </div>
+                    <div class="pc-phase-card">
+                        <span class="p-tag">Phase 2 &middot; Days 1–13</span>
+                        <h3>Follicular Phase</h3>
+                        <p>Rising FSH and oestrogen mature an egg inside the ovary and rebuild the uterine lining. Energy and mood often feel steadier here.</p>
+                    </div>
+                    <div class="pc-phase-card">
+                        <span class="p-tag">Phase 3 &middot; Mid-Cycle</span>
+                        <h3>Ovulation</h3>
+                        <p>An LH surge triggers release of a mature egg. Use our <a href="/ovulation-calculator">Ovulation Calculator</a> if you are actively planning pregnancy.</p>
+                    </div>
+                    <div class="pc-phase-card">
+                        <span class="p-tag">Phase 4 &middot; ~14 Days</span>
+                        <h3>Luteal Phase (PMS Window)</h3>
+                        <p>Progesterone rises to prepare the lining. In the final 5–7 days before bleeding, falling hormones can trigger PMS bloating, cramps, or mood swings.</p>
+                    </div>
+                </div>
+
+                <h2 id="normal-vs-irregular">What Counts as a Normal vs. Irregular Menstrual Cycle?</h2>
+                <p>
+                    Most doctors define a clinically normal adult menstrual cycle as:
+                </p>
+                <ul>
+                    <li><strong>Cycle length:</strong> Between <strong>21 and 35 days</strong> (up to 45 days can still be normal for teenagers in their first 2–3 years after menarche).</li>
+                    <li><strong>Period duration:</strong> Bleeding lasting <strong>2 to 7 days</strong> without soaking through pads hourly.</li>
+                    <li><strong>Month-to-month variation:</strong> Shifting by <strong>2 to 4 days</strong> is completely normal. If your cycle routinely jumps by more than 7 to 9 days, explore our guides on <a href="/blog/periods-and-cycle/irregular-periods">irregular periods</a> and <a href="/irregular-periods-pcos-india">irregular periods &amp; PCOS in India</a>, or try our 2-minute <a href="/pcos-quiz">PCOS / PCOD Symptom Quiz</a>.</li>
+                </ul>
+
+                <h2 id="late-period-causes">Why Might Your Period Arrive Late (Besides Pregnancy)?</h2>
+                <p>
+                    If your period is more than a few days overdue and pregnancy is possible, always take a home urine pregnancy test first (read <a href="/blog/getting-pregnant/when-to-take-pregnancy-test-before-or-after-missed-period">when to take a pregnancy test</a>). When pregnancy is ruled out, common triggers that delay ovulation and push your period back include:
+                </p>
+                <ul>
+                    <li><strong>PCOS / PCOD:</strong> Hormonal imbalance that delays or skips ovulation—very common among Indian women in their teens, 20s, and 30s.</li>
+                    <li><strong>Stress, travel, or viral illness:</strong> Your brain's hypothalamus responds to high stress or fever by temporarily pausing ovulation.</li>
+                    <li><strong>Thyroid changes or sudden weight shifts:</strong> Both underactive thyroid (hypothyroidism) and abrupt dieting can alter cycle rhythm.</li>
+                    <li><strong>Perimenopause or postpartum breastfeeding:</strong> Natural hormonal transitions where cycles become spaced out or less predictable.</li>
+                </ul>
+
+                <h2 id="when-to-see-doctor">When Should You Consult a Gynaecologist?</h2>
+                <div class="pc-callout">
+                    <div class="pc-callout-title">&#9888; Book an OB-GYN visit if you notice any of these signs:</div>
+                    <ul>
+                        <li>Your periods suddenly stop for <strong>3 or more months</strong> (and you are not pregnant).</li>
+                        <li>Cycles are consistently <strong>shorter than 21 days</strong> or <strong>longer than 35 days</strong>.</li>
+                        <li>Bleeding lasts <strong>longer than 7 days</strong>, soaks through pads every 1–2 hours, or includes large clots (see <a href="/blog/periods-and-cycle/heavy-periods-causes-and-symptoms">heavy periods causes &amp; symptoms</a>).</li>
+                        <li>Period pain disrupts work, college, or daily life (read <a href="/blog/periods-and-cycle/severe-period-pain-endometriosis">severe period pain &amp; endometriosis</a>).</li>
+                        <li>You notice unexpected bleeding between periods or after intercourse.</li>
+                    </ul>
+                </div>
+
+                <h2 id="faq">Frequently Asked Questions</h2>
+                <div class="pc-faq">
+                    <details>
+                        <summary>How do I calculate my next period date?</summary>
+                        <div class="pc-ans">Count from Day 1 of your last period (the first day of full bleeding, not light spotting) and add your average menstrual cycle length. For example, if your last period started on 1 December and your average cycle is 28 days, your next period is expected around 29 December.</div>
+                    </details>
+                    <details>
+                        <summary>How do I calculate my average menstrual cycle length?</summary>
+                        <div class="pc-ans">Record the first day of bleeding for three consecutive periods, count the number of days between each start date (excluding the start day of the next period), and average the numbers. Most healthy adult cycles fall between 21 and 35 days.</div>
+                    </details>
+                    <details>
+                        <summary>How many days of bleeding is normal for a period?</summary>
+                        <div class="pc-ans">Normal menstrual bleeding lasts between 2 and 7 days, with the heaviest flow typically during the first 1 to 2 days. If your period regularly lasts longer than 7 days, or if you soak through a pad or tampon every 1 to 2 hours or pass clots larger than a 5-rupee coin, consult a gynaecologist.</div>
+                    </details>
+                    <details>
+                        <summary>Is it normal for my period date to shift by a few days every month?</summary>
+                        <div class="pc-ans">Yes. A menstrual cycle is not a mechanical clock—normal variation of 2 to 4 days (and up to 7 days occasionally) is very common due to stress, travel, illness, sleep disruption, or exercise changes. Consistently unpredictable gaps of more than 7 to 9 days warrant checking for PCOS or thyroid imbalance.</div>
+                    </details>
+                    <details>
+                        <summary>Why is my period late if I am not pregnant?</summary>
+                        <div class="pc-ans">Common non-pregnancy causes of a delayed period include high emotional or physical stress, polycystic ovary syndrome (PCOS/PCOD), hypothyroidism or hyperthyroidism, rapid weight loss or gain, heavy training, breastfeeding, or stopping hormonal birth control. Always take a pregnancy test first if pregnancy is possible.</div>
+                    </details>
+                    <details>
+                        <summary>When does PMS usually start before a period?</summary>
+                        <div class="pc-ans">Premenstrual syndrome (PMS) symptoms—such as bloating, breast tenderness, fatigue, food cravings, headaches, or mood shifts—typically begin 5 to 7 days before your period starts during the late luteal phase and ease within 1 to 2 days after bleeding begins.</div>
+                    </details>
+                    <details>
+                        <summary>Can a period calculator work if I have irregular periods or PCOS?</summary>
+                        <div class="pc-ans">An online period calculator estimates future dates using a fixed average, so predictions are wider when cycles are irregular. Logging your real start dates and symptoms every month in a free period tracker app like MiGynae helps spot trends and gives your OB-GYN an accurate 3-to-6-month log.</div>
+                    </details>
+                    <details>
+                        <summary>Can I use a period calculator to avoid pregnancy?</summary>
+                        <div class="pc-ans">No. Ovulation can shift unpredictably in any cycle, so calendar-estimated fertile and non-fertile days are not reliable as sole contraception. Speak with your gynaecologist about dependable birth control methods.</div>
+                    </details>
+                </div>
+
+                <div class="pc-related">
+                    <h3>Related Tools &amp; Doctor-Reviewed Guides</h3>
+                    <ul>
+                        <li><a href="/ovulation-calculator">&rarr; Free Ovulation &amp; Fertile Window Calculator</a></li>
+                        <li><a href="/pcos-quiz">&rarr; Free PCOS / PCOD Symptom Quiz</a></li>
+                        <li><a href="/free-period-tracker">&rarr; Free Period Tracker App Guide</a></li>
+                        <li><a href="/pregnancy-due-date-calculator">&rarr; Pregnancy Due Date Calculator</a></li>
+                        <li><a href="/irregular-periods-pcos-india">&rarr; Irregular Periods &amp; PCOS in India</a></li>
+                        <li><a href="/blog/periods-and-cycle/brown-discharge-before-period">&rarr; Brown Discharge Before Period: Causes</a></li>
+                        <li><a href="/blog/periods-and-cycle/heavy-periods-causes-and-symptoms">&rarr; Heavy Periods: When to Worry</a></li>
+                        <li><a href="/tools">&rarr; Explore All Free MiGynae Tools</a></li>
+                    </ul>
+                </div>
+
+                <p class="pc-disclaimer">
+                    This period calculator provides educational estimates based on average cycle lengths and is not a medical diagnosis or method of contraception. Always consult your OB-GYN for personalised reproductive health advice.
+                </p>
+            </article>
+        </div>
+
+        <div class="app-cta-banner">
+            <h2>Download MiGynae – Free Period, Ovulation &amp; Pregnancy App</h2>
+            <p>Track your periods, cramps, discharge &amp; fertile days with zero paywalls, plus ask verified OB-GYN doctors privately on Android &amp; iOS.</p>
+            <div class="app-cta-buttons">
+                <a href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" class="app-cta-btn" target="_blank" rel="noopener" data-cta="android">
+                    <img src="/images/Playstore_button.png" alt="Get MiGynae on Google Play" height="52" width="175" loading="lazy">
+                </a>
+                <a href="https://apps.apple.com/in/app/migynae/id6748379521" class="app-cta-btn" target="_blank" rel="noopener" data-cta="ios">
+                    <img src="/images/apple_logo_button_white.svg" alt="Download MiGynae on the App Store" height="52" width="156" loading="lazy">
+                </a>
+            </div>
+        </div>
+    </main>
+
+        <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>MiGynae</h3>
+                    <p>Professional pregnancy care platform trusted by healthcare professionals and expecting mothers worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="/">Home</a>
+                    <a href="/features">Features</a>
+                    <a href="/how-it-works">How It Works</a>
+                    <a href="/resources">Resources</a>
+                    <a href="/guides">Guides</a>
+                    <a href="/blog">Blog Index</a>
+                </div>
+                <div class="footer-section">
+  <h4>Blog Topics</h4>
+  <a href="/blog/getting-pregnant">Getting Pregnant</a>
+  <a href="/blog/pregnancy-symptoms">Pregnancy Symptoms</a>
+  <a href="/blog/pregnancy-health">Pregnancy Health</a>
+  <a href="/blog/scans-and-tests">Scans &amp; Tests</a>
+  <a href="/blog/pregnancy-nutrition">Pregnancy Nutrition &amp; Diet</a>
+  <a href="/blog/pregnancy-fitness">Pregnancy Fitness &amp; Yoga</a>
+  <a href="/blog/pregnancy-lifestyle">Pregnancy Lifestyle</a>
+  <a href="/blog/labour-and-delivery">Labour &amp; Delivery</a>
+  <a href="/blog/postpartum-recovery">Postpartum &amp; Recovery</a>
+  <a href="/blog/baby-care">Baby Care &amp; Development</a>
+  <a href="/blog/periods-and-cycle">Periods &amp; Cycle</a>
+  <a href="/blog/womens-health">Women&#39;s Health</a>
+</div>
+                <div class="footer-section">
+                    <h4>Free Tools</h4>
+                    <a href="/tools">All Free Tools</a>
+                    <a href="/period-calculator">Period Calculator</a>
+                    <a href="/ovulation-calculator">Ovulation Calculator</a>
+                    <a href="/pregnancy-due-date-calculator">Due Date Calculator</a>
+                    <a href="/pregnancy-weeks-to-months-calculator">Weeks to Months</a>
+                    <a href="/kick-tracker">Kick Tracker</a>
+                    <a href="/contraction-timer">Contraction Timer</a>
+                    <a href="/pcos-quiz">PCOS Quiz</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Download</h4>
+                    <a href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener">Android App</a>
+                    <a href="https://apps.apple.com/in/app/migynae/id6748379521" target="_blank" rel="noopener">iOS App</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="/privacy-policy">Privacy Policy</a>
+                    <a href="/terms-of-service">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MiGynae. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            var FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+            var lmpInput = document.getElementById('pcLmpDate');
+            var bleedRange = document.getElementById('pcBleedRange');
+            var bleedVal = document.getElementById('pcBleedVal');
+            var bleedNote = document.getElementById('pcBleedNote');
+            var bleedMinus = document.getElementById('pcBleedMinus');
+            var bleedPlus = document.getElementById('pcBleedPlus');
+            var cycleRange = document.getElementById('pcCycleRange');
+            var cycleVal = document.getElementById('pcCycleVal');
+            var cycleNote = document.getElementById('pcCycleNote');
+            var cycleMinus = document.getElementById('pcCycleMinus');
+            var cyclePlus = document.getElementById('pcCyclePlus');
+            var pcForm = document.getElementById('pcForm');
+
+            var resNextStart = document.getElementById('resNextStart');
+            var resNextCountdown = document.getElementById('resNextCountdown');
+            var resPmsWindow = document.getElementById('resPmsWindow');
+            var resFertile = document.getElementById('resFertile');
+            var resCurrentPhase = document.getElementById('resCurrentPhase');
+            var resPhaseTip = document.getElementById('resPhaseTip');
+            var summaryBadge = document.getElementById('pcSummaryBadge');
+            var calendarGrid = document.getElementById('pcCalendarGrid');
+            var forecastBody = document.getElementById('pcForecastBody');
+            var viewTabs = document.querySelectorAll('.pc-vtab[data-pair]');
+            var quickBtns = document.querySelectorAll('.pc-chip[data-days-ago]');
+            var downloadIcsBtn = document.getElementById('pcDownloadIcs');
+            var printBtn = document.getElementById('pcPrintBtn');
+
+            var state = { pairIdx: 0, predictions: [], allCycles: [], baseMonthDate: null };
+
+            function toIsoLocal(d) {
+                return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            }
+            function parseIsoLocal(str) {
+                var p = (str || '').split('-');
+                if (p.length !== 3) return null;
+                var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+                return isNaN(d.getTime()) ? null : d;
+            }
+            function addDays(d, n) {
+                var c = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+                c.setDate(c.getDate() + n);
+                return c;
+            }
+            function diffDays(a, b) {
+                var utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+                var utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+                return Math.round((utcA - utcB) / 86400000);
+            }
+            function sameDay(a, b) {
+                return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+            }
+            function inRange(d, s, e) {
+                var t = d.getTime();
+                return t >= s.getTime() && t <= e.getTime();
+            }
+            function fmtShort(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+            function fmtMed(d) { return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+            function fmtRange(a, b) {
+                if (a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()) {
+                    return a.getDate() + ' – ' + b.getDate() + ' ' + MONTHS[b.getMonth()];
+                }
+                return fmtShort(a) + ' – ' + fmtShort(b);
+            }
+
+            function updateNotes(bleedLen, cycleLen) {
+                if (bleedLen > 7) {
+                    bleedNote.className = 'pc-note-box warn';
+                    bleedNote.innerHTML = 'Bleeding longer than 7 days may indicate heavy or prolonged periods. Read our <a href="/blog/periods-and-cycle/heavy-periods-causes-and-symptoms">heavy periods guide</a> or consult a doctor.';
+                } else {
+                    bleedNote.className = 'pc-note-box';
+                    bleedNote.textContent = bleedLen + ' days falls within the typical 2–7 day menstrual bleeding duration.';
+                }
+                if (cycleLen > 35) {
+                    cycleNote.className = 'pc-note-box warn';
+                    cycleNote.innerHTML = 'Cycles longer than 35 days are common with PCOS or thyroid changes. Try our <a href="/pcos-quiz">2-min PCOS Quiz</a> and log dates monthly.';
+                } else if (cycleLen === 28) {
+                    cycleNote.className = 'pc-note-box';
+                    cycleNote.textContent = '28 days is the classic textbook average, though any regular cycle from 21 to 35 days is normal for adults.';
+                } else {
+                    cycleNote.className = 'pc-note-box';
+                    cycleNote.textContent = cycleLen + ' days falls within the healthy adult cycle range (21–35 days).';
+                }
+            }
+
+            function getTodayPhase(lmp, cycleLen, bleedLen) {
+                var today = new Date();
+                var todayClean = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                var elapsed = diffDays(todayClean, lmp);
+                if (elapsed < 0) {
+                    return { title: 'Upcoming Cycle', tip: 'Selected start date is in the future.' };
+                }
+                var cycleDay = (elapsed % cycleLen) + 1;
+                var ovDayNum = Math.max(bleedLen + 1, cycleLen - 14);
+                var fertileStartNum = Math.max(bleedLen + 1, ovDayNum - 5);
+                if (cycleDay <= bleedLen) {
+                    return { title: 'Cycle Day ' + cycleDay + ' · Period', tip: 'Menstrual phase — prioritise hydration, iron-rich foods & rest.' };
+                }
+                if (cycleDay < fertileStartNum) {
+                    return { title: 'Cycle Day ' + cycleDay + ' · Follicular', tip: 'Post-period follicular phase — energy typically rises as oestrogen climbs.' };
+                }
+                if (cycleDay <= ovDayNum) {
+                    return { title: 'Cycle Day ' + cycleDay + ' · Fertile Window', tip: 'Approaching/at estimated ovulation — peak fertility days.' };
+                }
+                if (cycleDay >= cycleLen - 4) {
+                    return { title: 'Cycle Day ' + cycleDay + ' · PMS Window', tip: 'Late luteal phase — next period expected within ' + (cycleLen - cycleDay + 1) + ' days.' };
+                }
+                return { title: 'Cycle Day ' + cycleDay + ' · Luteal Phase', tip: 'Post-ovulation progesterone phase leading toward your next period.' };
+            }
+
+            function compute() {
+                var lmp = parseIsoLocal(lmpInput.value);
+                if (!lmp) return;
+                var bleedLen = Math.min(10, Math.max(2, parseInt(bleedRange.value, 10) || 5));
+                var cycleLen = Math.min(45, Math.max(21, parseInt(cycleRange.value, 10) || 28));
+
+                bleedVal.textContent = bleedLen;
+                cycleVal.textContent = cycleLen;
+                updateNotes(bleedLen, cycleLen);
+                summaryBadge.textContent = cycleLen + '-day cycle · ' + bleedLen + '-day period';
+
+                // Cycle 0 is the entered LMP cycle; cycles 1..7 give 6 full upcoming predictions + full 6-month calendar coverage
+                var allCycles = [];
+                for (var i = 0; i <= 7; i++) {
+                    var start = addDays(lmp, i * cycleLen);
+                    var end = addDays(start, bleedLen - 1);
+                    var nextStart = addDays(start, cycleLen);
+                    var ovDay = addDays(start, (cycleLen - 14) - 1);
+                    var fertileStart = addDays(ovDay, -5);
+                    var fertileEnd = ovDay;
+                    var pmsStart = addDays(start, -5);
+                    var pmsEnd = addDays(start, -1);
+                    allCycles.push({
+                        idx: i,
+                        start: start,
+                        end: end,
+                        nextStart: nextStart,
+                        ovDay: ovDay,
+                        fertileStart: fertileStart,
+                        fertileEnd: fertileEnd,
+                        pmsStart: pmsStart,
+                        pmsEnd: pmsEnd
+                    });
+                }
+
+                state.allCycles = allCycles;
+                state.predictions = allCycles.slice(1, 7); // Next 6 predicted periods
+                state.baseMonthDate = new Date(allCycles[1].start.getFullYear(), allCycles[1].start.getMonth(), 1);
+                // If current cycle's period or fertile window falls in the month right before next period, start calendar at LMP's month if recent
+                var today = new Date();
+                var todayClean = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                if (diffDays(todayClean, lmp) >= 0 && diffDays(todayClean, lmp) <= cycleLen) {
+                    state.baseMonthDate = new Date(todayClean.getFullYear(), todayClean.getMonth(), 1);
+                }
+
+                // Summary cards
+                var nextP = state.predictions[0];
+                var daysUntil = diffDays(nextP.start, todayClean);
+                resNextStart.textContent = fmtMed(nextP.start);
+                if (daysUntil > 1) {
+                    resNextCountdown.textContent = 'In ' + daysUntil + ' days · Bleeding: ' + fmtRange(nextP.start, nextP.end);
+                } else if (daysUntil === 1) {
+                    resNextCountdown.textContent = 'Expected tomorrow · ' + fmtRange(nextP.start, nextP.end);
+                } else if (daysUntil === 0) {
+                    resNextCountdown.textContent = 'Expected today · ' + fmtRange(nextP.start, nextP.end);
+                } else {
+                    resNextCountdown.textContent = 'Predicted window: ' + fmtRange(nextP.start, nextP.end);
+                }
+
+                resPmsWindow.textContent = fmtRange(nextP.pmsStart, nextP.pmsEnd);
+
+                // Pick upcoming fertile window (cycle 0 if not yet passed, else cycle 1)
+                var activeFertileCycle = allCycles[0].fertileEnd.getTime() >= todayClean.getTime() ? allCycles[0] : allCycles[1];
+                resFertile.textContent = fmtRange(activeFertileCycle.fertileStart, activeFertileCycle.fertileEnd);
+
+                var phaseInfo = getTodayPhase(lmp, cycleLen, bleedLen);
+                resCurrentPhase.textContent = phaseInfo.title;
+                resPhaseTip.textContent = phaseInfo.tip;
+
+                // Render 6-period forecast table
+                var rowsHtml = '';
+                state.predictions.forEach(function (cy, idx) {
+                    var periodLabel = cy.start.getFullYear() === cy.end.getFullYear()
+                        ? (fmtRange(cy.start, cy.end) + ' ' + cy.start.getFullYear())
+                        : (fmtShort(cy.start) + ' ' + cy.start.getFullYear() + ' – ' + fmtShort(cy.end) + ' ' + cy.end.getFullYear());
+                    rowsHtml += '<tr>' +
+                        '<td>' + (idx + 1) + '</td>' +
+                        '<td><strong>' + periodLabel + '</strong></td>' +
+                        '<td>' + fmtRange(cy.pmsStart, cy.pmsEnd) + '</td>' +
+                        '<td>' + fmtRange(cy.fertileStart, cy.fertileEnd) + '</td>' +
+                        '<td>' + fmtShort(cy.ovDay) + '</td>' +
+                        '</tr>';
+                });
+                forecastBody.innerHTML = rowsHtml;
+
+                renderCalendarPair();
+            }
+
+            function classifyDay(d) {
+                // Priority: Period > Ovulation > Fertile > PMS
+                for (var i = 0; i < state.allCycles.length; i++) {
+                    if (inRange(d, state.allCycles[i].start, state.allCycles[i].end)) {
+                        return { cls: 'is-period', title: 'Expected Period Day' };
+                    }
+                }
+                for (var j = 0; j < state.allCycles.length; j++) {
+                    if (sameDay(d, state.allCycles[j].ovDay)) {
+                        return { cls: 'is-ovulation', title: 'Estimated Ovulation Day' };
+                    }
+                }
+                for (var k = 0; k < state.allCycles.length; k++) {
+                    if (inRange(d, state.allCycles[k].fertileStart, state.allCycles[k].fertileEnd)) {
+                        return { cls: 'is-fertile', title: 'Estimated Fertile Window' };
+                    }
+                }
+                for (var m = 1; m < state.allCycles.length; m++) {
+                    if (inRange(d, state.allCycles[m].pmsStart, state.allCycles[m].pmsEnd)) {
+                        return { cls: 'is-pms', title: 'Estimated PMS Window' };
+                    }
+                }
+                return { cls: '', title: '' };
+            }
+
+            function renderMonth(year, month) {
+                var today = new Date();
+                var firstDay = new Date(year, month, 1);
+                var startWk = firstDay.getDay();
+                var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+                var html = '<div class="pc-month-box">';
+                html += '<div class="pc-month-title">' + FULL_MONTHS[month] + ' ' + year + '</div>';
+                html += '<div class="pc-weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>';
+                html += '<div class="pc-days">';
+                for (var e = 0; e < startWk; e++) html += '<span class="pc-day is-empty"></span>';
+                for (var day = 1; day <= daysInMonth; day++) {
+                    var d = new Date(year, month, day);
+                    var info = classifyDay(d);
+                    var cls = ['pc-day'];
+                    if (info.cls) cls.push(info.cls);
+                    if (sameDay(d, today)) cls.push('is-today');
+                    html += '<span class="' + cls.join(' ') + '"' + (info.title ? ' title="' + info.title + '"' : '') + '>' + day + '</span>';
+                }
+                html += '</div></div>';
+                return html;
+            }
+
+            function renderCalendarPair() {
+                if (!state.baseMonthDate) return;
+                var startOffset = state.pairIdx * 2;
+                var m1 = new Date(state.baseMonthDate.getFullYear(), state.baseMonthDate.getMonth() + startOffset, 1);
+                var m2 = new Date(state.baseMonthDate.getFullYear(), state.baseMonthDate.getMonth() + startOffset + 1, 1);
+                calendarGrid.innerHTML = renderMonth(m1.getFullYear(), m1.getMonth()) + renderMonth(m2.getFullYear(), m2.getMonth());
+                viewTabs.forEach(function (t) {
+                    var act = Number(t.getAttribute('data-pair')) === state.pairIdx;
+                    t.classList.toggle('is-active', act);
+                    t.setAttribute('aria-selected', act ? 'true' : 'false');
+                });
+            }
+
+            function formatIcsDate(d) {
+                return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+            }
+
+            function downloadIcs() {
+                if (!state.predictions.length) return;
+                var stamp = formatIcsDate(new Date()) + 'T090000Z';
+                var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MiGynae//Period Calculator//EN'];
+                state.predictions.slice(0, 3).forEach(function (cy, idx) {
+                    lines.push(
+                        'BEGIN:VEVENT',
+                        'UID:migynae-period-' + (idx + 1) + '-' + formatIcsDate(cy.start) + '@migynaeapp.com',
+                        'DTSTAMP:' + stamp,
+                        'DTSTART;VALUE=DATE:' + formatIcsDate(cy.start),
+                        'DTEND;VALUE=DATE:' + formatIcsDate(addDays(cy.end, 1)),
+                        'SUMMARY:MiGynae: Expected Period (Cycle ' + (idx + 1) + ')',
+                        'DESCRIPTION:Predicted period dates from migynaeapp.com/period-calculator.',
+                        'END:VEVENT'
+                    );
+                });
+                lines.push('END:VCALENDAR');
+                var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'migynae-period-reminders.ics';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                if (typeof gtag === 'function') {
+                    gtag('event', 'tool_calendar_download', { tool_name: 'period_calculator' });
+                }
+            }
+
+            // Initialize default LMP 14 days ago
+            lmpInput.value = toIsoLocal(addDays(new Date(), -14));
+            compute();
+
+            lmpInput.addEventListener('change', compute);
+            bleedRange.addEventListener('input', compute);
+            cycleRange.addEventListener('input', compute);
+            bleedMinus.addEventListener('click', function () { bleedRange.value = Math.max(2, (parseInt(bleedRange.value, 10) || 5) - 1); compute(); });
+            bleedPlus.addEventListener('click', function () { bleedRange.value = Math.min(10, (parseInt(bleedRange.value, 10) || 5) + 1); compute(); });
+            cycleMinus.addEventListener('click', function () { cycleRange.value = Math.max(21, (parseInt(cycleRange.value, 10) || 28) - 1); compute(); });
+            cyclePlus.addEventListener('click', function () { cycleRange.value = Math.min(45, (parseInt(cycleRange.value, 10) || 28) + 1); compute(); });
+
+            quickBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    lmpInput.value = toIsoLocal(addDays(new Date(), -(parseInt(btn.getAttribute('data-days-ago'), 10) || 0)));
+                    compute();
+                });
+            });
+
+            viewTabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    state.pairIdx = parseInt(tab.getAttribute('data-pair'), 10) || 0;
+                    renderCalendarPair();
+                });
+            });
+
+            pcForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                compute();
+                if (window.innerWidth <= 960) {
+                    document.getElementById('pcResultsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                if (typeof gtag === 'function') {
+                    gtag('event', 'tool_calculated', {
+                        tool_name: 'period_calculator',
+                        cycle_length: parseInt(cycleRange.value, 10) || 28,
+                        bleed_length: parseInt(bleedRange.value, 10) || 5
+                    });
+                }
+            });
+
+            downloadIcsBtn.addEventListener('click', downloadIcs);
+            printBtn.addEventListener('click', function () { window.print(); });
+            document.querySelectorAll('[data-cta]').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'tool_app_cta_click', { tool_name: 'period_calculator', platform: el.getAttribute('data-cta') });
+                    }
+                });
+            });
+        })();
+
+        (function () {
+            var toggle = document.querySelector('.mobile-menu');
+            var nav = document.querySelector('.nav-links');
+            if (!toggle || !nav) return;
+            function setOpen(open) {
+                nav.classList.toggle('open', open);
+                toggle.classList.toggle('open', open);
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+            toggle.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!nav.classList.contains('open')); }
+            });
+            nav.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () { setOpen(false); });
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var p = window.location.pathname;
+        if (p.endsWith('.html')) {
+          var c = p.replace(/\.html$/, '');
+          if (c === '/index' || c.endsWith('/index')) c = c.slice(0, -5) || '/';
+          window.location.replace(c + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRTYHVLS8B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YRTYHVLS8B');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+    <title>Free Pregnancy Due Date Calculator (LMP, USG &amp; IVF) | MiGynae</title>
+    <meta name="description" content="Calculate your exact baby due date (EDD) by Last Period (LMP), Ultrasound (USG), Conception, or IVF transfer. Get your gestational week &amp; India scan timeline.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://migynaeapp.com/pregnancy-due-date-calculator">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://migynaeapp.com/pregnancy-due-date-calculator">
+    <meta property="og:title" content="Free Pregnancy Due Date Calculator (LMP, USG &amp; IVF) | MiGynae">
+    <meta property="og:description" content="Calculate your Estimated Due Date (EDD), current pregnancy week, trimester dates &amp; personalized Indian prenatal scan schedule free. OB-GYN reviewed.">
+    <meta property="og:image" content="https://migynaeapp.com/images/app-mockup-home.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Pregnancy Due Date Calculator (LMP, USG &amp; IVF) | MiGynae">
+    <meta name="twitter:description" content="Calculate your Estimated Due Date (EDD), current pregnancy week, trimester dates &amp; personalized Indian prenatal scan schedule free. OB-GYN reviewed.">
+    <meta name="twitter:image" content="https://migynaeapp.com/images/app-mockup-home.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://migynaeapp.com/pregnancy-due-date-calculator#app",
+          "name": "MiGynae Free Pregnancy Due Date Calculator (EDD)",
+          "url": "https://migynaeapp.com/pregnancy-due-date-calculator",
+          "applicationCategory": "HealthApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript",
+          "description": "Free multi-method pregnancy due date calculator (EDD) supporting Last Menstrual Period (LMP with cycle length adjustment), Ultrasound (USG), Conception Date, and IVF/FET transfer date, complete with a personalized Indian prenatal scan timeline.",
+          "featureList": [
+            "4 calculation methods: LMP, Ultrasound (USG), Conception Date, and IVF/FET Transfer",
+            "Cycle-length adjusted Naegele's Rule (21 to 45 days)",
+            "Exact gestational age in weeks and days plus 40-week progress bar",
+            "Personalized Indian prenatal ultrasound & screening schedule (NT, Anomaly, OGTT, Growth scans)",
+            "Downloadable .ics calendar file for due date and key scan reminders"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://migynaeapp.com/#organization",
+            "name": "MiGynae",
+            "url": "https://migynaeapp.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://migynaeapp.com/images/logo.webp"
+            }
+          }
+        },
+        {
+          "@type": "MedicalWebPage",
+          "@id": "https://migynaeapp.com/pregnancy-due-date-calculator#webpage",
+          "url": "https://migynaeapp.com/pregnancy-due-date-calculator",
+          "headline": "Free Pregnancy Due Date Calculator (LMP, Ultrasound, Conception & IVF)",
+          "description": "Calculate your baby's Estimated Due Date (EDD), current gestational age, and personalized Indian trimester & scan milestones with OB-GYN reviewed accuracy.",
+          "inLanguage": "en-IN",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://migynaeapp.com/#website",
+            "name": "MiGynae",
+            "url": "https://migynaeapp.com/"
+          },
+          "author": {
+            "@type": "Physician",
+            "name": "Dr. Shuchita Batra",
+            "medicalSpecialty": "https://schema.org/Gynecologic"
+          },
+          "reviewedBy": {
+            "@type": "Physician",
+            "name": "Dr. Shuchita Batra",
+            "medicalSpecialty": "https://schema.org/Gynecologic"
+          },
+          "mainEntity": {
+            "@id": "https://migynaeapp.com/pregnancy-due-date-calculator#app"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://migynaeapp.com/pregnancy-due-date-calculator#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://migynaeapp.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Free Tools",
+              "item": "https://migynaeapp.com/tools"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Pregnancy Due Date Calculator",
+              "item": "https://migynaeapp.com/pregnancy-due-date-calculator"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://migynaeapp.com/pregnancy-due-date-calculator#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is a pregnancy due date (EDD) calculated from LMP?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Using Naegele's Rule, doctors add 280 days (40 weeks) to the first day of your Last Menstrual Period (LMP) for a standard 28-day cycle. If your cycle is longer or shorter than 28 days, our calculator adjusts the due date by adding or subtracting the difference."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which is more accurate: LMP due date or ultrasound (USG) due date?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A first-trimester dating ultrasound (between 7 and 13 weeks, measuring crown-rump length / CRL) is the gold standard for confirming your due date—especially if you have irregular periods, PCOS, or aren't sure of your LMP. Later second- or third-trimester scans reflect baby's growth size rather than exact dating."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How accurate is an Estimated Due Date (EDD)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "An EDD is a medical benchmark rather than an exact birthday. Only about 4% to 5% of babies arrive on their exact due date; most healthy spontaneous births occur within the full-term window between 38 and 41 weeks."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do you calculate a due date after IVF or Frozen Embryo Transfer (FET)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "IVF due dates are highly precise because the exact fertilisation timeline is known. Add 263 days for a Day-3 embryo transfer, 261 days for a Day-5 blastocyst transfer, 260 days for a Day-6 transfer, or 266 days from egg retrieval or IUI."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does my ultrasound report show a different EDD than my LMP?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Small differences of 3 to 7 days happen often if you ovulated slightly earlier or later than Day 14. In the first trimester, doctors generally revise your official EDD only if the ultrasound differs from your LMP date by more than 5 to 7 days (depending on gestational week)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I calculate my due date if I have irregular periods or PCOS?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Enter your usual average cycle length in our LMP calculator for an initial estimate, then confirm your official due date using our Ultrasound (USG) tab once you complete your first-trimester dating scan (around 7–9 weeks)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does a twin pregnancy have an earlier due date?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your standard 40-week EDD is calculated the same way for twins, though obstetricians typically plan monitoring and delivery earlier—often around 36 to 38 weeks for uncomplicated twin pregnancies depending on whether babies share a placenta."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are the essential pregnancy scans in India after calculating my due date?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Key Indian prenatal scans include the Early Dating/Viability Scan (6–8 weeks), NT/NB Scan with Double Marker blood test (11–13+6 weeks), Level-2 Anomaly / TIFFA Scan (18–22 weeks), and third-trimester Growth & Colour Doppler Scans (28–32 and 36 weeks)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="/css/index.min.css">
+    <link rel="stylesheet" href="/css/landing.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/blog-redesign.css">
+    <style>
+        :root {
+            --dd-pink: #CF3476;
+            --dd-pink-dark: #a8255e;
+            --dd-pink-soft: #fdebf2;
+            --dd-purple: #7B4F9E;
+            --dd-purple-soft: #f3edf8;
+            --dd-teal: #1d7f7c;
+            --dd-teal-soft: #e6f6f5;
+            --dd-amber-soft: #fff6e0;
+            --dd-amber: #9c5b00;
+            --dd-cream: #fef9f7;
+            --dd-border: #ece3ea;
+            --dd-ink: #242938;
+            --dd-muted: #5d6474;
+        }
+        body { background: #fbf9fb; color: var(--dd-ink); }
+
+        .dd-hero {
+            padding: 108px 0 34px;
+            background: radial-gradient(circle at 14% 20%, rgba(207, 52, 118, 0.09), transparent 44%),
+                        radial-gradient(circle at 86% 18%, rgba(123, 79, 158, 0.10), transparent 46%),
+                        linear-gradient(180deg, #fff8fb 0%, #fbf9fb 100%);
+        }
+        .dd-hero-inner { max-width: 830px; margin: 0 auto; text-align: center; }
+        .dd-breadcrumbs { display: flex; justify-content: center; margin-bottom: 12px; font-size: 0.84rem; color: var(--dd-muted); }
+        .dd-breadcrumbs ol { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 0; }
+        .dd-breadcrumbs a { color: var(--dd-muted); text-decoration: none; }
+        .dd-breadcrumbs a:hover { color: var(--dd-pink); text-decoration: underline; }
+        .dd-breadcrumbs li[aria-current="page"] { color: var(--dd-ink); font-weight: 600; }
+
+        .dd-eyebrow {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: var(--dd-pink-soft); color: var(--dd-pink-dark);
+            font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
+        }
+        .dd-hero h1 {
+            font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; line-height: 1.15;
+            letter-spacing: -0.025em; margin: 0 0 12px; color: var(--dd-ink);
+        }
+        .dd-hero-sub { font-size: 1.03rem; line-height: 1.65; color: var(--dd-muted); max-width: 660px; margin: 0 auto 16px; }
+        .dd-reviewer-bar {
+            display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+            font-size: 0.83rem; color: var(--dd-muted); background: #fff;
+            border: 1px solid var(--dd-border); border-radius: 999px; padding: 6px 16px;
+            box-shadow: 0 2px 10px rgba(36, 41, 56, 0.04);
+        }
+        .dd-reviewer-bar i { color: var(--dd-pink); }
+
+        /* Calculator Shell */
+        .dd-app-wrap { max-width: 1080px; width: 100%; margin: 0 auto; padding: 0 20px; }
+        .dd-shell {
+            display: grid; grid-template-columns: 395px minmax(0, 1fr); gap: 24px; align-items: start;
+            margin-top: 8px; margin-bottom: 44px;
+        }
+        .dd-panel {
+            background: #fff; border: 1.5px solid var(--dd-border); border-radius: 24px;
+            padding: 26px; box-shadow: 0 12px 36px rgba(123, 79, 158, 0.07);
+            min-width: 0; max-width: 100%; overflow: hidden;
+        }
+        .dd-panel-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #f3ecf1;
+        }
+        .dd-panel-head h2 {
+            font-size: 1.14rem; font-weight: 800; margin: 0; color: var(--dd-ink);
+            display: flex; align-items: center; gap: 9px;
+        }
+        .dd-panel-head h2 i { color: var(--dd-pink); }
+        .dd-private-badge {
+            font-size: 0.72rem; font-weight: 700; color: #166534; background: #e8f6ee;
+            padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+        }
+
+        /* 4 Method Tabs */
+        .dd-method-tabs {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px;
+        }
+        .dd-mtab {
+            padding: 10px 8px; border-radius: 12px; border: 1.5px solid #e3d7e0;
+            background: #fff; font-family: inherit; font-size: 0.82rem; font-weight: 700;
+            color: var(--dd-muted); cursor: pointer; transition: all 0.18s; text-align: center;
+        }
+        .dd-mtab.is-active {
+            border-color: var(--dd-pink); background: var(--dd-pink-soft); color: var(--dd-pink-dark);
+        }
+        .dd-pane { display: none; }
+        .dd-pane.is-active { display: block; }
+
+        .dd-field { margin-bottom: 18px; }
+        .dd-label {
+            display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+            font-size: 0.9rem; font-weight: 700; color: var(--dd-ink); margin-bottom: 7px;
+        }
+        .dd-hint { font-size: 0.77rem; font-weight: 500; color: var(--dd-muted); }
+        .dd-input, .dd-select {
+            width: 100%; padding: 12px 14px; font-size: 0.98rem; font-family: inherit; font-weight: 600;
+            color: var(--dd-ink); background: #fff; border: 1.5px solid #dfd3dc; border-radius: 13px;
+        }
+        .dd-input:focus, .dd-select:focus {
+            outline: none; border-color: var(--dd-pink); box-shadow: 0 0 0 4px rgba(207, 52, 118, 0.12);
+        }
+        .dd-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .dd-stepper { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .dd-step-btn {
+            width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid #e2d6df;
+            background: #fff; color: var(--dd-pink-dark); font-size: 1.15rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+        }
+        .dd-num-box {
+            flex: 1; text-align: center; background: var(--dd-cream); border: 1px solid var(--dd-border);
+            border-radius: 10px; padding: 7px;
+        }
+        .dd-num-box strong { font-size: 1.15rem; color: var(--dd-pink-dark); }
+        .dd-range { width: 100%; accent-color: var(--dd-pink); cursor: pointer; }
+        .dd-method-note {
+            font-size: 0.8rem; line-height: 1.55; color: var(--dd-purple); background: var(--dd-purple-soft);
+            padding: 10px 12px; border-radius: 11px; margin-bottom: 18px;
+        }
+
+        .dd-calc-btn {
+            width: 100%; border: none; border-radius: 14px; padding: 15px 18px;
+            font-family: inherit; font-size: 1rem; font-weight: 800; color: #fff;
+            background: linear-gradient(135deg, var(--dd-pink) 0%, var(--dd-pink-dark) 100%);
+            box-shadow: 0 10px 24px rgba(207, 52, 118, 0.30); cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        }
+        .dd-calc-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(207, 52, 118, 0.38); }
+        .dd-form-note { text-align: center; font-size: 0.78rem; color: var(--dd-muted); margin: 11px 0 0; }
+
+        /* Results Dashboard */
+        .dd-hero-result {
+            background: linear-gradient(135deg, var(--dd-pink) 0%, #8f215d 60%, var(--dd-purple) 100%);
+            color: #fff; border-radius: 20px; padding: 22px 24px; margin-bottom: 16px;
+            box-shadow: 0 14px 30px rgba(168, 37, 94, 0.28);
+            display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+        }
+        .dd-edd-kicker { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9; margin-bottom: 4px; }
+        .dd-edd-date { font-size: clamp(1.55rem, 3vw, 2.05rem); font-weight: 800; line-height: 1.15; margin-bottom: 5px; }
+        .dd-edd-sub { font-size: 0.84rem; opacity: 0.92; }
+        .dd-edd-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .dd-hero-btn {
+            border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.16);
+            color: #fff; padding: 8px 13px; border-radius: 11px; font-size: 0.8rem; font-weight: 700;
+            cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .dd-hero-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+        .dd-mini-grid {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px;
+        }
+        .dd-mini-card {
+            background: var(--dd-cream); border: 1px solid var(--dd-border); border-radius: 14px; padding: 13px 14px; min-width: 0;
+        }
+        .dd-mini-card span { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--dd-purple); margin-bottom: 4px; }
+        .dd-mini-card strong { display: block; font-size: 1.05rem; font-weight: 800; color: var(--dd-ink); line-height: 1.25; }
+        .dd-mini-card small { display: block; font-size: 0.76rem; color: var(--dd-muted); margin-top: 2px; }
+
+        .dd-prog-box { background: #faf6fa; border: 1px solid var(--dd-border); border-radius: 14px; padding: 12px 15px; margin-bottom: 18px; }
+        .dd-prog-top { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 7px; gap: 8px; flex-wrap: wrap; }
+        .dd-prog-track { height: 9px; background: #e8dce8; border-radius: 999px; overflow: hidden; }
+        .dd-prog-fill { height: 100%; background: linear-gradient(90deg, var(--dd-purple), var(--dd-pink)); border-radius: 999px; transition: width 0.25s ease; }
+
+        /* Personalized India Scan Timeline Table */
+        .dd-tl-title { font-size: 0.96rem; font-weight: 800; color: var(--dd-ink); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+        .dd-tl-title i { color: var(--dd-pink); }
+        .dd-table-wrap {
+            width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--dd-border); border-radius: 14px; margin-bottom: 18px;
+        }
+        .dd-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        .dd-table th { background: #f6eff8; color: var(--dd-purple); font-weight: 700; text-align: left; padding: 10px 12px; white-space: nowrap; }
+        .dd-table td { padding: 10px 12px; border-top: 1px solid #f1e9f0; color: var(--dd-ink); }
+        .dd-table td:first-child { font-weight: 700; white-space: nowrap; }
+        .dd-table td:nth-child(2) { white-space: nowrap; color: var(--dd-pink-dark); font-weight: 700; }
+        .dd-status-pill {
+            display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+        }
+        .dd-status-pill.done { background: #e8f6ee; color: #166534; }
+        .dd-status-pill.now { background: var(--dd-pink-soft); color: var(--dd-pink-dark); }
+        .dd-status-pill.next { background: #f2eef6; color: var(--dd-purple); }
+
+        .dd-inline-cta {
+            background: linear-gradient(135deg, #2d1b42 0%, #5c2d7a 55%, #b12966 100%);
+            color: #fff; border-radius: 18px; padding: 20px 22px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        }
+        .dd-inline-cta h3 { font-size: 1.04rem; font-weight: 800; margin: 0 0 4px; color: #fff; }
+        .dd-inline-cta p { font-size: 0.85rem; margin: 0; color: rgba(255, 255, 255, 0.88); max-width: 390px; line-height: 1.5; }
+        .dd-inline-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .dd-store-pill {
+            display: inline-flex; align-items: center; gap: 7px; padding: 10px 15px;
+            border-radius: 11px; text-decoration: none; font-size: 0.83rem; font-weight: 700;
+        }
+        .dd-store-pill.android { background: #fff; color: #242938; }
+        .dd-store-pill.ios { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.45); }
+
+        /* Editorial Content */
+        .dd-content-wrap { max-width: 840px; width: 100%; margin: 0 auto; padding: 0 20px 72px; }
+        .dd-article {
+            background: #fff; border: 1px solid var(--dd-border); border-radius: 22px;
+            padding: 36px 38px; box-shadow: 0 6px 24px rgba(36, 41, 56, 0.04);
+            min-width: 0; max-width: 100%; overflow: hidden;
+        }
+        .dd-article h2 {
+            font-size: 1.48rem; font-weight: 800; color: var(--dd-pink-dark);
+            margin: 34px 0 12px; line-height: 1.28; scroll-margin-top: 96px;
+        }
+        .dd-article h2:first-child { margin-top: 0; }
+        .dd-article p { font-size: 0.99rem; line-height: 1.78; color: var(--dd-ink); margin: 0 0 14px; }
+        .dd-article ul { padding-left: 20px; margin: 0 0 16px; }
+        .dd-article li { font-size: 0.97rem; line-height: 1.7; margin-bottom: 8px; }
+        .dd-article a { color: var(--dd-pink-dark); font-weight: 600; }
+
+        .dd-methods-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 22px;
+        }
+        .dd-method-card {
+            background: var(--dd-cream); border: 1px solid var(--dd-border); border-radius: 14px; padding: 16px 18px;
+        }
+        .dd-method-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--dd-ink); }
+        .dd-method-card p { font-size: 0.9rem; line-height: 1.6; color: var(--dd-muted); margin: 0; }
+
+        .dd-faq details { border-top: 1px solid #efe7ed; padding: 4px 0; }
+        .dd-faq details:first-of-type { border-top: none; }
+        .dd-faq summary {
+            font-weight: 700; font-size: 0.99rem; cursor: pointer; padding: 14px 0;
+            color: var(--dd-ink); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        }
+        .dd-faq summary::-webkit-details-marker { display: none; }
+        .dd-faq summary::after { content: '+'; color: var(--dd-pink); font-size: 1.35rem; font-weight: 500; }
+        .dd-faq details[open] summary { color: var(--dd-pink-dark); }
+        .dd-faq details[open] summary::after { content: '−'; }
+        .dd-faq .dd-ans { font-size: 0.95rem; line-height: 1.72; color: var(--dd-muted); padding: 0 0 14px; }
+
+        .dd-related {
+            margin-top: 28px; background: #faf7fb; border: 1px solid var(--dd-border);
+            border-radius: 16px; padding: 20px 24px;
+        }
+        .dd-related h3 { margin: 0 0 10px; font-size: 1rem; color: var(--dd-ink); }
+        .dd-related ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+        .dd-related li { margin: 0; font-size: 0.9rem; }
+        .dd-related a { text-decoration: none; color: var(--dd-pink-dark); font-weight: 600; }
+        .dd-related a:hover { text-decoration: underline; }
+        .dd-disclaimer {
+            font-size: 0.82rem; color: var(--dd-muted); text-align: center;
+            margin: 24px 0 0; padding-top: 18px; border-top: 1px solid #f0e8ee; line-height: 1.6;
+        }
+
+        @media (max-width: 960px) { .dd-shell { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 680px) {
+            .dd-hero { padding: 96px 0 26px; }
+            .dd-app-wrap, .dd-content-wrap { padding-left: 14px; padding-right: 14px; }
+            .dd-panel { padding: 20px 16px; border-radius: 20px; }
+            .dd-mini-grid, .dd-methods-grid, .dd-related ul { grid-template-columns: minmax(0, 1fr); }
+            .dd-article { padding: 24px 18px; }
+        }
+        @media print {
+            header, footer, .app-cta-banner, .dd-inline-cta, .dd-edd-actions, .dd-related { display: none !important; }
+            .dd-shell { grid-template-columns: 1fr; }
+            body { background: #fff; }
+        }
+    </style>
+</head>
+<body>
+        <header>
+        <nav class="container">
+            <a href="/" class="logo" style="text-decoration:none;">
+                <div class="logo-mark">M</div>
+                <p class="logo-title" aria-label="MiGynae">MiGynae</p>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/features">Features</a></li>
+                <li><a href="/how-it-works">How It Works</a></li>
+                <li><a href="/resources">Resources</a></li>
+                <li class="nav-item-has-menu">
+                    <a href="/blog" class="mega-menu-trigger" aria-haspopup="true" aria-expanded="false">
+                        Blog <i class="fas fa-chevron-down chevron-icon"></i>
+                    </a>
+                    <div class="mega-menu" id="blogMegaMenu" role="menu" aria-label="Blog Topics">
+  <div class="mega-menu-grid">
+    <div class="mega-menu-col">
+      <div class="mega-menu-col-title">Trying to Conceive</div>
+      <ul class="mega-menu-list">
+        <li><a href="/blog/getting-pregnant">Getting Pregnant</a></li>
+      </ul>
+    </div>
+    <div class="mega-menu-col">
+      <div class="mega-menu-col-title">Pregnancy</div>
+      <ul class="mega-menu-list">
+        <li><a href="/blog/pregnancy-symptoms">Pregnancy Symptoms</a></li>
+        <li><a href="/blog/pregnancy-health">Pregnancy Health</a></li>
+        <li><a href="/blog/scans-and-tests">Scans &amp; Tests</a></li>
+        <li><a href="/blog/pregnancy-nutrition">Pregnancy Nutrition &amp; Diet</a></li>
+        <li><a href="/blog/pregnancy-fitness">Pregnancy Fitness &amp; Yoga</a></li>
+        <li><a href="/blog/pregnancy-lifestyle">Pregnancy Lifestyle</a></li>
+      </ul>
+    </div>
+    <div class="mega-menu-col">
+      <div class="mega-menu-col-title">Labour &amp; Baby</div>
+      <ul class="mega-menu-list">
+        <li><a href="/blog/labour-and-delivery">Labour &amp; Delivery</a></li>
+        <li><a href="/blog/postpartum-recovery">Postpartum &amp; Recovery</a></li>
+        <li><a href="/blog/baby-care">Baby Care &amp; Development</a></li>
+      </ul>
+    </div>
+    <div class="mega-menu-col">
+      <div class="mega-menu-col-title">Women&#39;s Health</div>
+      <ul class="mega-menu-list">
+        <li><a href="/blog/periods-and-cycle">Periods &amp; Cycle</a></li>
+        <li><a href="/blog/womens-health">Women&#39;s Health</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mega-menu-footer">
+    <span>Explore clinical guides, symptom relief &amp; trimester care</span>
+    <a href="/blog">View All Blog Articles &rarr;</a>
+  </div>
+</div>
+                </li>
+                <li><a href="/guides">Guides</a></li>
+                <li class="nav-tools">
+                    <button type="button" class="nav-tools-trigger active" aria-haspopup="true">Tools</button>
+                    <ul class="nav-tools-menu">
+                        <li><a href="/tools">All Free Tools</a></li>
+                        <li><a href="/period-calculator">Period Calculator</a></li>
+                        <li><a href="/ovulation-calculator">Ovulation Calculator</a></li>
+                        <li><a href="/pregnancy-due-date-calculator">Due Date Calculator</a></li>
+                        <li><a href="/pregnancy-weeks-to-months-calculator">Weeks to Months</a></li>
+                        <li><a href="/kick-tracker">Kick Tracker</a></li>
+                        <li><a href="/contraction-timer">Contraction Timer</a></li>
+                        <li><a href="/pcos-quiz">PCOS Quiz</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="mobile-menu" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="dd-hero">
+        <div class="container">
+            <div class="dd-hero-inner">
+                <nav class="dd-breadcrumbs" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li aria-hidden="true">&rsaquo;</li>
+                        <li><a href="/tools">Free Tools</a></li>
+                        <li aria-hidden="true">&rsaquo;</li>
+                        <li aria-current="page">Pregnancy Due Date Calculator</li>
+                    </ol>
+                </nav>
+                <span class="dd-eyebrow"><i class="fas fa-baby-carriage"></i> 4-Method EDD &amp; India Scan Planner</span>
+                <h1>Free Pregnancy Due Date Calculator (LMP, USG, Conception &amp; IVF)</h1>
+                <p class="dd-hero-sub">
+                    Calculate your baby&#39;s Estimated Due Date (EDD), exact gestational week and day, trimester milestones, and your personalized Indian prenatal ultrasound schedule — 100% free and private.
+                </p>
+                <div class="dd-reviewer-bar">
+                    <i class="fas fa-user-md"></i>
+                    <span>Medically reviewed by <strong>Dr. Shuchita Batra, MBBS, MD (OB-GYN)</strong> &middot; Updated 7 Dec 2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="mainContent">
+        <div class="dd-app-wrap">
+            <section class="dd-shell" aria-label="Interactive Pregnancy Due Date Calculator">
+                <!-- Left Panel: 4-Method Inputs -->
+                <form class="dd-panel" id="ddForm" novalidate>
+                    <div class="dd-panel-head">
+                        <h2><i class="fas fa-calculator"></i> Choose Calculation Method</h2>
+                        <span class="dd-private-badge"><i class="fas fa-lock"></i> Private</span>
+                    </div>
+
+                    <div class="dd-method-tabs" role="tablist" aria-label="Due date calculation methods">
+                        <button type="button" class="dd-mtab is-active" data-method="lmp" role="tab" aria-selected="true">Last Period (LMP)</button>
+                        <button type="button" class="dd-mtab" data-method="usg" role="tab" aria-selected="false">Ultrasound (USG)</button>
+                        <button type="button" class="dd-mtab" data-method="conception" role="tab" aria-selected="false">Conception Date</button>
+                        <button type="button" class="dd-mtab" data-method="ivf" role="tab" aria-selected="false">IVF / FET Transfer</button>
+                    </div>
+
+                    <!-- Tab 1: LMP -->
+                    <div class="dd-pane is-active" id="ddPaneLmp">
+                        <div class="dd-field">
+                            <label class="dd-label" for="ddLmpDate"><span>First day of your last period (LMP)</span></label>
+                            <input type="date" id="ddLmpDate" class="dd-input">
+                        </div>
+                        <div class="dd-field">
+                            <label class="dd-label" for="ddCycleRange">
+                                <span>Average cycle length</span>
+                                <span class="dd-hint">Adjusts Naegele&#39;s Rule</span>
+                            </label>
+                            <div class="dd-stepper">
+                                <button type="button" class="dd-step-btn" id="ddCycleMinus" aria-label="Decrease cycle length">&minus;</button>
+                                <div class="dd-num-box"><strong id="ddCycleVal">28</strong> <span>days</span></div>
+                                <button type="button" class="dd-step-btn" id="ddCyclePlus" aria-label="Increase cycle length">+</button>
+                            </div>
+                            <input type="range" id="ddCycleRange" class="dd-range" min="21" max="45" value="28" aria-label="Average menstrual cycle length">
+                        </div>
+                        <div class="dd-method-note">
+                            Uses clinical Naegele&#39;s Rule (LMP + 280 days) adjusted automatically for cycle lengths other than 28 days.
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Ultrasound (USG) -->
+                    <div class="dd-pane" id="ddPaneUsg">
+                        <div class="dd-field">
+                            <label class="dd-label" for="ddUsgDate"><span>Date of your ultrasound scan</span></label>
+                            <input type="date" id="ddUsgDate" class="dd-input">
+                        </div>
+                        <div class="dd-field">
+                            <span class="dd-label">Gestational age shown on USG report</span>
+                            <div class="dd-two-col">
+                                <div>
+                                    <label for="ddUsgWeeks" class="dd-hint" style="display:block;margin-bottom:4px;">Weeks</label>
+                                    <select id="ddUsgWeeks" class="dd-select"></select>
+                                </div>
+                                <div>
+                                    <label for="ddUsgDays" class="dd-hint" style="display:block;margin-bottom:4px;">Extra Days (0–6)</label>
+                                    <select id="ddUsgDays" class="dd-select">
+                                        <option value="0" selected>0 days</option>
+                                        <option value="1">1 day</option>
+                                        <option value="2">2 days</option>
+                                        <option value="3">3 days</option>
+                                        <option value="4">4 days</option>
+                                        <option value="5">5 days</option>
+                                        <option value="6">6 days</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dd-method-note">
+                            First-trimester CRL ultrasound scans (7–13 weeks) offer the most accurate clinical due date estimation, especially with irregular cycles or PCOS.
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Conception Date -->
+                    <div class="dd-pane" id="ddPaneConception">
+                        <div class="dd-field">
+                            <label class="dd-label" for="ddConceptionDate"><span>Known conception / ovulation date</span></label>
+                            <input type="date" id="ddConceptionDate" class="dd-input">
+                        </div>
+                        <div class="dd-method-note">
+                            Adds 266 days (38 weeks) from your confirmed ovulation or conception date—helpful if you tracked with LH strips or follicular monitoring.
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: IVF / FET -->
+                    <div class="dd-pane" id="ddPaneIvf">
+                        <div class="dd-field">
+                            <label class="dd-label" for="ddIvfType"><span>Transfer / Procedure Type</span></label>
+                            <select id="ddIvfType" class="dd-select">
+                                <option value="261" selected>Day-5 Blastocyst Transfer (Fresh or FET)</option>
+                                <option value="263">Day-3 Embryo Transfer (Fresh or FET)</option>
+                                <option value="260">Day-6 Blastocyst Transfer (FET)</option>
+                                <option value="266">Egg Retrieval / IUI Date</option>
+                            </select>
+                        </div>
+                        <div class="dd-field">
+                            <label class="dd-label" for="ddIvfDate"><span>Transfer / Retrieval Date</span></label>
+                            <input type="date" id="ddIvfDate" class="dd-input">
+                        </div>
+                        <div class="dd-method-note">
+                            Uses exact clinical IVF dating (+261 days for Day-5 blastocyst, +263 for Day-3 embryo, +260 for Day-6, +266 for egg retrieval/IUI).
+                        </div>
+                    </div>
+
+                    <button type="submit" class="dd-calc-btn" id="ddSubmitBtn">
+                        <i class="fas fa-calendar-check"></i> Calculate My Due Date
+                    </button>
+                    <p class="dd-form-note">100% browser-only calculation — no data leaves your device.</p>
+                </form>
+
+                <!-- Right Panel: Live Results & India Scan Schedule -->
+                <div class="dd-panel" id="ddResultsPanel" aria-live="polite">
+                    <div class="dd-hero-result">
+                        <div>
+                            <div class="dd-edd-kicker">Estimated Due Date (EDD &middot; 40 Weeks)</div>
+                            <div class="dd-edd-date" id="ddEddDate">—</div>
+                            <div class="dd-edd-sub" id="ddFullTermWin">Full-term window (39–40 wks): —</div>
+                        </div>
+                        <div class="dd-edd-actions">
+                            <button type="button" class="dd-hero-btn" id="ddIcsBtn"><i class="fas fa-bell"></i> Save Scans (.ics)</button>
+                            <button type="button" class="dd-hero-btn" id="ddPrintBtn"><i class="fas fa-print"></i> Print</button>
+                        </div>
+                    </div>
+
+                    <div class="dd-mini-grid">
+                        <div class="dd-mini-card">
+                            <span>Current Progress</span>
+                            <strong id="ddGestAge">—</strong>
+                            <small id="ddMonthSub">—</small>
+                        </div>
+                        <div class="dd-mini-card">
+                            <span>Trimester</span>
+                            <strong id="ddTrimester">—</strong>
+                            <small id="ddMethodUsed">Method: LMP</small>
+                        </div>
+                        <div class="dd-mini-card">
+                            <span>Countdown</span>
+                            <strong id="ddCountdown">—</strong>
+                            <small id="ddConceptionEst">Est. conception: —</small>
+                        </div>
+                    </div>
+
+                    <div class="dd-prog-box">
+                        <div class="dd-prog-top">
+                            <span id="ddProgText">Progress toward 40 weeks</span>
+                            <span id="ddProgPct" style="color:var(--dd-pink-dark);">0%</span>
+                        </div>
+                        <div class="dd-prog-track"><div class="dd-prog-fill" id="ddProgFill" style="width:0%;"></div></div>
+                    </div>
+
+                    <h3 class="dd-tl-title"><i class="fas fa-stethoscope"></i> Your Personalized India Pregnancy &amp; Scan Timeline</h3>
+                    <div class="dd-table-wrap">
+                        <table class="dd-table">
+                            <thead>
+                                <tr>
+                                    <th>Milestone / Scan</th>
+                                    <th>Your Dates</th>
+                                    <th>Week</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ddTimelineBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="dd-inline-cta">
+                        <div>
+                            <h3>Save your due date &amp; get Indian trimester checklists</h3>
+                            <p>Unlock weekly baby size updates, scan alerts, Indian veg/non-veg nutrition plans, kick counter &amp; OB-GYN Q&amp;A free in MiGynae.</p>
+                        </div>
+                        <div class="dd-inline-btns">
+                            <a href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" class="dd-store-pill android" target="_blank" rel="noopener" data-cta="android"><i class="fab fa-google-play"></i> Android Free</a>
+                            <a href="https://apps.apple.com/in/app/migynae/id6748379521" class="dd-store-pill ios" target="_blank" rel="noopener" data-cta="ios"><i class="fab fa-apple"></i> iOS Free</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="dd-content-wrap">
+            <article class="dd-article">
+                <h2>4 Clinical Ways Doctors Calculate Your Due Date (EDD)</h2>
+                <p>
+                    Your <strong>Estimated Due Date (EDD)</strong> marks 40 completed weeks (280 days) from the start of a standard menstrual cycle. Depending on how you conceived and what reports you already have, obstetricians use four clinically validated methods—all built into the calculator above:
+                </p>
+                <div class="dd-methods-grid">
+                    <div class="dd-method-card">
+                        <h3>1. Last Menstrual Period (Naegele&#39;s Rule)</h3>
+                        <p>Adds 280 days to Day 1 of your last period and adjusts for cycles shorter or longer than 28 days. Best initial estimate when cycles are regular.</p>
+                    </div>
+                    <div class="dd-method-card">
+                        <h3>2. First-Trimester Ultrasound (USG / CRL)</h3>
+                        <p>Measures baby&#39;s Crown-Rump Length between 7 and 13 weeks. Considered the gold standard if you have PCOS, irregular periods, or uncertain LMP dates.</p>
+                    </div>
+                    <div class="dd-method-card">
+                        <h3>3. Known Conception / Ovulation Date</h3>
+                        <p>Adds exactly 266 days (38 weeks) from ovulation. Ideal when you tracked your surge with LH kits or our <a href="/ovulation-calculator">Ovulation Calculator</a>.</p>
+                    </div>
+                    <div class="dd-method-card">
+                        <h3>4. IVF / Frozen Embryo Transfer (FET)</h3>
+                        <p>The most precise method—adds 263 days for a Day-3 embryo, 261 days for a Day-5 blastocyst, 260 days for Day-6, or 266 days from egg retrieval/IUI.</p>
+                    </div>
+                </div>
+
+                <h2>Why Your Due Date Is an Estimate—Not a Deadline</h2>
+                <p>
+                    Only about <strong>4% to 5% of babies</strong> are born on their exact Estimated Due Date. A healthy full-term birth normally happens anywhere between <strong>37 and 41 weeks</strong>, with 39–40+6 weeks classified as clinical <strong>Full Term</strong>. Think of your EDD as a reliable roadmap that helps your OB-GYN schedule time-sensitive Indian screenings—such as your NT/NB scan, Level-2 Anomaly scan, gestational diabetes OGTT test, and late-trimester Doppler checks—at the exact right week.
+                </p>
+                <p>
+                    Want to check how your current week translates into pregnancy months and baby fruit size? Try our <a href="/pregnancy-weeks-to-months-calculator">Pregnancy Weeks to Months Calculator</a>, or review our complete guide to <a href="/blog/scans-and-tests/pregnancy-scans-in-india-which-ultrasound-when">pregnancy ultrasound scans in India</a> and <a href="/blog/scans-and-tests/pregnancy-tests-by-trimester-checklist">blood tests by trimester</a>.
+                </p>
+
+                <h2>Frequently Asked Questions</h2>
+                <div class="dd-faq">
+                    <details>
+                        <summary>How is a pregnancy due date (EDD) calculated from LMP?</summary>
+                        <div class="dd-ans">Using Naegele&#39;s Rule, doctors add 280 days (40 weeks) to the first day of your Last Menstrual Period (LMP) for a standard 28-day cycle. If your cycle is longer or shorter than 28 days, our calculator adjusts the due date by adding or subtracting the difference.</div>
+                    </details>
+                    <details>
+                        <summary>Which is more accurate: LMP due date or ultrasound (USG) due date?</summary>
+                        <div class="dd-ans">A first-trimester dating ultrasound (between 7 and 13 weeks, measuring crown-rump length / CRL) is the gold standard for confirming your due date—especially if you have irregular periods, PCOS, or aren&#39;t sure of your LMP. Later second- or third-trimester scans reflect baby&#39;s growth size rather than exact dating.</div>
+                    </details>
+                    <details>
+                        <summary>How accurate is an Estimated Due Date (EDD)?</summary>
+                        <div class="dd-ans">An EDD is a medical benchmark rather than an exact birthday. Only about 4% to 5% of babies arrive on their exact due date; most healthy spontaneous births occur within the full-term window between 38 and 41 weeks.</div>
+                    </details>
+                    <details>
+                        <summary>How do you calculate a due date after IVF or Frozen Embryo Transfer (FET)?</summary>
+                        <div class="dd-ans">IVF due dates are highly precise because the exact fertilisation timeline is known. Add 263 days for a Day-3 embryo transfer, 261 days for a Day-5 blastocyst transfer, 260 days for a Day-6 transfer, or 266 days from egg retrieval or IUI.</div>
+                    </details>
+                    <details>
+                        <summary>Why does my ultrasound report show a different EDD than my LMP?</summary>
+                        <div class="dd-ans">Small differences of 3 to 7 days happen often if you ovulated slightly earlier or later than Day 14. In the first trimester, doctors generally revise your official EDD only if the ultrasound differs from your LMP date by more than 5 to 7 days (depending on gestational week).</div>
+                    </details>
+                    <details>
+                        <summary>How do I calculate my due date if I have irregular periods or PCOS?</summary>
+                        <div class="dd-ans">Enter your usual average cycle length in our LMP calculator for an initial estimate, then confirm your official due date using our Ultrasound (USG) tab once you complete your first-trimester dating scan (around 7–9 weeks).</div>
+                    </details>
+                    <details>
+                        <summary>Does a twin pregnancy have an earlier due date?</summary>
+                        <div class="dd-ans">Your standard 40-week EDD is calculated the same way for twins, though obstetricians typically plan monitoring and delivery earlier—often around 36 to 38 weeks for uncomplicated twin pregnancies depending on whether babies share a placenta.</div>
+                    </details>
+                    <details>
+                        <summary>What are the essential pregnancy scans in India after calculating my due date?</summary>
+                        <div class="dd-ans">Key Indian prenatal scans include the Early Dating/Viability Scan (6–8 weeks), NT/NB Scan with Double Marker blood test (11–13+6 weeks), Level-2 Anomaly / TIFFA Scan (18–22 weeks), and third-trimester Growth &amp; Colour Doppler Scans (28–32 and 36 weeks).</div>
+                    </details>
+                </div>
+
+                <div class="dd-related">
+                    <h3>Related Pregnancy Tools &amp; Doctor Guides</h3>
+                    <ul>
+                        <li><a href="/pregnancy-weeks-to-months-calculator">&rarr; Pregnancy Weeks to Months Calculator</a></li>
+                        <li><a href="/kick-tracker">&rarr; Free Baby Kick Counter (28+ Weeks)</a></li>
+                        <li><a href="/contraction-timer">&rarr; Free Contraction Timer (5-1-1 Rule)</a></li>
+                        <li><a href="/blog/scans-and-tests/pregnancy-scans-in-india-which-ultrasound-when">&rarr; Pregnancy Ultrasound Scans in India</a></li>
+                        <li><a href="/blog/scans-and-tests/pregnancy-tests-by-trimester-checklist">&rarr; Trimester Blood &amp; Screening Tests</a></li>
+                        <li><a href="/blog/pregnancy-nutrition/pregnancy-weight-gain-chart-by-trimester">&rarr; Indian Pregnancy Weight Gain Chart</a></li>
+                        <li><a href="/labour-prep-guide">&rarr; Complete Labour Prep Guide</a></li>
+                        <li><a href="/tools">&rarr; Explore All Free MiGynae Tools</a></li>
+                    </ul>
+                </div>
+
+                <p class="dd-disclaimer">
+                    This due date calculator provides standard clinical estimates and does not replace personalised obstetric dating or prenatal care. Always confirm your official EDD and scan schedule with your OB-GYN.
+                </p>
+            </article>
+        </div>
+
+        <div class="app-cta-banner">
+            <h2>Download MiGynae – Your Free Pregnancy Companion</h2>
+            <p>Track your pregnancy week by week with Indian trimester nutrition plans, kick counter, contraction timer &amp; verified OB-GYN answers.</p>
+            <div class="app-cta-buttons">
+                <a href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" class="app-cta-btn" target="_blank" rel="noopener" data-cta="android">
+                    <img src="/images/Playstore_button.png" alt="Get MiGynae on Google Play" height="52" width="175" loading="lazy">
+                </a>
+                <a href="https://apps.apple.com/in/app/migynae/id6748379521" class="app-cta-btn" target="_blank" rel="noopener" data-cta="ios">
+                    <img src="/images/apple_logo_button_white.svg" alt="Download MiGynae on the App Store" height="52" width="156" loading="lazy">
+                </a>
+            </div>
+        </div>
+    </main>
+
+        <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>MiGynae</h3>
+                    <p>Professional pregnancy care platform trusted by healthcare professionals and expecting mothers worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="/">Home</a>
+                    <a href="/features">Features</a>
+                    <a href="/how-it-works">How It Works</a>
+                    <a href="/resources">Resources</a>
+                    <a href="/guides">Guides</a>
+                    <a href="/blog">Blog Index</a>
+                </div>
+                <div class="footer-section">
+  <h4>Blog Topics</h4>
+  <a href="/blog/getting-pregnant">Getting Pregnant</a>
+  <a href="/blog/pregnancy-symptoms">Pregnancy Symptoms</a>
+  <a href="/blog/pregnancy-health">Pregnancy Health</a>
+  <a href="/blog/scans-and-tests">Scans &amp; Tests</a>
+  <a href="/blog/pregnancy-nutrition">Pregnancy Nutrition &amp; Diet</a>
+  <a href="/blog/pregnancy-fitness">Pregnancy Fitness &amp; Yoga</a>
+  <a href="/blog/pregnancy-lifestyle">Pregnancy Lifestyle</a>
+  <a href="/blog/labour-and-delivery">Labour &amp; Delivery</a>
+  <a href="/blog/postpartum-recovery">Postpartum &amp; Recovery</a>
+  <a href="/blog/baby-care">Baby Care &amp; Development</a>
+  <a href="/blog/periods-and-cycle">Periods &amp; Cycle</a>
+  <a href="/blog/womens-health">Women&#39;s Health</a>
+</div>
+                <div class="footer-section">
+                    <h4>Free Tools</h4>
+                    <a href="/tools">All Free Tools</a>
+                    <a href="/period-calculator">Period Calculator</a>
+                    <a href="/ovulation-calculator">Ovulation Calculator</a>
+                    <a href="/pregnancy-due-date-calculator">Due Date Calculator</a>
+                    <a href="/pregnancy-weeks-to-months-calculator">Weeks to Months</a>
+                    <a href="/kick-tracker">Kick Tracker</a>
+                    <a href="/contraction-timer">Contraction Timer</a>
+                    <a href="/pcos-quiz">PCOS Quiz</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Download</h4>
+                    <a href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener">Android App</a>
+                    <a href="https://apps.apple.com/in/app/migynae/id6748379521" target="_blank" rel="noopener">iOS App</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="/privacy-policy">Privacy Policy</a>
+                    <a href="/terms-of-service">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MiGynae. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+            var methodTabs = document.querySelectorAll('.dd-mtab[data-method]');
+            var panes = {
+                lmp: document.getElementById('ddPaneLmp'),
+                usg: document.getElementById('ddPaneUsg'),
+                conception: document.getElementById('ddPaneConception'),
+                ivf: document.getElementById('ddPaneIvf')
+            };
+            var lmpInput = document.getElementById('ddLmpDate');
+            var cycleRange = document.getElementById('ddCycleRange');
+            var cycleVal = document.getElementById('ddCycleVal');
+            var cycleMinus = document.getElementById('ddCycleMinus');
+            var cyclePlus = document.getElementById('ddCyclePlus');
+
+            var usgDateInput = document.getElementById('ddUsgDate');
+            var usgWeeksSel = document.getElementById('ddUsgWeeks');
+            var usgDaysSel = document.getElementById('ddUsgDays');
+
+            var conceptionInput = document.getElementById('ddConceptionDate');
+            var ivfTypeSel = document.getElementById('ddIvfType');
+            var ivfDateInput = document.getElementById('ddIvfDate');
+            var ddForm = document.getElementById('ddForm');
+
+            var eddDateEl = document.getElementById('ddEddDate');
+            var fullTermWinEl = document.getElementById('ddFullTermWin');
+            var gestAgeEl = document.getElementById('ddGestAge');
+            var monthSubEl = document.getElementById('ddMonthSub');
+            var trimesterEl = document.getElementById('ddTrimester');
+            var methodUsedEl = document.getElementById('ddMethodUsed');
+            var countdownEl = document.getElementById('ddCountdown');
+            var conceptionEstEl = document.getElementById('ddConceptionEst');
+            var progTextEl = document.getElementById('ddProgText');
+            var progPctEl = document.getElementById('ddProgPct');
+            var progFillEl = document.getElementById('ddProgFill');
+            var timelineBody = document.getElementById('ddTimelineBody');
+            var icsBtn = document.getElementById('ddIcsBtn');
+            var printBtn = document.getElementById('ddPrintBtn');
+
+            // Populate USG weeks 5..40
+            for (var w = 5; w <= 40; w++) {
+                var opt = document.createElement('option');
+                opt.value = String(w);
+                opt.textContent = w + ' weeks';
+                if (w === 12) opt.selected = true;
+                usgWeeksSel.appendChild(opt);
+            }
+
+            var state = { method: 'lmp', edd: null, effLmp: null, milestones: [] };
+
+            function toIsoLocal(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+            function parseIsoLocal(str) {
+                var p = (str || '').split('-');
+                if (p.length !== 3) return null;
+                var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+                return isNaN(d.getTime()) ? null : d;
+            }
+            function addDays(d, n) { var r = new Date(d.getFullYear(), d.getMonth(), d.getDate()); r.setDate(r.getDate() + n); return r; }
+            function diffDays(a, b) {
+                return Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / 86400000);
+            }
+            function fmtShort(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+            function fmtDayMonth(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+            function fmtMed(d) { return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+            function fmtWin(a, b) {
+                if (a.getFullYear() === b.getFullYear()) return fmtDayMonth(a) + ' – ' + fmtShort(b);
+                return fmtShort(a) + ' – ' + fmtShort(b);
+            }
+            function runningMonth(w) {
+                if (w <= 4) return '1st Month';
+                if (w <= 8) return '2nd Month';
+                if (w <= 13) return '3rd Month';
+                if (w <= 17) return '4th Month';
+                if (w <= 22) return '5th Month';
+                if (w <= 27) return '6th Month';
+                if (w <= 31) return '7th Month';
+                if (w <= 35) return '8th Month';
+                return '9th Month';
+            }
+
+            function compute() {
+                var edd = null;
+                var effLmp = null;
+                var methodLabel = 'LMP';
+
+                if (state.method === 'lmp') {
+                    var lmp = parseIsoLocal(lmpInput.value);
+                    if (!lmp) return;
+                    var cyc = Math.min(45, Math.max(21, parseInt(cycleRange.value, 10) || 28));
+                    cycleVal.textContent = cyc;
+                    edd = addDays(lmp, 280 + (cyc - 28));
+                    effLmp = addDays(edd, -280);
+                    methodLabel = 'LMP (' + cyc + '-day cycle)';
+                } else if (state.method === 'usg') {
+                    var scanD = parseIsoLocal(usgDateInput.value);
+                    if (!scanD) return;
+                    var sw = parseInt(usgWeeksSel.value, 10) || 12;
+                    var sd = parseInt(usgDaysSel.value, 10) || 0;
+                    var totalScanDays = sw * 7 + sd;
+                    effLmp = addDays(scanD, -totalScanDays);
+                    edd = addDays(effLmp, 280);
+                    methodLabel = 'Ultrasound (' + sw + 'w ' + sd + 'd)';
+                } else if (state.method === 'conception') {
+                    var conc = parseIsoLocal(conceptionInput.value);
+                    if (!conc) return;
+                    edd = addDays(conc, 266);
+                    effLmp = addDays(edd, -280);
+                    methodLabel = 'Conception Date';
+                } else if (state.method === 'ivf') {
+                    var trDate = parseIsoLocal(ivfDateInput.value);
+                    if (!trDate) return;
+                    var offset = parseInt(ivfTypeSel.value, 10) || 261;
+                    edd = addDays(trDate, offset);
+                    effLmp = addDays(edd, -280);
+                    methodLabel = ivfTypeSel.options[ivfTypeSel.selectedIndex].text.split(' (')[0];
+                }
+
+                state.edd = edd;
+                state.effLmp = effLmp;
+
+                var today = new Date();
+                var todayClean = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                var daysPreg = diffDays(todayClean, effLmp);
+                var daysLeft = diffDays(edd, todayClean);
+
+                eddDateEl.textContent = fmtMed(edd);
+                fullTermWinEl.textContent = 'Full-term window (39–40+6 wks): ' + fmtWin(addDays(effLmp, 273), addDays(effLmp, 286));
+                methodUsedEl.textContent = 'Method: ' + methodLabel;
+                conceptionEstEl.textContent = 'Est. conception: ' + fmtShort(addDays(effLmp, 14));
+
+                if (daysPreg < 0) {
+                    gestAgeEl.textContent = 'Not started yet';
+                    monthSubEl.textContent = 'Check your entered date';
+                    trimesterEl.textContent = '—';
+                } else if (daysPreg > 301) {
+                    gestAgeEl.textContent = 'Past 42 weeks';
+                    monthSubEl.textContent = 'Due date has passed';
+                    trimesterEl.textContent = 'Postpartum';
+                } else {
+                    var cw = Math.floor(daysPreg / 7);
+                    var cd = daysPreg % 7;
+                    gestAgeEl.textContent = cw + ' wks, ' + cd + ' days';
+                    monthSubEl.textContent = runningMonth(Math.max(1, cw)) + ' · ' + (cw / 4.345).toFixed(1) + ' cal. mos';
+                    trimesterEl.textContent = cw <= 13 ? '1st Trimester' : (cw <= 27 ? '2nd Trimester' : '3rd Trimester');
+                }
+
+                if (daysLeft > 0) {
+                    countdownEl.textContent = daysLeft + ' days left';
+                } else if (daysLeft === 0) {
+                    countdownEl.textContent = 'Due Today!';
+                } else {
+                    countdownEl.textContent = Math.abs(daysLeft) + ' days past EDD';
+                }
+
+                var pct = Math.min(100, Math.max(0, Math.round((daysPreg / 280) * 100)));
+                progTextEl.textContent = 'Pregnancy progress (' + Math.max(0, Math.min(280, daysPreg)) + ' of 280 days)';
+                progPctEl.textContent = pct + '%';
+                progFillEl.style.width = pct + '%';
+
+                // Personalized India Scan & Milestone Schedule
+                var milestones = [
+                    { name: 'Dating / Viability Scan', start: addDays(effLmp, 42), end: addDays(effLmp, 56), wk: '6–8 wks' },
+                    { name: 'NT/NB Scan + Double Marker', start: addDays(effLmp, 77), end: addDays(effLmp, 97), wk: '11–13+6 wks' },
+                    { name: '2nd Trimester Begins', start: addDays(effLmp, 98), end: addDays(effLmp, 98), wk: '14 wks' },
+                    { name: 'Level-2 Anomaly (TIFFA) Scan', start: addDays(effLmp, 126), end: addDays(effLmp, 154), wk: '18–22 wks' },
+                    { name: 'OGTT Sugar Screening Test', start: addDays(effLmp, 168), end: addDays(effLmp, 196), wk: '24–28 wks' },
+                    { name: '3rd Trimester & Kick Counting', start: addDays(effLmp, 196), end: addDays(effLmp, 196), wk: '28 wks' },
+                    { name: 'Growth & Colour Doppler Scan', start: addDays(effLmp, 210), end: addDays(effLmp, 252), wk: '30–36 wks' },
+                    { name: 'Early Term Reached', start: addDays(effLmp, 259), end: addDays(effLmp, 259), wk: '37 wks' },
+                    { name: 'Estimated Due Date (EDD)', start: edd, end: edd, wk: '40 wks' }
+                ];
+                state.milestones = milestones;
+
+                var rowsHtml = '';
+                milestones.forEach(function (m) {
+                    var dateText = m.start.getTime() === m.end.getTime() ? fmtShort(m.start) : fmtWin(m.start, m.end);
+                    var statusHtml;
+                    if (todayClean.getTime() > m.end.getTime()) {
+                        statusHtml = '<span class="dd-status-pill done">Completed</span>';
+                    } else if (todayClean.getTime() >= m.start.getTime() && todayClean.getTime() <= m.end.getTime()) {
+                        statusHtml = '<span class="dd-status-pill now">Active Window</span>';
+                    } else {
+                        statusHtml = '<span class="dd-status-pill next">Upcoming</span>';
+                    }
+                    rowsHtml += '<tr><td>' + m.name + '</td><td>' + dateText + '</td><td>' + m.wk + '</td><td>' + statusHtml + '</td></tr>';
+                });
+                timelineBody.innerHTML = rowsHtml;
+            }
+
+            function fmtIcs(d) { return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
+
+            function downloadIcs() {
+                if (!state.edd || !state.milestones.length) return;
+                var stamp = fmtIcs(new Date()) + 'T090000Z';
+                var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MiGynae//Due Date Calculator//EN'];
+                var keys = [1, 3, 4, 5, 8]; // NT, Anomaly, OGTT, 3rd Tri, EDD
+                keys.forEach(function (idx) {
+                    var m = state.milestones[idx];
+                    if (!m) return;
+                    lines.push(
+                        'BEGIN:VEVENT',
+                        'UID:migynae-edd-' + idx + '-' + fmtIcs(m.start) + '@migynaeapp.com',
+                        'DTSTAMP:' + stamp,
+                        'DTSTART;VALUE=DATE:' + fmtIcs(m.start),
+                        'DTEND;VALUE=DATE:' + fmtIcs(addDays(m.start, 1)),
+                        'SUMMARY:MiGynae: ' + m.name + ' (' + m.wk + ')',
+                        'DESCRIPTION:Estimated milestone from migynaeapp.com/pregnancy-due-date-calculator.',
+                        'END:VEVENT'
+                    );
+                });
+                lines.push('END:VCALENDAR');
+                var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'migynae-pregnancy-scan-schedule.ics';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                if (typeof gtag === 'function') {
+                    gtag('event', 'tool_calendar_download', { tool_name: 'pregnancy_due_date_calculator' });
+                }
+            }
+
+            // Initialize realistic defaults (~10 weeks pregnant)
+            var now = new Date();
+            lmpInput.value = toIsoLocal(addDays(now, -70));
+            usgDateInput.value = toIsoLocal(addDays(now, -7));
+            conceptionInput.value = toIsoLocal(addDays(now, -56));
+            ivfDateInput.value = toIsoLocal(addDays(now, -51));
+            compute();
+
+            methodTabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    state.method = tab.getAttribute('data-method');
+                    methodTabs.forEach(function (t) {
+                        var act = t === tab;
+                        t.classList.toggle('is-active', act);
+                        t.setAttribute('aria-selected', act ? 'true' : 'false');
+                    });
+                    Object.keys(panes).forEach(function (k) {
+                        panes[k].classList.toggle('is-active', k === state.method);
+                    });
+                    compute();
+                });
+            });
+
+            [lmpInput, cycleRange, usgDateInput, usgWeeksSel, usgDaysSel, conceptionInput, ivfTypeSel, ivfDateInput].forEach(function (el) {
+                el.addEventListener('change', compute);
+                el.addEventListener('input', compute);
+            });
+            cycleMinus.addEventListener('click', function () { cycleRange.value = Math.max(21, (parseInt(cycleRange.value, 10) || 28) - 1); compute(); });
+            cyclePlus.addEventListener('click', function () { cycleRange.value = Math.min(45, (parseInt(cycleRange.value, 10) || 28) + 1); compute(); });
+
+            ddForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                compute();
+                if (window.innerWidth <= 960) {
+                    document.getElementById('ddResultsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                if (typeof gtag === 'function') {
+                    gtag('event', 'tool_calculated', { tool_name: 'pregnancy_due_date_calculator', method: state.method });
+                }
+            });
+
+            icsBtn.addEventListener('click', downloadIcs);
+            printBtn.addEventListener('click', function () { window.print(); });
+            document.querySelectorAll('[data-cta]').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'tool_app_cta_click', { tool_name: 'pregnancy_due_date_calculator', platform: el.getAttribute('data-cta') });
+                    }
+                });
+            });
+        })();
+
+        (function () {
+            var toggle = document.querySelector('.mobile-menu');
+            var nav = document.querySelector('.nav-links');
+            if (!toggle || !nav) return;
+            function setOpen(open) {
+                nav.classList.toggle('open', open);
+                toggle.classList.toggle('open', open);
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+            toggle.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!nav.classList.contains('open')); }
+            });
+            nav.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () { setOpen(false); });
+            });
+        })();
+    </script>
+</body>
+</html>

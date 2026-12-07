@@ -204,7 +204,10 @@ def build_header_html(active_link, taxonomy, visible_categories, base_href="/"):
                     <button type="button" class="nav-tools-trigger{tools_active}" aria-haspopup="true">Tools</button>
                     <ul class="nav-tools-menu">
                         <li><a href="/tools">All Free Tools</a></li>
+                        <li><a href="/period-calculator">Period Calculator</a></li>
                         <li><a href="/ovulation-calculator">Ovulation Calculator</a></li>
+                        <li><a href="/pregnancy-due-date-calculator">Due Date Calculator</a></li>
+                        <li><a href="/pregnancy-weeks-to-months-calculator">Weeks to Months</a></li>
                         <li><a href="/kick-tracker">Kick Tracker</a></li>
                         <li><a href="/contraction-timer">Contraction Timer</a></li>
                         <li><a href="/pcos-quiz">PCOS Quiz</a></li>
@@ -241,7 +244,10 @@ def build_footer_html(visible_categories):
                 <div class="footer-section">
                     <h4>Free Tools</h4>
                     <a href="/tools">All Free Tools</a>
+                    <a href="/period-calculator">Period Calculator</a>
                     <a href="/ovulation-calculator">Ovulation Calculator</a>
+                    <a href="/pregnancy-due-date-calculator">Due Date Calculator</a>
+                    <a href="/pregnancy-weeks-to-months-calculator">Weeks to Months</a>
                     <a href="/kick-tracker">Kick Tracker</a>
                     <a href="/contraction-timer">Contraction Timer</a>
                     <a href="/pcos-quiz">PCOS Quiz</a>
@@ -2346,7 +2352,10 @@ CORE_PAGE_DEFAULTS = [
 ]
 
 GUIDE_PAGE_DEFAULTS = [
+    ("/period-calculator", "monthly", "0.9"),
     ("/ovulation-calculator", "monthly", "0.9"),
+    ("/pregnancy-due-date-calculator", "monthly", "0.9"),
+    ("/pregnancy-weeks-to-months-calculator", "monthly", "0.9"),
     ("/kick-tracker", "monthly", "0.9"),
     ("/contraction-timer", "monthly", "0.9"),
     ("/pcos-quiz", "monthly", "0.9"),
@@ -2886,9 +2895,13 @@ def main():
         ("privacy-policy.html", ""),
         ("terms-of-service.html", ""),
         ("tools.html", "tools"),
+        ("period-calculator.html", "tools"),
         ("ovulation-calculator.html", "tools"),
+        ("pregnancy-due-date-calculator.html", "tools"),
+        ("pregnancy-weeks-to-months-calculator.html", "tools"),
         ("kick-tracker.html", "tools"),
-        ("contraction-timer.html", "tools")
+        ("contraction-timer.html", "tools"),
+        ("pcos-quiz.html", "tools")
     ]
     for filename, active_tab in core_pages:
         update_standalone_page_nav(os.path.join(WORKSPACE_DIR, filename), active_tab, taxonomy, visible_categories)
@@ -2896,7 +2909,7 @@ def main():
     if os.path.exists(os.path.join(WORKSPACE_DIR, "guides")):
         shutil.copyfile(os.path.join(WORKSPACE_DIR, "guides.html"), os.path.join(WORKSPACE_DIR, "guides", "index.html"))
     # Standalone tool pages are served from both /<slug>.html and /<slug>/index.html
-    for tool_slug in ("tools", "ovulation-calculator", "kick-tracker", "contraction-timer"):
+    for tool_slug in ("tools", "period-calculator", "ovulation-calculator", "pregnancy-due-date-calculator", "pregnancy-weeks-to-months-calculator", "kick-tracker", "contraction-timer", "pcos-quiz"):
         tool_src = os.path.join(WORKSPACE_DIR, f"{tool_slug}.html")
         if os.path.exists(tool_src):
             os.makedirs(os.path.join(WORKSPACE_DIR, tool_slug), exist_ok=True)

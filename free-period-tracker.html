@@ -83,8 +83,8 @@
     ]
     </script>
 
-    <link rel="stylesheet" href="css/index.min.css">
-    <link rel="stylesheet" href="css/guide-page.css">
+    <link rel="stylesheet" href="/css/index.min.css">
+    <link rel="stylesheet" href="/css/guide-page.css">
     <style>
         body { background: #fafafa; }
 
@@ -281,7 +281,10 @@
                     <button type="button" class="nav-tools-trigger" aria-haspopup="true">Tools</button>
                     <ul class="nav-tools-menu">
                         <li><a href="/tools">All Free Tools</a></li>
+                        <li><a href="/period-calculator">Period Calculator</a></li>
                         <li><a href="/ovulation-calculator">Ovulation Calculator</a></li>
+                        <li><a href="/pregnancy-due-date-calculator">Due Date Calculator</a></li>
+                        <li><a href="/pregnancy-weeks-to-months-calculator">Weeks to Months</a></li>
                         <li><a href="/kick-tracker">Kick Tracker</a></li>
                         <li><a href="/contraction-timer">Contraction Timer</a></li>
                         <li><a href="/pcos-quiz">PCOS Quiz</a></li>
@@ -318,6 +321,79 @@
         <div class="intro-card">
             MiGynae's period tracker gives you freedom to track your periods and also predict when they are coming next. No subscription to unlock your own cycle history, no ads between you and your data. Log a few periods and it starts predicting your next one, your likely fertile window, and the patterns worth mentioning to your doctor. Here's exactly how it works, how accurate it really is, and what to do when it gets something wrong — because it will, sometimes, and that's worth understanding rather than panicking about.
         </div>
+
+        <section aria-label="Quick Period Calculator" style="background:#fff;border:1.5px solid #f0dbe6;border-radius:18px;padding:22px 20px;margin:22px 0;box-shadow:0 8px 24px rgba(123,79,158,0.08);">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+                <h2 style="margin:0;font-size:1.15rem;font-weight:800;color:#a8255e;">Quick Next-Period Calculator</h2>
+                <span style="font-size:0.74rem;font-weight:700;color:#166534;background:#e8f6ee;padding:4px 10px;border-radius:999px;">Free &middot; Private</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px;">
+                <div>
+                    <label for="fptLmp" style="display:block;font-size:0.82rem;font-weight:700;color:#2c3e50;margin-bottom:6px;">First day of last period</label>
+                    <input type="date" id="fptLmp" style="width:100%;padding:10px 12px;border:1.5px solid #dfd3dc;border-radius:10px;font:600 0.92rem inherit;color:#2c3e50;">
+                </div>
+                <div>
+                    <label for="fptCycle" style="display:block;font-size:0.82rem;font-weight:700;color:#2c3e50;margin-bottom:6px;">Average cycle length</label>
+                    <select id="fptCycle" style="width:100%;padding:10px 12px;border:1.5px solid #dfd3dc;border-radius:10px;font:600 0.92rem inherit;color:#2c3e50;background:#fff;">
+                        <option value="24">24 days</option>
+                        <option value="25">25 days</option>
+                        <option value="26">26 days</option>
+                        <option value="27">27 days</option>
+                        <option value="28" selected>28 days (average)</option>
+                        <option value="29">29 days</option>
+                        <option value="30">30 days</option>
+                        <option value="31">31 days</option>
+                        <option value="32">32 days</option>
+                        <option value="33">33 days</option>
+                        <option value="34">34 days</option>
+                        <option value="35">35 days</option>
+                    </select>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px;">
+                <div style="background:#fdebf2;border-radius:12px;padding:12px 14px;">
+                    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:#a8255e;">Next Expected Period</div>
+                    <div id="fptNextPeriod" style="font-size:1.05rem;font-weight:800;color:#242938;margin-top:3px;">—</div>
+                </div>
+                <div style="background:#f3edf8;border-radius:12px;padding:12px 14px;">
+                    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:#7B4F9E;">Estimated Fertile Window</div>
+                    <div id="fptFertile" style="font-size:1.05rem;font-weight:800;color:#242938;margin-top:3px;">—</div>
+                </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:0.86rem;">
+                <a href="/period-calculator" style="color:#a8255e;font-weight:700;text-decoration:none;">Open full 6-month Period Calculator &rarr;</a>
+                <a href="/ovulation-calculator" style="color:#7B4F9E;font-weight:700;text-decoration:none;">Open Ovulation Calculator &rarr;</a>
+            </div>
+            <script>
+                (function () {
+                    var lmpEl = document.getElementById('fptLmp');
+                    var cycEl = document.getElementById('fptCycle');
+                    var nextEl = document.getElementById('fptNextPeriod');
+                    var fertEl = document.getElementById('fptFertile');
+                    if (!lmpEl || !cycEl) return;
+                    var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+                    function addD(d, n) { var r = new Date(d.getFullYear(), d.getMonth(), d.getDate()); r.setDate(r.getDate() + n); return r; }
+                    function fmt(d) { return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear(); }
+                    function fmtS(d) { return d.getDate() + ' ' + M[d.getMonth()]; }
+                    var init = addD(new Date(), -14);
+                    lmpEl.value = init.getFullYear() + '-' + String(init.getMonth() + 1).padStart(2, '0') + '-' + String(init.getDate()).padStart(2, '0');
+                    function upd() {
+                        var p = lmpEl.value.split('-');
+                        if (p.length !== 3) return;
+                        var lmp = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+                        var len = parseInt(cycEl.value, 10) || 28;
+                        var nextP = addD(lmp, len);
+                        var ov = addD(lmp, len - 15);
+                        var fs = addD(ov, -5);
+                        nextEl.textContent = fmt(nextP);
+                        fertEl.textContent = fmtS(fs) + ' – ' + fmtS(ov);
+                    }
+                    lmpEl.addEventListener('change', upd);
+                    cycEl.addEventListener('change', upd);
+                    upd();
+                })();
+            </script>
+        </section>
 
         <div class="cta-inline">
             <blockquote>"Ready to start tracking your periods? Try Free Period Tracker in MiGynae App — it's amazing."</blockquote>
