@@ -206,7 +206,10 @@ def build_header_html(active_link, taxonomy, visible_categories, base_href="/"):
                         <li><a href="/tools">All Free Tools</a></li>
                         <li><a href="/tools/period-calculator">Period Calculator</a></li>
                         <li><a href="/tools/ovulation-calculator">Ovulation Calculator</a></li>
+                        <li><a href="/tools/safe-period-calculator">Safe Period Calculator</a></li>
+                        <li><a href="/tools/implantation-calculator">Implantation Calculator</a></li>
                         <li><a href="/tools/pregnancy-due-date-calculator">Due Date Calculator</a></li>
+                        <li><a href="/tools/ivf-due-date-calculator">IVF Due Date Calculator</a></li>
                         <li><a href="/tools/pregnancy-weeks-to-months-calculator">Weeks to Months</a></li>
                         <li><a href="/tools/kick-tracker">Kick Tracker</a></li>
                         <li><a href="/tools/contraction-timer">Contraction Timer</a></li>
@@ -246,7 +249,10 @@ def build_footer_html(visible_categories):
                     <a href="/tools">All Free Tools</a>
                     <a href="/tools/period-calculator">Period Calculator</a>
                     <a href="/tools/ovulation-calculator">Ovulation Calculator</a>
+                    <a href="/tools/safe-period-calculator">Safe Period Calculator</a>
+                    <a href="/tools/implantation-calculator">Implantation Calculator</a>
                     <a href="/tools/pregnancy-due-date-calculator">Due Date Calculator</a>
+                    <a href="/tools/ivf-due-date-calculator">IVF Due Date Calculator</a>
                     <a href="/tools/pregnancy-weeks-to-months-calculator">Weeks to Months</a>
                     <a href="/tools/kick-tracker">Kick Tracker</a>
                     <a href="/tools/contraction-timer">Contraction Timer</a>
@@ -2461,7 +2467,10 @@ CORE_PAGE_DEFAULTS = [
     ("/tools", "weekly", "0.9"),
     ("/tools/period-calculator", "monthly", "0.9"),
     ("/tools/ovulation-calculator", "monthly", "0.9"),
+    ("/tools/safe-period-calculator", "monthly", "0.9"),
+    ("/tools/implantation-calculator", "monthly", "0.9"),
     ("/tools/pregnancy-due-date-calculator", "monthly", "0.9"),
+    ("/tools/ivf-due-date-calculator", "monthly", "0.9"),
     ("/tools/pregnancy-weeks-to-months-calculator", "monthly", "0.9"),
     ("/tools/kick-tracker", "monthly", "0.9"),
     ("/tools/contraction-timer", "monthly", "0.9"),
