@@ -924,6 +924,48 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
     if meta_keywords:
         article_schema["keywords"] = meta_keywords
 
+    medical_webpage_script = ""
+    if post.get("medicalEntity"):
+        reviewer_obj = {
+            "@type": "Person",
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)"),
+            "jobTitle": "Obstetrician & Gynaecologist"
+        }
+        plain_words = len(re.sub(r"<[^>]+>", " ", post.get("content", "")).split())
+        article_schema["articleSection"] = category.get("name", category.get("slug", ""))
+        article_schema["wordCount"] = plain_words
+        article_schema["reviewedBy"] = reviewer_obj
+        article_schema["about"] = post["medicalEntity"]
+        article_schema["speakable"] = {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".post-title", ".quick-answer-box"]
+        }
+        medical_webpage = {
+            "@context": "https://schema.org",
+            "@type": "MedicalWebPage",
+            "name": post["title"],
+            "url": canonical_url,
+            "inLanguage": post_lang,
+            "datePublished": post["date"],
+            "dateModified": post["date"],
+            "lastReviewed": post["date"],
+            "reviewedBy": reviewer_obj,
+            "medicalAudience": {
+                "@type": "PeopleAudience",
+                "audienceType": "Patients"
+            },
+            "specialty": "Obstetrics and Gynaecology",
+            "about": post["medicalEntity"],
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": [".post-title", ".quick-answer-box"]
+            }
+        }
+        medical_webpage_script = f"""    <script type="application/ld+json">
+{json.dumps(medical_webpage, indent=4)}
+    </script>
+"""
+
     faq_schema_script = ""
     if post.get("faqs"):
         faq_schema = {
@@ -1001,7 +1043,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
     <script type="application/ld+json">
 {json.dumps(article_schema, indent=4)}
     </script>
-{faq_schema_script}
+{medical_webpage_script}{faq_schema_script}
     <link rel="stylesheet" href="css/index.min.css">
     <link rel="stylesheet" href="css/landing.min.css">
     <link rel="stylesheet" href="css/blog-redesign.css">
@@ -1245,6 +1287,48 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
     }
     if meta_keywords:
         article_schema["keywords"] = meta_keywords
+
+    medical_webpage_script = ""
+    if post.get("medicalEntity"):
+        reviewer_obj = {
+            "@type": "Person",
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)"),
+            "jobTitle": "Obstetrician & Gynaecologist"
+        }
+        plain_words = len(re.sub(r"<[^>]+>", " ", post.get("content", "")).split())
+        article_schema["articleSection"] = category.get("name", category.get("slug", ""))
+        article_schema["wordCount"] = plain_words
+        article_schema["reviewedBy"] = reviewer_obj
+        article_schema["about"] = post["medicalEntity"]
+        article_schema["speakable"] = {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".post-title", ".quick-answer-box"]
+        }
+        medical_webpage = {
+            "@context": "https://schema.org",
+            "@type": "MedicalWebPage",
+            "name": post["title"],
+            "url": canonical_url,
+            "inLanguage": post_lang,
+            "datePublished": post["date"],
+            "dateModified": post["date"],
+            "lastReviewed": post["date"],
+            "reviewedBy": reviewer_obj,
+            "medicalAudience": {
+                "@type": "PeopleAudience",
+                "audienceType": "Patients"
+            },
+            "specialty": "Obstetrics and Gynaecology",
+            "about": post["medicalEntity"],
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": [".post-title", ".quick-answer-box"]
+            }
+        }
+        medical_webpage_script = f"""    <script type="application/ld+json">
+{json.dumps(medical_webpage, indent=4)}
+    </script>
+"""
 
     faq_schema_script = ""
     if post.get("faqs"):
