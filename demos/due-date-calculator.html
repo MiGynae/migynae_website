@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<title>Due Date & Pregnancy Weeks Calculator | MiGynae App</title>
+<style>
+  :root{--coral:#e4868e;--coral-d:#d4616f;--coralbg:#fdeef0;--ink:#2b2730;--muted:#8c8690;--line:#f0e6ee;--cream:#faf3ef;
+    --serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Color Emoji',sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#e7d9ec;font-family:var(--sans);color:var(--ink);display:flex;justify-content:center;padding:24px 12px;-webkit-font-smoothing:antialiased;}
+  .phone{width:390px;max-width:100%;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(90,60,120,.22);position:relative;min-height:780px;}
+  .screen{display:none;} .screen.on{display:block;animation:fade .35s ease;}
+  .intro.on,.conv.on{display:flex;flex-direction:column;justify-content:center;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .logo-badge{width:56px;height:56px;border-radius:50%;background:#fff;padding:4px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 6px rgba(90,60,120,.18);}
+  .logo-badge img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+  .intro{background:linear-gradient(160deg,#d4616f,#e4868e 55%,#eaa0a9);color:#fff;padding:26px 22px 28px;text-align:center;min-height:780px;}
+  .pill{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin:0 auto 16px;}
+  .intro h1{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.2;margin-bottom:12px;}
+  .intro h1 em{font-style:normal;color:#ffe3ea;}
+  .intro p{font-size:13.5px;color:#fdeef0;line-height:1.6;max-width:300px;margin:0 auto 22px;}
+  .btn{display:block;width:100%;border:none;cursor:pointer;font-family:var(--sans);font-size:15px;font-weight:700;padding:15px;border-radius:14px;background:#fff;color:var(--coral-d);box-shadow:0 6px 18px rgba(0,0,0,.18);}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);box-shadow:none;margin-top:10px;font-size:13px;font-weight:600;padding:12px;text-decoration:none}
+  .intro .hint{font-size:11px;color:#ffe3ea;margin-top:14px;}
+  .topbar{background:var(--coral-d);color:#fff;padding:10px 16px;font-size:12px;display:flex;align-items:center;gap:8px;}
+  .topbar .b{margin-left:auto;background:rgba(255,255,255,.2);border:none;color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer;}
+  .preview{position:relative;background:#000;} .preview>img{width:100%;display:block;}
+  .hot{position:absolute;left:5%;width:90%;cursor:pointer;background:transparent;}
+  .hot .ring{position:absolute;inset:4px;border:3px solid var(--coral-d);border-radius:20px;animation:pulse 1.3s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,97,111,.5)}70%{box-shadow:0 0 0 14px rgba(212,97,111,0)}100%{box-shadow:0 0 0 0 rgba(212,97,111,0)}}
+  .ptr{position:absolute;left:50%;transform:translateX(-50%);background:var(--coral-d);color:#fff;font-size:12px;font-weight:600;padding:8px 13px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:bob 1.1s infinite;z-index:2;}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+  /* LMP */
+  .lmp{background:#fff;min-height:780px;padding:20px 20px;}
+  .lmp .hd{background:var(--coral);color:#fff;margin:-20px -20px 18px;padding:16px 20px;font-size:17px;font-weight:700;text-align:center;}
+  .lmp h2{font-size:21px;line-height:1.3;margin-bottom:14px;}
+  .field{border:1.5px solid var(--ink);border-radius:14px;padding:16px;font-size:16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:#999;}
+  .field.filled{color:var(--ink);font-weight:600;}
+  .mrow{text-align:center;font-size:15px;font-weight:600;margin:4px 0 8px;}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+  .dow{text-align:center;font-size:10px;color:#aaa;font-weight:600;padding:5px 0;}
+  .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .cell .num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:1.5px solid #f2eef2;}
+  .cell.mut{visibility:hidden;}
+  .cell.sel .num{background:var(--coral-d);color:#fff;border-color:var(--coral-d);}
+  .ditip{text-align:center;font-size:12px;color:var(--coral-d);background:var(--coralbg);margin-top:14px;padding:11px;border-radius:12px;font-weight:600;}
+  .result{display:none;margin-top:14px;} .result.on{display:block;animation:fade .3s;}
+  .resbox{background:var(--coralbg);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .resbox .ic{font-size:22px;}
+  .resbox .l{font-size:12px;color:var(--muted);} .resbox .v{font-size:20px;font-weight:700;color:var(--coral-d);}
+  .tri{background:var(--coralbg);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--coral-d);font-weight:600;text-align:center;margin-bottom:6px;}
+  .along{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px;}
+  .okbtn{background:var(--coral-d);color:#fff;text-align:center;font-size:16px;font-weight:700;padding:16px;border-radius:30px;cursor:pointer;}
+  .mini-disc{font-size:10px;color:#b8aeb8;text-align:center;margin-top:12px;line-height:1.5;}
+  /* MEET BABY */
+  .meet{background:#fff;min-height:780px;padding:18px 18px;}
+  .meet h2{font-size:20px;margin:4px 2px 14px;}
+  .vcard{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#fff6d9,#ffe9b8);height:230px;display:flex;align-items:center;justify-content:center;}
+  .vcard .fruit{font-size:120px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.12));}
+  .vcard .rep{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;padding:4px 10px;border-radius:20px;}
+  .vcard .play{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--coral-d);box-shadow:0 6px 18px rgba(0,0,0,.2);}
+  .vcard .cap{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.45);color:#fff;padding:12px 14px;}
+  .vcard .cap .t1{font-size:17px;font-weight:700;} .vcard .cap .t2{font-size:11.5px;opacity:.9;}
+  .wtip{text-align:center;font-size:12px;color:var(--coral-d);background:var(--coralbg);margin:14px 0 10px;padding:10px;border-radius:12px;font-weight:600;}
+  .wstrip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch;}
+  .wk{flex:none;width:58px;text-align:center;background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:10px 4px;cursor:pointer;}
+  .wk .wn{font-size:17px;font-weight:700;color:var(--ink);} .wk .wl{font-size:9px;color:var(--muted);}
+  .wk.cur{background:var(--coral-d);border-color:var(--coral-d);} .wk.cur .wn,.wk.cur .wl{color:#fff;}
+  /* WEEK DATA */
+  .wd{background:#fff;min-height:780px;padding:16px 18px;}
+  .wd-head{display:flex;align-items:center;gap:10px;padding:4px 0 14px;}
+  .wd-head .bk{color:var(--coral-d);font-size:22px;cursor:pointer;} .wd-head .ttl{font-size:19px;font-weight:700;color:#5a4a42;}
+  .hero{background:var(--cream);border-radius:18px;padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+  .hero .fr{font-size:64px;}
+  .hero .hk{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--coral-d);font-weight:700;}
+  .hero .hv{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--ink);margin:2px 0 6px;}
+  .hero .hs{display:flex;gap:6px;} .hero .chip{background:#fff;border-radius:10px;padding:4px 10px;font-size:11px;color:#777;}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .wc{border-radius:16px;padding:14px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;}
+  .wc.b1{background:#f3ece2;} .wc.b2{background:#e4edf3;} .wc.b3{background:#f6e6ea;} .wc.b4{background:#e6f1ea;}
+  .wc .emo{font-size:26px;} .wc .lbl{font-size:14px;font-weight:700;color:#333;}
+  .wc .lk{position:absolute;top:10px;right:10px;font-size:13px;opacity:.5;}
+  .wd-cta{margin-top:14px;background:linear-gradient(135deg,#d4616f,#eaa0a9);color:#fff;border-radius:14px;padding:15px;text-align:center;cursor:pointer;}
+  .wd-cta .t1{font-size:14.5px;font-weight:700;} .wd-cta .t2{font-size:11.5px;opacity:.92;margin-top:2px;}
+  .wd-disc{font-size:10px;color:#b8aeb8;text-align:center;margin-top:12px;line-height:1.5;}
+  /* LOCK + CONVERT */
+  .ov2{position:absolute;inset:0;background:rgba(40,30,45,.55);display:none;align-items:center;justify-content:center;padding:26px;z-index:12;}
+  .ov2.on{display:flex;animation:fade .3s;}
+  .pop{background:#fff;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);}
+  .pop .ck{width:58px;height:58px;border-radius:50%;background:var(--coralbg);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 14px;}
+  .pop h3{font-size:19px;font-weight:700;color:#333;margin-bottom:10px;}
+  .pop p{font-size:12.5px;color:#666;line-height:1.6;margin-bottom:10px;}
+  .pop .cont{margin-top:6px;background:var(--coral-d);color:#fff;border:none;cursor:pointer;font-size:15px;font-weight:600;padding:14px;border-radius:30px;width:100%;}
+  .conv{background:linear-gradient(170deg,#fff,#fdeef0);min-height:780px;padding:28px 22px 26px;text-align:center;}
+  .conv .tada{font-size:34px;} .conv h2{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--coral-d);margin:8px 0 8px;line-height:1.25;}
+  .conv p{font-size:13px;color:var(--muted);line-height:1.6;max-width:300px;margin:0 auto 16px;}
+  .rate{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 auto 18px;max-width:320px;}
+  .rate .it{flex:1;padding:0 4px;} .rate .n{font-size:17px;font-weight:700;color:var(--coral-d);} .rate .s{font-size:9.5px;color:var(--muted);} .rate .dv{width:1px;align-self:stretch;background:var(--line);}
+  .stores{display:flex;gap:10px;}
+  .store{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;background:var(--coral-d);color:#fff;text-decoration:none;padding:13px 10px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(212,97,111,.3);}
+  .store small{display:block;font-size:8.5px;font-weight:500;opacity:.85;} .store .ico{font-size:16px;}
+  .store.alt{background:#fff;color:var(--coral-d);border:1.5px solid var(--coral-d);box-shadow:none;}
+  .conv .replay{margin-top:14px;background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;}
+  .conv .disc{font-size:10px;color:var(--muted);line-height:1.6;margin-top:16px;} .foot{text-align:center;font-size:10px;color:#c3a7bb;padding:12px 0 2px;}
+</style></head>
+<body>
+<div class="phone">
+  <!-- 0 INTRO -->
+  <section class="screen on intro" id="s0"><div>
+    <div class="logo-badge"><img src="/images/demo/migynae-logo.webp" alt="MiGynae App logo" width="48" height="48"></div>
+    <div class="pill">Free Due Date Calculator</div>
+    <h1>When will you <em>meet your baby?</em></h1>
+    <p>Enter your last period date and get your due date - plus your baby's size, week by week.</p>
+    <button class="btn" onclick="go('s1')">▶  Try it now</button>
+    <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener">Download the app now</a>
+    <div class="hint">A quick preview - no sign-up needed</div>
+  </div></section>
+  <!-- 1 JOURNEY -->
+  <section class="screen" id="s1">
+    <div class="topbar"><span>MiGynae</span><span style="opacity:.8">· preview</span><button class="b" onclick="go('s0')">✕ exit</button></div>
+    <div class="preview"><img src="/images/demo/app-journey-preview.jpg" alt="Where are you in your journey" width="440" height="956">
+      <div class="ptr" style="top:30%">Tap “I'm pregnant”</div>
+      <div class="hot" style="top:33%;height:14%" onclick="go('s2')"><div class="ring"></div></div>
+    </div>
+  </section>
+  <!-- 2 LMP INPUT -->
+  <section class="screen lmp" id="s2">
+    <div class="hd">Pregnancy Details</div>
+    <h2>When was your last menstrual period?</h2>
+    <div class="field" id="field"><span id="fieldtxt">Tap a date below</span><span>📅</span></div>
+    <div class="mrow">September 2026</div>
+    <div class="grid" id="grid"></div>
+    <div class="ditip" id="ditip">👆 Tap the first day of your last period</div>
+    <div class="result" id="result">
+      <div class="resbox"><span class="ic">🗓️</span><div><div class="l">Estimated due date</div><div class="v" id="due">Jun 8, 2027</div></div></div>
+      <div class="tri" id="tri">🎉 You are in: 2nd Trimester</div>
+      <div class="along" id="along">You're about 13 weeks, 4 days along</div>
+      <div class="okbtn" onclick="go('s3')">OK — meet my baby  →</div>
+      <div class="mini-disc">Estimated from your last period (Naegele's rule). Your doctor's scan date is the most accurate.</div>
+    </div>
+  </section>
+  <!-- 3 MEET BABY -->
+  <section class="screen meet" id="s3">
+    <h2 id="meeth">Your baby this week</h2>
+    <div class="vcard" style="cursor:pointer" onclick="openWeek(curWeek)"><div class="rep">▶ Representative video</div><div class="fruit" id="mfruit">🍋</div><div class="play">▶</div>
+      <div class="cap"><div class="t1" id="mcap">13 weeks, 4 days</div><div class="t2">Your baby's size this week</div></div>
+    </div>
+    <div class="wtip">👆 Tap any week to see what's happening</div>
+    <div class="wstrip" id="wstrip"></div>
+  </section>
+  <!-- 4 WEEK DATA -->
+  <section class="screen wd" id="s4">
+    <div class="wd-head"><span class="bk" onclick="go('s3')">‹</span><span class="ttl" id="wdttl">Pregnancy Week 14</span></div>
+    <div class="hero"><div class="fr" id="hfr">🍋</div><div><div class="hk">This week, baby is</div><div class="hv" id="hname">a Lemon</div><div class="hs" id="hsize"></div></div></div>
+    <div class="cards">
+      <div class="wc b1" onclick="lock()"><span class="lk">🔒</span><div class="emo">👶</div><div class="lbl">Baby changes</div></div>
+      <div class="wc b2" onclick="lock()"><span class="lk">🔒</span><div class="emo">🤰</div><div class="lbl">Mom changes</div></div>
+      <div class="wc b3" onclick="lock()"><span class="lk">🔒</span><div class="emo">👩‍⚕️</div><div class="lbl">Watch Out</div></div>
+      <div class="wc b4" onclick="lock()"><span class="lk">🔒</span><div class="emo">🔔</div><div class="lbl">Reminders</div></div>
+    </div>
+    <div class="wd-cta" onclick="lock()"><div class="t1">📲 See your full week-by-week journey</div><div class="t2">Baby changes, doctor tips, reminders &amp; videos - in the app</div></div>
+    <div class="wd-disc">Sizes are approximate · Reference: American Pregnancy Association</div>
+  </section>
+  <!-- CONVERT -->
+  <section class="screen conv" id="s5"><div>
+    <div class="tada">🎉</div>
+    <h2>Your pregnancy journey is waiting</h2>
+    <p>Open the MiGynae App for your week-by-week guide - baby's growth, mom changes, doctor tips, reminders and videos, all the way to your due date. Free.</p>
+    <div class="rate"><div class="it"><div class="n">4.6★</div><div class="s">735 reviews</div></div><div class="dv"></div><div class="it"><div class="n">10K+</div><div class="s">downloads</div></div><div class="dv"></div><div class="it"><div class="n">Free</div><div class="s">Android &amp; iOS</div></div></div>
+    <div class="stores">
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener"><span class="ico">▶</span><span><small>GET IT ON</small>Play Store</span></a>
+      <a class="store alt" href="https://apps.apple.com/in/app/migynae/id6748379521" target="_blank" rel="noopener"><span class="ico"></span><span><small>DOWNLOAD ON</small>App Store</span></a>
+    </div>
+    <button class="replay" onclick="reset()">↻ Try the demo again</button>
+    <div class="disc">Preview for general wellbeing. Dates and sizes are estimates; your doctor's advice and scans are the reliable source.</div>
+  </div><div class="foot">© 2026 MiGynae · migynaeapp.com</div></section>
+
+  <!-- LOCK -->
+  <div class="ov2" id="lk"><div class="pop">
+    <div class="ck">🔒</div>
+    <h3 id="lkh">Week 14 - the full guide</h3>
+    <p>You've seen your baby's size. <b>Baby's new abilities, your body changes, what to watch for and this week's reminders</b> - plus the baby video - are waiting in the MiGynae App.</p>
+    <button class="cont" onclick="go('s5')">Open my week in the app  →</button>
+  </div></div>
+</div>
+<script>
+// baby size data (emoji, name, approx) - APPROXIMATE, per American Pregnancy Association
+var DATA={
+4:['🌱','a Poppy seed','0.04 in'],5:['🌱','a Sesame seed','0.1 in'],6:['🫘','a Lentil','0.2 in'],7:['🫐','a Blueberry','0.5 in'],
+8:['🫛','a Kidney bean','0.6 in'],9:['🍒','a Cherry','0.9 in'],10:['🍓','a Strawberry','1.2 in'],11:['🫒','a Fig','1.6 in'],
+12:['🍈','a Lime','2.1 in'],13:['🍋','a Lemon','2.9 in'],14:['🍋','a Lemon','3.4 in · 50 g'],15:['🍎','an Apple','4 in'],
+16:['🥑','an Avocado','4.6 in'],17:['🍐','a Pear','5.1 in'],18:['🫑','a Bell pepper','5.6 in'],19:['🥭','a Mango','6 in'],
+20:['🍌','a Banana','6.5 in · 300 g'],21:['🥕','a Carrot','10.5 in'],22:['🍈','a Papaya','11 in'],23:['🍈','a Grapefruit','11.4 in'],
+24:['🌽','an Ear of corn','11.8 in'],25:['🥬','a Cauliflower','13.6 in'],26:['🥬','a Lettuce','14 in'],27:['🥬','a Cabbage','14.4 in'],
+28:['🍆','an Eggplant','14.8 in'],29:['🎃','a Butternut squash','15.2 in'],30:['🥬','a Cabbage','15.7 in'],31:['🥥','a Coconut','16.2 in'],
+32:['🎃','a Squash','16.7 in'],33:['🍍','a Pineapple','17.2 in'],34:['🍈','a Cantaloupe','17.7 in'],35:['🍈','a Honeydew','18.2 in'],
+36:['🥬','a Romaine','18.7 in'],37:['🥬','a Chard','19 in'],38:['🧅','a Leek','19.6 in'],39:['🍉','a small Watermelon','20 in'],40:['🎃','a Pumpkin','20.2 in · ~3.4 kg']};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var TODAY=new Date(2026,11,5); // Dec 5 2026
+var curWeek=14, curDays=0;
+function buildGrid(){
+  var g=document.getElementById('grid'); g.innerHTML='';
+  ['SUN','MON','TUE','WED','THU','FRI','SAT'].forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;g.appendChild(e);});
+  var first=new Date(2026,8,1).getDay(); // Sep 2026
+  for(var i=0;i<first;i++){var c=document.createElement('div');c.className='cell mut';c.innerHTML='<div class="num"></div>';g.appendChild(c);}
+  for(var d=1;d<=30;d++){var c=document.createElement('div');c.className='cell';c.innerHTML='<div class="num">'+d+'</div>';(function(day){c.onclick=function(){pickLMP(day,c);};})(d);g.appendChild(c);}
+}
+function fdate(dt){return MON[dt.getMonth()]+' '+dt.getDate()+', '+dt.getFullYear();}
+function pickLMP(day,cell){
+  document.querySelectorAll('.cell').forEach(function(x){x.classList.remove('sel');}); cell.classList.add('sel');
+  var lmp=new Date(2026,8,day);
+  var due=new Date(lmp); due.setDate(due.getDate()+280);
+  var gd=Math.floor((TODAY-lmp)/86400000); if(gd<0)gd=0;
+  var w=Math.floor(gd/7), dd=gd%7; curWeek=Math.max(4,Math.min(40,w)); curDays=dd;
+  var tri = w<13?'1st':(w<28?'2nd':'3rd');
+  document.getElementById('fieldtxt').textContent=fdate(lmp); document.getElementById('field').classList.add('filled');
+  document.getElementById('due').textContent=fdate(due);
+  document.getElementById('tri').textContent='🎉 You are in: '+tri+' Trimester';
+  document.getElementById('along').textContent="You're about "+w+' weeks, '+dd+' days along';
+  document.getElementById('ditip').style.display='none';
+  document.getElementById('result').classList.add('on');
+}
+function renderBaby(){
+  var d=DATA[curWeek]||DATA[14];
+  document.getElementById('mfruit').textContent=d[0];
+  document.getElementById('mcap').textContent=curWeek+' weeks, '+curDays+' days';
+  var strip=document.getElementById('wstrip'); strip.innerHTML='';
+  for(var w=4;w<=40;w++){
+    var el=document.createElement('div'); el.className='wk'+(w===curWeek?' cur':'');
+    el.innerHTML='<div class="wn">'+w+'</div><div class="wl">weeks</div>';
+    (function(wk){el.onclick=function(){openWeek(wk);};})(w); strip.appendChild(el);
+  }
+  setTimeout(function(){var c=strip.querySelector('.wk.cur'); if(c)c.scrollIntoView({inline:'center',block:'nearest'});},50);
+}
+function openWeek(w){
+  var d=DATA[w]||DATA[14];
+  document.getElementById('wdttl').textContent='Pregnancy Week '+w;
+  document.getElementById('hfr').textContent=d[0];
+  document.getElementById('hname').textContent=d[1];
+  document.getElementById('hsize').innerHTML='<span class="chip">'+d[2].split(' · ').join('</span><span class="chip">')+'</span>';
+  document.getElementById('lkh').textContent='Week '+w+' - the full guide';
+  go('s4');
+}
+function lock(){document.getElementById('lk').classList.add('on');}
+function go(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});document.getElementById('lk').classList.remove('on');document.getElementById(id).classList.add('on');if(id==='s3')renderBaby();}
+function reset(){document.querySelectorAll('.cell').forEach(function(x){x.classList.remove('sel');});document.getElementById('result').classList.remove('on');document.getElementById('ditip').style.display='block';document.getElementById('fieldtxt').textContent='Tap a date below';document.getElementById('field').classList.remove('filled');go('s0');}
+buildGrid();
+</script>
+</body></html>

@@ -204,10 +204,16 @@ def build_header_html(active_link, taxonomy, visible_categories, base_href="/"):
                     <button type="button" class="nav-tools-trigger{tools_active}" aria-haspopup="true">Tools</button>
                     <ul class="nav-tools-menu">
                         <li><a href="/tools">All Free Tools</a></li>
-                        <li><a href="/ovulation-calculator">Ovulation Calculator</a></li>
-                        <li><a href="/kick-tracker">Kick Tracker</a></li>
-                        <li><a href="/contraction-timer">Contraction Timer</a></li>
-                        <li><a href="/pcos-quiz">PCOS Quiz</a></li>
+                        <li><a href="/tools/period-calculator">Period Calculator</a></li>
+                        <li><a href="/tools/ovulation-calculator">Ovulation Calculator</a></li>
+                        <li><a href="/tools/safe-period-calculator">Safe Period Calculator</a></li>
+                        <li><a href="/tools/implantation-calculator">Implantation Calculator</a></li>
+                        <li><a href="/tools/pregnancy-due-date-calculator">Due Date Calculator</a></li>
+                        <li><a href="/tools/ivf-due-date-calculator">IVF Due Date Calculator</a></li>
+                        <li><a href="/tools/pregnancy-weeks-to-months-calculator">Weeks to Months</a></li>
+                        <li><a href="/tools/kick-tracker">Kick Tracker</a></li>
+                        <li><a href="/tools/contraction-timer">Contraction Timer</a></li>
+                        <li><a href="/tools/pcos-quiz">PCOS Quiz</a></li>
                     </ul>
                 </li>
             </ul>
@@ -241,10 +247,16 @@ def build_footer_html(visible_categories):
                 <div class="footer-section">
                     <h4>Free Tools</h4>
                     <a href="/tools">All Free Tools</a>
-                    <a href="/ovulation-calculator">Ovulation Calculator</a>
-                    <a href="/kick-tracker">Kick Tracker</a>
-                    <a href="/contraction-timer">Contraction Timer</a>
-                    <a href="/pcos-quiz">PCOS Quiz</a>
+                    <a href="/tools/period-calculator">Period Calculator</a>
+                    <a href="/tools/ovulation-calculator">Ovulation Calculator</a>
+                    <a href="/tools/safe-period-calculator">Safe Period Calculator</a>
+                    <a href="/tools/implantation-calculator">Implantation Calculator</a>
+                    <a href="/tools/pregnancy-due-date-calculator">Due Date Calculator</a>
+                    <a href="/tools/ivf-due-date-calculator">IVF Due Date Calculator</a>
+                    <a href="/tools/pregnancy-weeks-to-months-calculator">Weeks to Months</a>
+                    <a href="/tools/kick-tracker">Kick Tracker</a>
+                    <a href="/tools/contraction-timer">Contraction Timer</a>
+                    <a href="/tools/pcos-quiz">PCOS Quiz</a>
                 </div>
                 <div class="footer-section">
                     <h4>Download</h4>
@@ -918,6 +930,48 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
     if meta_keywords:
         article_schema["keywords"] = meta_keywords
 
+    medical_webpage_script = ""
+    if post.get("medicalEntity"):
+        reviewer_obj = {
+            "@type": "Person",
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)"),
+            "jobTitle": "Obstetrician & Gynaecologist"
+        }
+        plain_words = len(re.sub(r"<[^>]+>", " ", post.get("content", "")).split())
+        article_schema["articleSection"] = category.get("name", category.get("slug", ""))
+        article_schema["wordCount"] = plain_words
+        article_schema["reviewedBy"] = reviewer_obj
+        article_schema["about"] = post["medicalEntity"]
+        article_schema["speakable"] = {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".post-title", ".quick-answer-box"]
+        }
+        medical_webpage = {
+            "@context": "https://schema.org",
+            "@type": "MedicalWebPage",
+            "name": post["title"],
+            "url": canonical_url,
+            "inLanguage": post_lang,
+            "datePublished": post["date"],
+            "dateModified": post["date"],
+            "lastReviewed": post["date"],
+            "reviewedBy": reviewer_obj,
+            "medicalAudience": {
+                "@type": "PeopleAudience",
+                "audienceType": "Patients"
+            },
+            "specialty": "Obstetrics and Gynaecology",
+            "about": post["medicalEntity"],
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": [".post-title", ".quick-answer-box"]
+            }
+        }
+        medical_webpage_script = f"""    <script type="application/ld+json">
+{json.dumps(medical_webpage, indent=4)}
+    </script>
+"""
+
     faq_schema_script = ""
     if post.get("faqs"):
         faq_schema = {
@@ -995,7 +1049,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
     <script type="application/ld+json">
 {json.dumps(article_schema, indent=4)}
     </script>
-{faq_schema_script}
+{medical_webpage_script}{faq_schema_script}
     <link rel="stylesheet" href="css/index.min.css">
     <link rel="stylesheet" href="css/landing.min.css">
     <link rel="stylesheet" href="css/blog-redesign.css">
@@ -1239,6 +1293,48 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
     }
     if meta_keywords:
         article_schema["keywords"] = meta_keywords
+
+    medical_webpage_script = ""
+    if post.get("medicalEntity"):
+        reviewer_obj = {
+            "@type": "Person",
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)"),
+            "jobTitle": "Obstetrician & Gynaecologist"
+        }
+        plain_words = len(re.sub(r"<[^>]+>", " ", post.get("content", "")).split())
+        article_schema["articleSection"] = category.get("name", category.get("slug", ""))
+        article_schema["wordCount"] = plain_words
+        article_schema["reviewedBy"] = reviewer_obj
+        article_schema["about"] = post["medicalEntity"]
+        article_schema["speakable"] = {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".post-title", ".quick-answer-box"]
+        }
+        medical_webpage = {
+            "@context": "https://schema.org",
+            "@type": "MedicalWebPage",
+            "name": post["title"],
+            "url": canonical_url,
+            "inLanguage": post_lang,
+            "datePublished": post["date"],
+            "dateModified": post["date"],
+            "lastReviewed": post["date"],
+            "reviewedBy": reviewer_obj,
+            "medicalAudience": {
+                "@type": "PeopleAudience",
+                "audienceType": "Patients"
+            },
+            "specialty": "Obstetrics and Gynaecology",
+            "about": post["medicalEntity"],
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": [".post-title", ".quick-answer-box"]
+            }
+        }
+        medical_webpage_script = f"""    <script type="application/ld+json">
+{json.dumps(medical_webpage, indent=4)}
+    </script>
+"""
 
     faq_schema_script = ""
     if post.get("faqs"):
@@ -2359,7 +2455,7 @@ def write_dual_file(path_single, path_index, html_content):
         f.write(html_content)
 
 SITEMAP_SKIP_DIRS = {
-    ".git", ".github", "css", "images", "js", "sitemaps",
+    ".git", ".github", "css", "demos", "images", "js", "sitemaps",
     "node_modules", ".well-known", "__pycache__",
 }
 SITEMAP_EXCLUDED_ROUTES = {"/404", "/blog-post", "/demos/pcos-quiz"}
@@ -2369,6 +2465,16 @@ SITEMAP_MAX_URLS_PER_FILE = 45000
 CORE_PAGE_DEFAULTS = [
     ("/", "weekly", "1.0"),
     ("/tools", "weekly", "0.9"),
+    ("/tools/period-calculator", "monthly", "0.9"),
+    ("/tools/ovulation-calculator", "monthly", "0.9"),
+    ("/tools/safe-period-calculator", "monthly", "0.9"),
+    ("/tools/implantation-calculator", "monthly", "0.9"),
+    ("/tools/pregnancy-due-date-calculator", "monthly", "0.9"),
+    ("/tools/ivf-due-date-calculator", "monthly", "0.9"),
+    ("/tools/pregnancy-weeks-to-months-calculator", "monthly", "0.9"),
+    ("/tools/kick-tracker", "monthly", "0.9"),
+    ("/tools/contraction-timer", "monthly", "0.9"),
+    ("/tools/pcos-quiz", "monthly", "0.9"),
     ("/features", "monthly", "0.8"),
     ("/how-it-works", "monthly", "0.8"),
     ("/resources", "weekly", "0.8"),
@@ -2378,10 +2484,6 @@ CORE_PAGE_DEFAULTS = [
 ]
 
 GUIDE_PAGE_DEFAULTS = [
-    ("/ovulation-calculator", "monthly", "0.9"),
-    ("/kick-tracker", "monthly", "0.9"),
-    ("/contraction-timer", "monthly", "0.9"),
-    ("/pcos-quiz", "monthly", "0.9"),
     ("/irregular-periods-pcos-india", "monthly", "0.8"),
     ("/free-period-tracker", "monthly", "0.8"),
     ("/free-kick-tracker", "monthly", "0.8"),
@@ -2568,19 +2670,12 @@ def discover_indexable_html_routes(workspace_dir):
 
         if route == "/blog" or route.startswith("/blog/"):
             bucket = "articles"
-        elif route in core_default_paths:
+        elif route == "/tools" or route.startswith("/tools/") or route in core_default_paths:
             bucket = "pages"
-        elif (
-            route in guide_default_paths
-            or route.strip("/") in GUIDE_SLUGS
-            or route.startswith("/guides/")
-            or route.startswith("/hi/guides/")
-            or meta["og_type"] == "article"
-            or meta["has_article_schema"]
-            or route.endswith(("-guide", "-tracker", "-calculator"))
-        ):
+        elif route in guide_default_paths or route.strip("/") in GUIDE_SLUGS:
             bucket = "guides"
         else:
+            # All newly published non-blog pages, tools, quizzes & features go into sitemaps/pages-1.xml
             bucket = "pages"
 
         discovered[bucket][route] = rel_paths
@@ -2658,7 +2753,8 @@ def update_sitemap(visible_categories, taxonomy, posts):
             raw_page_urls.append((path, freq, prio))
     for path in sorted(discovered["pages"]):
         if path not in {p for p, _, _ in raw_page_urls}:
-            raw_page_urls.append((path, "monthly", "0.7"))
+            default_prio = "0.9" if path.startswith("/tools/") else "0.8"
+            raw_page_urls.append((path, "monthly", default_prio))
     page_urls = dedupe_with_lastmod(raw_page_urls)
 
     # -----------------------------------------------------------------------
@@ -2918,27 +3014,30 @@ def main():
         ("privacy-policy.html", ""),
         ("terms-of-service.html", ""),
         ("tools.html", "tools"),
-        ("ovulation-calculator.html", "tools"),
-        ("kick-tracker.html", "tools"),
-        ("contraction-timer.html", "tools")
     ]
     for filename, active_tab in core_pages:
         update_standalone_page_nav(os.path.join(WORKSPACE_DIR, filename), active_tab, taxonomy, visible_categories)
     import shutil
     if os.path.exists(os.path.join(WORKSPACE_DIR, "guides")):
         shutil.copyfile(os.path.join(WORKSPACE_DIR, "guides.html"), os.path.join(WORKSPACE_DIR, "guides", "index.html"))
-    # Standalone tool pages are served from both /<slug>.html and /<slug>/index.html
-    for tool_slug in ("tools", "ovulation-calculator", "kick-tracker", "contraction-timer"):
-        tool_src = os.path.join(WORKSPACE_DIR, f"{tool_slug}.html")
-        if os.path.exists(tool_src):
-            os.makedirs(os.path.join(WORKSPACE_DIR, tool_slug), exist_ok=True)
-            shutil.copyfile(tool_src, os.path.join(WORKSPACE_DIR, tool_slug, "index.html"))
-    print("Updated core landing pages with new header mega-menu and footer topics.")
+    # Mirror /tools hub to /tools/index.html
+    if os.path.exists(os.path.join(WORKSPACE_DIR, "tools.html")):
+        os.makedirs(os.path.join(WORKSPACE_DIR, "tools"), exist_ok=True)
+        shutil.copyfile(os.path.join(WORKSPACE_DIR, "tools.html"), os.path.join(WORKSPACE_DIR, "tools", "index.html"))
+    # Sync header/footer and mirror all /tools/<slug>.html pages to /tools/<slug>/index.html
+    tools_dir = os.path.join(WORKSPACE_DIR, "tools")
+    if os.path.isdir(tools_dir):
+        for fname in sorted(os.listdir(tools_dir)):
+            if not fname.endswith(".html") or fname == "index.html":
+                continue
+            tool_slug = fname[:-5]
+            tool_src = os.path.join(tools_dir, fname)
+            update_standalone_page_nav(tool_src, "tools", taxonomy, visible_categories)
+            os.makedirs(os.path.join(tools_dir, tool_slug), exist_ok=True)
+            shutil.copyfile(tool_src, os.path.join(tools_dir, tool_slug, "index.html"))
+    print("Updated core landing pages and /tools/* pages with new header mega-menu and footer topics.")
 
-    # 6. Update Sitemaps (sitemap.xml index -> sitemaps/pages-1.xml, guides-1.xml, articles-1.xml)
-    sitemap_counts = update_sitemap(visible_categories, taxonomy, posts)
-
-    # 7. Generate Redirect Stubs from redirects.json
+    # 6. Generate Redirect Stubs from redirects.json BEFORE updating sitemaps (so redirected stubs are noindex)
     redirects_path = os.path.join(WORKSPACE_DIR, "redirects.json")
     if os.path.exists(redirects_path):
         redirects = load_json(redirects_path)
@@ -2982,6 +3081,9 @@ def main():
             stub_content = stub_template.format(new_url=f"{SITE_URL}{new_path}", new_path=new_path)
             write_dual_file(path_single, path_index, stub_content)
         print(f"Generated {len(redirects)} redirect stubs from redirects.json.")
+
+    # 7. Update Sitemaps (sitemap.xml index -> sitemaps/pages-1.xml, guides-1.xml, articles-1.xml)
+    sitemap_counts = update_sitemap(visible_categories, taxonomy, posts)
 
     # 8. Post-build Integrity Guard: prevent CSR Soft 404 or dual-route drift regressions
     for p in posts:
