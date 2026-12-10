@@ -432,6 +432,14 @@ def render_blog_index(taxonomy, visible_categories, posts, current_page=1):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){{
+            c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        }})(window, document, "clarity", "script", "zqjxe5hnwn");
+    </script>
     <base href="/">
     <meta charset="UTF-8">
     <script>
@@ -669,6 +677,14 @@ def render_category_page(category, taxonomy, visible_categories, posts, subcateg
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){{
+            c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        }})(window, document, "clarity", "script", "zqjxe5hnwn");
+    </script>
     <base href="/">
     <meta charset="UTF-8">
     <script>
@@ -927,6 +943,14 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
     return f"""<!DOCTYPE html>
 <html {lang_attr}>
 <head>
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){{
+            c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        }})(window, document, "clarity", "script", "zqjxe5hnwn");
+    </script>
     <base href="/">
     <meta charset="UTF-8">
     <script>
@@ -1266,6 +1290,14 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
     return f"""<!DOCTYPE html>
 <html {lang_attr}>
 <head>
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){{
+            c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        }})(window, document, "clarity", "script", "zqjxe5hnwn");
+    </script>
     <base href="/">
     <meta charset="UTF-8">
     <script>
@@ -2913,6 +2945,14 @@ def main():
         stub_template = """<!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){{
+            c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        }})(window, document, "clarity", "script", "zqjxe5hnwn");
+    </script>
     <meta charset="UTF-8">
     <title>Redirecting...</title>
     <link rel="canonical" href="{new_url}">
