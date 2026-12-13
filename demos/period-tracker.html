@@ -43,18 +43,24 @@
   @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
 
   /* CALENDAR */
-  .cal{background:#fff;min-height:760px;position:relative;padding-bottom:20px;}
-  .cal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 4px;}
-  .cal-head .cd{font-size:22px;font-weight:700;color:var(--ink);}
-  .cal-head .pic{width:34px;height:34px;border-radius:50%;background:var(--coralbg);}
-  .mrow{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 0 6px;}
-  .mrow .nav{width:34px;height:34px;border-radius:50%;background:var(--coralbg);color:var(--coral-d);display:flex;align-items:center;justify-content:center;font-size:16px;}
-  .mrow .mn{font-size:16px;font-weight:600;}
+  .cal{background:#fff;min-height:760px;position:relative;padding-bottom:116px;}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 4px;gap:8px;}
+  .cal-head .cd{font-size:21px;font-weight:700;color:var(--ink);}
+  .cal-head .head-r{display:flex;align-items:center;gap:8px;}
+  .today-btn{display:none;border:1.5px solid var(--coral-d);background:#fff;color:var(--coral-d);font-family:var(--sans);font-size:11px;font-weight:700;padding:5px 10px;border-radius:16px;cursor:pointer;}
+  .today-btn.on{display:inline-block;}
+  .cal-head .pic{width:34px;height:34px;border-radius:50%;background:var(--coralbg);flex:none;}
+  .dpbar{display:flex;align-items:center;gap:8px;margin:8px 16px 2px;background:var(--coralbg);padding:7px 9px;border-radius:12px;}
+  .dpbar input[type="date"]{flex:1;min-width:0;border:1.5px solid #eed6dc;border-radius:9px;padding:6px 9px;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink);background:#fff;}
+  .dpbar .dpbtn{border:none;background:var(--coral-d);color:#fff;font-family:var(--sans);font-size:12px;font-weight:700;padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap;}
+  .mrow{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 0 4px;}
+  .mrow .nav{width:34px;height:34px;border-radius:50%;border:none;background:var(--coralbg);color:var(--coral-d);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;}
+  .mrow .mn{font-size:16px;font-weight:600;min-width:142px;text-align:center;}
   .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px 14px 0;}
   .dow{text-align:center;font-size:10px;color:#aaa;font-weight:600;padding:6px 0;}
   .cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border-radius:50%;cursor:pointer;}
-  .cell .num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#333;border:1.5px solid #f2eef2;}
-  .cell.mut .num{color:#d8d2da;border-color:#f7f4f8;cursor:default;}
+  .cell .num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#333;border:1.5px solid #f2eef2;position:relative;}
+  .cell.mut .num{color:#c9c1cc;border-color:#f7f4f8;}
   .cell.period .num{background:var(--heavy);color:#fff;border-color:var(--heavy);}
   .cell.light .num{background:var(--light);color:#8a4b52;border-color:var(--light);}
   .cell.med .num{background:var(--med);color:#fff;border-color:var(--med);}
@@ -62,9 +68,11 @@
   .cell.today .num{border:2px solid var(--coral-d);font-weight:700;}
   .cell.ov .num{border:2px solid var(--teal);color:var(--teal);font-weight:700;}
   .cell.exp .num{border:2px dashed var(--coral);color:var(--coral-d);}
+  .cell.mut.exp .num{opacity:.75;}
+  .cell.mut.ov .num{opacity:.75;}
   .cell .dots{position:absolute;bottom:2px;display:flex;gap:2px;}
   .cell .dot{width:5px;height:5px;border-radius:50%;}
-  .seed{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;top:11px;left:14px;box-shadow:5px 3px 0 #fff,-4px 4px 0 #fff;opacity:.8;}
+  .seed{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;top:5px;left:9px;box-shadow:5px 2px 0 #fff,-3px 4px 0 #fff;opacity:.85;}
 
   /* LEGEND */
   .legend{margin:14px 16px 0;background:var(--coralbg);border-radius:14px;padding:12px 14px;}
@@ -89,8 +97,8 @@
   /* BOTTOM SHEET */
   .sheet-ov{position:absolute;inset:0;background:rgba(40,30,45,.4);display:none;z-index:8;}
   .sheet-ov.on{display:block;animation:fade .25s;}
-  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:20px 20px 24px;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:9;box-shadow:0 -10px 40px rgba(0,0,0,.2);}
-  .sheet.on{transform:translateY(0);}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:20px 20px 24px;transform:translateY(110%);visibility:hidden;pointer-events:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;z-index:9;box-shadow:0 -10px 40px rgba(0,0,0,.2);}
+  .sheet.on{transform:translateY(0);visibility:visible;pointer-events:auto;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s;}
   .sheet .handle{width:44px;height:5px;border-radius:3px;background:#e7dde4;margin:0 auto 16px;}
   .sheet .sdate{font-size:19px;font-weight:700;margin-bottom:18px;}
   .sheet .sl{font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--coral-d);text-transform:uppercase;margin-bottom:10px;}
@@ -103,6 +111,8 @@
   .opt .od.red{background:var(--red);} .opt .od.brown{background:var(--brown);}
   .sheet .rm{font-size:11px;color:#aaa;margin:-6px 0 14px;}
   .savebtn{background:var(--coral-d);color:#fff;text-align:center;font-size:16px;font-weight:700;padding:16px;border-radius:30px;cursor:pointer;}
+  .clearbtn{display:none;margin-top:10px;width:100%;border:none;background:none;color:var(--muted);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:4px;}
+  .clearbtn.on{display:block;}
 
   /* LOCK + CONVERT (shared) */
   .predict-cta{display:none;margin:14px 16px 0;background:linear-gradient(135deg,#d4616f,#b06aa0);color:#fff;border-radius:14px;padding:15px 16px;text-align:center;cursor:pointer;box-shadow:0 6px 16px rgba(212,97,111,.3);}
@@ -158,10 +168,24 @@
   </section>
   <!-- 2 CALENDAR -->
   <section class="screen cal" id="s2">
-    <div class="cal-head"><div class="cd">Cycle day 12</div><div class="pic"></div></div>
-    <div class="mrow"><div class="nav">‹</div><div class="mn">November 2026</div><div class="nav">›</div></div>
+    <div class="cal-head">
+      <div class="cd" id="cycleDay">Cycle day 12</div>
+      <div class="head-r">
+        <button type="button" class="today-btn" id="todayBtn">Today</button>
+        <div class="pic"></div>
+      </div>
+    </div>
+    <div class="dpbar">
+      <input type="date" id="jumpDate" aria-label="Jump to or log any date">
+      <button type="button" class="dpbtn" id="jumpGo">Log date</button>
+    </div>
+    <div class="mrow">
+      <button type="button" class="nav" id="prevM" aria-label="Previous month">‹</button>
+      <div class="mn" id="monthLabel"></div>
+      <button type="button" class="nav" id="nextM" aria-label="Next month">›</button>
+    </div>
     <div class="grid" id="grid"></div>
-    <div class="cal-tip" id="caltip">👆 Tap any date to log your period — or use the ＋ below</div>
+    <div class="cal-tip" id="caltip">👆 Tap any date (any month or year) to log your period — or use ＋ below</div>
     <div class="legend">
       <div class="lt">What the colours mean</div>
       <div class="items">
@@ -173,10 +197,10 @@
       </div>
     </div>
     <div class="predict-cta" id="pcta" onclick="showLock()">
-      <div class="t1">📲 When is my next period?</div>
-      <div class="t2">See your ovulation day &amp; next period date in the app</div>
+      <div class="t1" id="pctaT1">📲 When is my next period?</div>
+      <div class="t2" id="pctaT2">See your ovulation day &amp; next period date in the app</div>
     </div>
-    <div class="fab-tip" id="fabtip">or tap ＋ to add your dates</div>
+    <div class="fab-tip" id="fabtip">or tap ＋ to log today</div>
     <div class="fab" id="fab" onclick="openSheet('today')"><div class="fab-ring"></div>＋</div>
   </section>
 
@@ -198,14 +222,14 @@
       <button class="replay" onclick="reset()">↻ Try the demo again</button>
       <div class="disc">Preview for general wellbeing. Predictions are estimates and can vary; this does not replace medical advice.</div>
     </div>
-    <div class="foot">© 2026 MiGynae · migynaeapp.com</div>
+    <div class="foot" id="foot">© 2026 MiGynae · migynaeapp.com</div>
   </section>
 
   <!-- BOTTOM SHEET -->
   <div class="sheet-ov" id="shov" onclick="closeSheet()"></div>
   <div class="sheet" id="sheet">
     <div class="handle"></div>
-    <div class="sdate" id="sdate">Tuesday, November 12, 2026</div>
+    <div class="sdate" id="sdate"></div>
     <div class="sl">Period flow</div>
     <div class="opts" id="flowopts">
       <div class="opt" data-k="light" onclick="pick(this,'flow')"><div class="od light"></div><div class="ot">Light</div></div>
@@ -219,6 +243,7 @@
     </div>
     <div class="rm">Tap a selected option again to remove it</div>
     <div class="savebtn" onclick="saveDay()">Save</div>
+    <button type="button" class="clearbtn" id="clearDayBtn" onclick="clearDay()">Remove logged entry for this date</button>
   </div>
 
   <!-- LOCK POPUP -->
@@ -233,39 +258,196 @@
 
 <script>
 var DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-var marks={}; // day -> class
-[1,2].forEach(function(d){marks[d]='period';}); marks[3]='heavy';
-marks[12]='today'; marks[14]='ov'; marks[25]='exp';
-var saved={}; var current=null; var sel={flow:null,spot:null};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function getToday(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+function addDays(dt,n){return new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n);}
+function diffDays(a,b){return Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/86400000);}
+function pad2(n){return n<10?'0'+n:''+n;}
+function dateKey(y,m,d){return y+'-'+pad2(m+1)+'-'+pad2(d);}
+function keyFromDate(dt){return dateKey(dt.getFullYear(),dt.getMonth(),dt.getDate());}
+function parseIso(val){
+  if(!val)return null;
+  var p=val.split('-'); if(p.length!==3)return null;
+  var y=parseInt(p[0],10),m=parseInt(p[1],10)-1,d=parseInt(p[2],10);
+  if(isNaN(y)||isNaN(m)||isNaN(d))return null;
+  var dt=new Date(y,m,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==m||dt.getDate()!==d)return null;
+  return dt;
+}
+function shortDate(dt){return MON[dt.getMonth()]+' '+dt.getDate()+', '+dt.getFullYear();}
+
+var initToday=getToday();
+var viewYear=initToday.getFullYear(), viewMonth=initToday.getMonth();
+var sampleStart=addDays(initToday,-11);
+var sampleMarks={};
+sampleMarks[keyFromDate(sampleStart)]={flow:'period',spot:null};
+sampleMarks[keyFromDate(addDays(sampleStart,1))]={flow:'period',spot:null};
+sampleMarks[keyFromDate(addDays(sampleStart,2))]={flow:'heavy',spot:'seed'};
+
+var saved={}; // iso -> {flow, spot}
+var currentKey=null;
+var sel={flow:null,spot:null};
+
+var jumpDate=document.getElementById('jumpDate');
+jumpDate.value=keyFromDate(initToday);
+document.getElementById('foot').textContent='© '+initToday.getFullYear()+' MiGynae · migynaeapp.com';
+
+function shiftMonth(delta){
+  viewMonth+=delta;
+  if(viewMonth<0){viewMonth=11;viewYear--;}
+  else if(viewMonth>11){viewMonth=0;viewYear++;}
+  buildGrid();
+}
+document.getElementById('prevM').onclick=function(){shiftMonth(-1);};
+document.getElementById('nextM').onclick=function(){shiftMonth(1);};
+document.getElementById('todayBtn').onclick=function(){
+  var t=getToday();
+  viewYear=t.getFullYear(); viewMonth=t.getMonth();
+  jumpDate.value=keyFromDate(t);
+  buildGrid();
+};
+jumpDate.addEventListener('change',function(){
+  var dt=parseIso(jumpDate.value);
+  if(!dt)return;
+  viewYear=dt.getFullYear(); viewMonth=dt.getMonth();
+  buildGrid();
+});
+document.getElementById('jumpGo').onclick=function(){
+  var dt=parseIso(jumpDate.value);
+  if(!dt)return;
+  viewYear=dt.getFullYear(); viewMonth=dt.getMonth();
+  buildGrid();
+  openSheet(keyFromDate(dt));
+};
+
+function getSavedCount(){return Object.keys(saved).length;}
+function getActiveCycleStart(){
+  var keys=Object.keys(saved).filter(function(k){return saved[k]&&saved[k].flow;}).sort();
+  if(!keys.length)return sampleStart;
+  var dates=keys.map(parseIso).filter(Boolean);
+  var starts=[dates[0]];
+  for(var i=1;i<dates.length;i++){
+    if(diffDays(dates[i],dates[i-1])>1)starts.push(dates[i]);
+  }
+  var today=getToday();
+  var pastOrToday=starts.filter(function(dt){return diffDays(today,dt)>=0;});
+  if(pastOrToday.length)return pastOrToday[pastOrToday.length-1];
+  return starts[starts.length-1];
+}
+
+function updateCycleSummary(){
+  var today=getToday();
+  var start=getActiveCycleStart();
+  var d=diffDays(today,start);
+  var cdEl=document.getElementById('cycleDay');
+  if(d>=0&&d<45){cdEl.textContent='Cycle day '+(d+1);}
+  else if(d>=45){cdEl.textContent='Cycle day '+((d%28)+1)+' (est.)';}
+  else{cdEl.textContent='Starts '+MON[start.getMonth()]+' '+start.getDate();}
+
+  var ov=addDays(start,13);
+  var np=addDays(start,28);
+  document.getElementById('pctaT1').textContent='📲 Next period: ~'+shortDate(np);
+  document.getElementById('pctaT2').textContent='Est. ovulation '+shortDate(ov)+' · Full forecast in the app';
+}
+
+function makeCell(cellDate,isMuted,todayKey,useSample,cycleStart){
+  var iso=keyFromDate(cellDate);
+  var c=document.createElement('div'); c.className='cell';
+  if(isMuted)c.classList.add('mut');
+  if(iso===todayKey)c.classList.add('today');
+
+  var entry=saved[iso]||(useSample?sampleMarks[iso]:null);
+  if(entry&&entry.flow){
+    c.classList.add(entry.flow);
+  } else {
+    var dSince=diffDays(cellDate,cycleStart);
+    if(dSince>=13&&(dSince%28)===13)c.classList.add('ov');
+    else if(dSince>=28&&(dSince%28)===0)c.classList.add('exp');
+  }
+
+  var num=document.createElement('div');
+  num.className='num';
+  num.textContent=cellDate.getDate();
+  if(entry&&(entry.flow==='heavy'||entry.spot==='seed'||(entry.flow&&entry.spot))){
+    var s=document.createElement('div'); s.className='seed'; num.appendChild(s);
+  }
+  c.appendChild(num);
+
+  if(entry&&entry.spot&&entry.spot!=='seed'){
+    var dots=document.createElement('div'); dots.className='dots';
+    var dot=document.createElement('div'); dot.className='dot';
+    dot.style.background=entry.spot==='red'?'var(--red)':'var(--brown)';
+    dots.appendChild(dot); c.appendChild(dots);
+  }
+
+  c.onclick=function(){
+    if(cellDate.getFullYear()!==viewYear||cellDate.getMonth()!==viewMonth){
+      viewYear=cellDate.getFullYear(); viewMonth=cellDate.getMonth();
+      buildGrid();
+    }
+    openSheet(iso);
+  };
+  return c;
+}
 
 function buildGrid(){
+  var today=getToday();
+  var todayKey=keyFromDate(today);
+  var useSample=getSavedCount()===0;
+  var cycleStart=getActiveCycleStart();
+  updateCycleSummary();
+
+  document.getElementById('monthLabel').textContent=MN[viewMonth]+' '+viewYear;
+  document.getElementById('todayBtn').classList.toggle('on',viewYear!==today.getFullYear()||viewMonth!==today.getMonth());
+
   var g=document.getElementById('grid'); g.innerHTML='';
   DOW.forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;g.appendChild(e);});
-  // Nov 1 = Sunday => 0 leading blanks
-  for(var d=1;d<=30;d++){
-    var c=document.createElement('div'); c.className='cell';
-    var cls=saved[d]||marks[d];
-    if(cls) c.classList.add(cls==='period'?'period':cls);
-    c.innerHTML='<div class="num">'+d+'</div>';
-    if(cls==='heavy'||(saved[d]&&saved[d+'_seed'])){var s=document.createElement('div');s.className='seed';c.querySelector('.num').appendChild(s);}
-    (function(day){c.onclick=function(){openSheet(day);};})(d);
-    g.appendChild(c);
+
+  var firstDow=new Date(viewYear,viewMonth,1).getDay();
+  var daysInMonth=new Date(viewYear,viewMonth+1,0).getDate();
+  var prevMonthDays=new Date(viewYear,viewMonth,0).getDate();
+
+  for(var i=firstDow-1;i>=0;i--){
+    var pd=new Date(viewYear,viewMonth-1,prevMonthDays-i);
+    g.appendChild(makeCell(pd,true,todayKey,useSample,cycleStart));
   }
-  // trailing Dec greyed, Dec 12 expected
-  for(var e=1;e<=12;e++){
-    var c=document.createElement('div'); c.className='cell mut';
-    if(e===12)c.classList.add('exp');
-    c.innerHTML='<div class="num">'+e+'</div>'; g.appendChild(c);
+  for(var d=1;d<=daysInMonth;d++){
+    var cd=new Date(viewYear,viewMonth,d);
+    g.appendChild(makeCell(cd,false,todayKey,useSample,cycleStart));
+  }
+  var totalCells=firstDow+daysInMonth;
+  var trailing=(7-(totalCells%7))%7;
+  for(var e=1;e<=trailing;e++){
+    var nd=new Date(viewYear,viewMonth+1,e);
+    g.appendChild(makeCell(nd,true,todayKey,useSample,cycleStart));
   }
 }
-function openSheet(day){
-  current = (day==='today')?12:day;
-  sel={flow:null,spot:null};
-  document.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel');});
-  var dt=new Date(2026,10,current); // Nov
-  var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  document.getElementById('sdate').textContent=days[dt.getDay()]+', November '+current+', 2026';
+
+function openSheet(target){
+  var dt;
+  if(target==='today'){
+    dt=getToday();
+    viewYear=dt.getFullYear(); viewMonth=dt.getMonth();
+    buildGrid();
+  } else {
+    dt=parseIso(target)||getToday();
+  }
+  currentKey=keyFromDate(dt);
+  jumpDate.value=currentKey;
+  var existing=saved[currentKey];
+  sel={
+    flow:(existing&&existing.flow&&existing.flow!=='period')?existing.flow:null,
+    spot:(existing&&existing.spot&&existing.spot!=='seed')?existing.spot:null
+  };
+  document.querySelectorAll('.opt').forEach(function(o){
+    var isFlow=o.parentNode.id==='flowopts';
+    var active=isFlow?(o.dataset.k===sel.flow):(o.dataset.k===sel.spot);
+    o.classList.toggle('sel',active);
+  });
+  document.getElementById('clearDayBtn').classList.toggle('on',!!existing);
+  document.getElementById('sdate').textContent=DAYS[dt.getDay()]+', '+MN[dt.getMonth()]+' '+dt.getDate()+', '+dt.getFullYear();
   document.getElementById('shov').classList.add('on');
   document.getElementById('sheet').classList.add('on');
 }
@@ -278,12 +460,25 @@ function pick(el,group){
   el.classList.add('sel'); sel[group]=k;
 }
 function saveDay(){
-  if(sel.flow){saved[current]=sel.flow;} else {saved[current]='period';}
-  if(sel.spot){saved[current+'_seed']=true;}
+  if(!currentKey)return;
+  if(sel.flow||sel.spot){
+    saved[currentKey]={flow:sel.flow||null,spot:sel.spot||null};
+  } else {
+    saved[currentKey]={flow:'period',spot:null};
+  }
   closeSheet(); buildGrid();
   document.getElementById('caltip').style.display='none';
   document.getElementById('pcta').classList.add('on');
   document.getElementById('fabtip').style.display='none';
+}
+function clearDay(){
+  if(currentKey&&saved[currentKey])delete saved[currentKey];
+  closeSheet(); buildGrid();
+  if(getSavedCount()===0){
+    document.getElementById('caltip').style.display='block';
+    document.getElementById('pcta').classList.remove('on');
+    document.getElementById('fabtip').style.display='block';
+  }
 }
 function showLock(){document.getElementById('lock').classList.add('on');}
 function go(id){
@@ -293,7 +488,10 @@ function go(id){
   document.getElementById(id).classList.add('on');
 }
 function reset(){
-  saved={}; current=null; buildGrid();
+  var t=getToday();
+  viewYear=t.getFullYear(); viewMonth=t.getMonth();
+  jumpDate.value=keyFromDate(t);
+  saved={}; currentKey=null; buildGrid();
   document.getElementById('caltip').style.display='block';
   document.getElementById('pcta').classList.remove('on');
   document.getElementById('fabtip').style.display='block';

@@ -36,15 +36,19 @@
   .lmp{background:#fff;min-height:780px;padding:20px 20px;}
   .lmp .hd{background:var(--coral);color:#fff;margin:-20px -20px 18px;padding:16px 20px;font-size:17px;font-weight:700;text-align:center;}
   .lmp h2{font-size:21px;line-height:1.3;margin-bottom:14px;}
-  .field{border:1.5px solid var(--ink);border-radius:14px;padding:16px;font-size:16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:#999;}
-  .field.filled{color:var(--ink);font-weight:600;}
-  .mrow{text-align:center;font-size:15px;font-weight:600;margin:4px 0 8px;}
+  .field{border:1.5px solid var(--ink);border-radius:14px;padding:10px 14px;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:#999;background:#fff;}
+  .field.filled{color:var(--ink);border-color:var(--coral-d);}
+  .field input[type="date"]{flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:var(--sans);font-size:15.5px;font-weight:600;color:var(--ink);cursor:pointer;}
+  .mrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 8px;}
+  .mrow .nav{width:34px;height:34px;border-radius:50%;border:none;background:var(--coralbg);color:var(--coral-d);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;}
+  .mrow .mn{font-size:15.5px;font-weight:600;min-width:142px;text-align:center;}
   .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
   .dow{text-align:center;font-size:10px;color:#aaa;font-weight:600;padding:5px 0;}
   .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:pointer;}
   .cell .num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:1.5px solid #f2eef2;}
-  .cell.mut{visibility:hidden;}
-  .cell.sel .num{background:var(--coral-d);color:#fff;border-color:var(--coral-d);}
+  .cell.mut{visibility:hidden;pointer-events:none;}
+  .cell.today .num{border:2px solid var(--coral);color:var(--coral-d);font-weight:700;}
+  .cell.sel .num{background:var(--coral-d);color:#fff;border-color:var(--coral-d);font-weight:700;}
   .ditip{text-align:center;font-size:12px;color:var(--coral-d);background:var(--coralbg);margin-top:14px;padding:11px;border-radius:12px;font-weight:600;}
   .result{display:none;margin-top:14px;} .result.on{display:block;animation:fade .3s;}
   .resbox{background:var(--coralbg);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:10px;}
@@ -129,10 +133,16 @@
   <section class="screen lmp" id="s2">
     <div class="hd">Pregnancy Details</div>
     <h2>When was your last menstrual period?</h2>
-    <div class="field" id="field"><span id="fieldtxt">Tap a date below</span><span>📅</span></div>
-    <div class="mrow">September 2026</div>
+    <div class="field" id="field">
+      <input type="date" id="lmpInput" aria-label="First day of your last menstrual period">
+    </div>
+    <div class="mrow">
+      <button type="button" class="nav" id="prevM" aria-label="Previous month">‹</button>
+      <div class="mn" id="monthLabel"></div>
+      <button type="button" class="nav" id="nextM" aria-label="Next month">›</button>
+    </div>
     <div class="grid" id="grid"></div>
-    <div class="ditip" id="ditip">👆 Tap the first day of your last period</div>
+    <div class="ditip" id="ditip">👆 Tap any date above or enter any date to calculate your due date</div>
     <div class="result" id="result">
       <div class="resbox"><span class="ic">🗓️</span><div><div class="l">Estimated due date</div><div class="v" id="due">Jun 8, 2027</div></div></div>
       <div class="tri" id="tri">🎉 You are in: 2nd Trimester</div>
@@ -175,7 +185,7 @@
     </div>
     <button class="replay" onclick="reset()">↻ Try the demo again</button>
     <div class="disc">Preview for general wellbeing. Dates and sizes are estimates; your doctor's advice and scans are the reliable source.</div>
-  </div><div class="foot">© 2026 MiGynae · migynaeapp.com</div></section>
+  </div><div class="foot" id="foot">© 2026 MiGynae · migynaeapp.com</div></section>
 
   <!-- LOCK -->
   <div class="ov2" id="lk"><div class="pop">
@@ -198,34 +208,99 @@ var DATA={
 32:['🎃','a Squash','16.7 in'],33:['🍍','a Pineapple','17.2 in'],34:['🍈','a Cantaloupe','17.7 in'],35:['🍈','a Honeydew','18.2 in'],
 36:['🥬','a Romaine','18.7 in'],37:['🥬','a Chard','19 in'],38:['🧅','a Leek','19.6 in'],39:['🍉','a small Watermelon','20 in'],40:['🎃','a Pumpkin','20.2 in · ~3.4 kg']};
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-var TODAY=new Date(2026,11,5); // Dec 5 2026
-var curWeek=14, curDays=0;
+var FULL_MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function getToday(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+function addDays(dt,n){return new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n);}
+function diffDays(a,b){return Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/86400000);}
+function pad2(n){return n<10?'0'+n:''+n;}
+function dateKey(y,m,d){return y+'-'+pad2(m+1)+'-'+pad2(d);}
+function keyFromDate(dt){return dateKey(dt.getFullYear(),dt.getMonth(),dt.getDate());}
+function parseIso(val){
+  if(!val)return null;
+  var p=val.split('-'); if(p.length!==3)return null;
+  var y=parseInt(p[0],10),m=parseInt(p[1],10)-1,d=parseInt(p[2],10);
+  if(isNaN(y)||isNaN(m)||isNaN(d))return null;
+  var dt=new Date(y,m,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==m||dt.getDate()!==d)return null;
+  return dt;
+}
+var initToday=getToday();
+var viewYear=initToday.getFullYear(), viewMonth=initToday.getMonth();
+var selectedKey=null;
+var curWeek=14, curDays=0, capText='14 weeks, 0 days';
+var lmpInput=document.getElementById('lmpInput');
+document.getElementById('foot').textContent='© '+initToday.getFullYear()+' MiGynae · migynaeapp.com';
+
+function shiftMonth(delta){
+  viewMonth+=delta;
+  if(viewMonth<0){viewMonth=11;viewYear--;}
+  else if(viewMonth>11){viewMonth=0;viewYear++;}
+  buildGrid();
+}
+document.getElementById('prevM').onclick=function(){shiftMonth(-1);};
+document.getElementById('nextM').onclick=function(){shiftMonth(1);};
+lmpInput.addEventListener('change',function(){
+  var dt=parseIso(lmpInput.value);
+  if(dt)pickLMP(dt);
+});
+
 function buildGrid(){
+  var todayKey=keyFromDate(getToday());
+  document.getElementById('monthLabel').textContent=FULL_MON[viewMonth]+' '+viewYear;
   var g=document.getElementById('grid'); g.innerHTML='';
   ['SUN','MON','TUE','WED','THU','FRI','SAT'].forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;g.appendChild(e);});
-  var first=new Date(2026,8,1).getDay(); // Sep 2026
-  for(var i=0;i<first;i++){var c=document.createElement('div');c.className='cell mut';c.innerHTML='<div class="num"></div>';g.appendChild(c);}
-  for(var d=1;d<=30;d++){var c=document.createElement('div');c.className='cell';c.innerHTML='<div class="num">'+d+'</div>';(function(day){c.onclick=function(){pickLMP(day,c);};})(d);g.appendChild(c);}
+  var first=new Date(viewYear,viewMonth,1).getDay();
+  var daysInMonth=new Date(viewYear,viewMonth+1,0).getDate();
+  for(var i=0;i<first;i++){var b=document.createElement('div');b.className='cell mut';b.innerHTML='<div class="num"></div>';g.appendChild(b);}
+  for(var d=1;d<=daysInMonth;d++){
+    var c=document.createElement('div'); c.className='cell';
+    var k=dateKey(viewYear,viewMonth,d);
+    if(k===todayKey)c.classList.add('today');
+    if(k===selectedKey)c.classList.add('sel');
+    c.innerHTML='<div class="num">'+d+'</div>';
+    (function(yr,mo,day){c.onclick=function(){pickLMP(new Date(yr,mo,day));};})(viewYear,viewMonth,d);
+    g.appendChild(c);
+  }
 }
 function fdate(dt){return MON[dt.getMonth()]+' '+dt.getDate()+', '+dt.getFullYear();}
-function pickLMP(day,cell){
-  document.querySelectorAll('.cell').forEach(function(x){x.classList.remove('sel');}); cell.classList.add('sel');
-  var lmp=new Date(2026,8,day);
-  var due=new Date(lmp); due.setDate(due.getDate()+280);
-  var gd=Math.floor((TODAY-lmp)/86400000); if(gd<0)gd=0;
-  var w=Math.floor(gd/7), dd=gd%7; curWeek=Math.max(4,Math.min(40,w)); curDays=dd;
-  var tri = w<13?'1st':(w<28?'2nd':'3rd');
-  document.getElementById('fieldtxt').textContent=fdate(lmp); document.getElementById('field').classList.add('filled');
+function pickLMP(lmp){
+  viewYear=lmp.getFullYear(); viewMonth=lmp.getMonth();
+  selectedKey=keyFromDate(lmp);
+  lmpInput.value=selectedKey;
+  document.getElementById('field').classList.add('filled');
+  buildGrid();
+
+  var today=getToday();
+  var due=addDays(lmp,280);
+  var gd=diffDays(today,lmp);
   document.getElementById('due').textContent=fdate(due);
-  document.getElementById('tri').textContent='🎉 You are in: '+tri+' Trimester';
-  document.getElementById('along').textContent="You're about "+w+' weeks, '+dd+' days along';
+
+  if(gd<0){
+    curWeek=4; curDays=0;
+    capText='Week 4 preview';
+    document.getElementById('tri').textContent='🗓️ Planning ahead · 1st Trimester';
+    document.getElementById('along').textContent='40-week estimate from LMP '+fdate(lmp);
+  } else if(gd>294){
+    curWeek=40; curDays=0;
+    capText='Week 40 · Full term';
+    document.getElementById('tri').textContent='👶 Past estimated due date';
+    document.getElementById('along').textContent='40-week due date was '+fdate(due);
+  } else {
+    var w=Math.floor(gd/7), dd=gd%7;
+    curWeek=Math.max(4,Math.min(40,w)); curDays=(w>=4&&w<=40)?dd:0;
+    var wLbl=w===1?'week':'weeks', dLbl=dd===1?'day':'days';
+    var tri=w<13?'1st':(w<28?'2nd':'3rd');
+    document.getElementById('tri').textContent='🎉 You are in: '+tri+' Trimester';
+    document.getElementById('along').textContent="You're about "+w+' '+wLbl+', '+dd+' '+dLbl+' along';
+    capText=(w<4)?(w+' '+wLbl+', '+dd+' '+dLbl+' (Week 4 preview)'):(w+' '+wLbl+', '+dd+' '+dLbl);
+  }
   document.getElementById('ditip').style.display='none';
   document.getElementById('result').classList.add('on');
 }
 function renderBaby(){
   var d=DATA[curWeek]||DATA[14];
   document.getElementById('mfruit').textContent=d[0];
-  document.getElementById('mcap').textContent=curWeek+' weeks, '+curDays+' days';
+  document.getElementById('mcap').textContent=capText;
   var strip=document.getElementById('wstrip'); strip.innerHTML='';
   for(var w=4;w<=40;w++){
     var el=document.createElement('div'); el.className='wk'+(w===curWeek?' cur':'');
@@ -236,6 +311,7 @@ function renderBaby(){
 }
 function openWeek(w){
   var d=DATA[w]||DATA[14];
+  curWeek=w;
   document.getElementById('wdttl').textContent='Pregnancy Week '+w;
   document.getElementById('hfr').textContent=d[0];
   document.getElementById('hname').textContent=d[1];
@@ -245,7 +321,16 @@ function openWeek(w){
 }
 function lock(){document.getElementById('lk').classList.add('on');}
 function go(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});document.getElementById('lk').classList.remove('on');document.getElementById(id).classList.add('on');if(id==='s3')renderBaby();}
-function reset(){document.querySelectorAll('.cell').forEach(function(x){x.classList.remove('sel');});document.getElementById('result').classList.remove('on');document.getElementById('ditip').style.display='block';document.getElementById('fieldtxt').textContent='Tap a date below';document.getElementById('field').classList.remove('filled');go('s0');}
+function reset(){
+  var t=getToday();
+  viewYear=t.getFullYear(); viewMonth=t.getMonth();
+  selectedKey=null; lmpInput.value='';
+  document.getElementById('result').classList.remove('on');
+  document.getElementById('ditip').style.display='block';
+  document.getElementById('field').classList.remove('filled');
+  buildGrid();
+  go('s0');
+}
 buildGrid();
 </script>
 </body></html>
