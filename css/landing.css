@@ -31,11 +31,20 @@ header nav .nav-links a {
     gap: 40px;
 }
 
+.hero-enhanced .hero-content > * {
+    min-width: 0;
+}
+
 .hero-enhanced .hero-visual {
     align-self: flex-start;
     margin-top: 0;
-    transform: translateX(28px);
+    transform: none;
     flex-shrink: 0;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 12px;
 }
 
 .hero-enhanced .phone-mockup {
@@ -54,9 +63,9 @@ header nav .nav-links a {
 
 .hero-enhanced .floating-card.card-1 {
     top: 6%;
-    right: -32%;
+    right: 0;
     left: auto;
-    width: 220px;
+    width: 215px;
     animation: float3d 5s ease-in-out infinite;
     transform: perspective(900px) rotateY(-12deg) rotateX(6deg) translateZ(0);
     box-shadow:
@@ -68,7 +77,7 @@ header nav .nav-links a {
 
 .hero-enhanced .floating-card.card-2 {
     bottom: 22%;
-    right: -36%;
+    right: 0;
     left: auto;
     width: 200px;
     animation: float3d 5s ease-in-out infinite;
@@ -1000,6 +1009,17 @@ header nav .nav-links a {
         display: block;
         padding: 14px 4px;
         font-size: 16px;
+    }
+
+    .hero-enhanced .hero-visual {
+        justify-content: center;
+        padding-left: 0;
+        transform: none;
+    }
+
+    .hero-enhanced .phone-mockup img {
+        max-width: 260px !important;
+        transform: none !important;
     }
 }
 

@@ -51,8 +51,8 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #F4A4A3;
-            --primary-dark: #e88a89;
+            --primary-color: #CF3476;
+            --primary-dark: #a8255e;
             --secondary-color: #2c3e50;
             --accent-color: #f8f9fa;
             --text-dark: #2c3e50;
@@ -88,7 +88,7 @@
             width: 100%;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(244, 164, 163, 0.1);
+            border-bottom: 1px solid rgba(207, 52, 118, 0.1);
             transition: all 0.3s ease;
         }
 
@@ -120,17 +120,19 @@
             box-shadow: var(--shadow);
         }
 
+        .logo .logo-title,
         .logo h1 {
             font-size: 28px;
             font-weight: 700;
             color: var(--text-dark);
             letter-spacing: -0.02em;
+            margin: 0;
         }
 
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 2.5rem;
+            gap: 1.5rem;
             align-items: center;
         }
 
@@ -138,7 +140,8 @@
             text-decoration: none;
             color: var(--text-dark);
             font-weight: 500;
-            font-size: 15px;
+            font-size: 14px;
+            white-space: nowrap;
             transition: color 0.3s ease;
         }
 
@@ -306,8 +309,40 @@
 
         /* Responsive Design */
         @media (max-width: 768px) {
+            header nav {
+                position: relative;
+            }
+
             .nav-links {
                 display: none;
+                position: absolute;
+                top: calc(100% + 1px);
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                border-bottom: 1px solid rgba(207, 52, 118, 0.15);
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+                padding: 12px 20px 20px;
+                z-index: 1001;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links li {
+                list-style: none;
+                border-bottom: 1px solid rgba(207, 52, 118, 0.12);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 14px 4px;
+                font-size: 16px;
             }
 
             .mobile-menu {
@@ -339,10 +374,10 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="css/blog-redesign.css">
+    <link rel="stylesheet" href="/css/blog-redesign.css">
 </head>
 <body>
-    <header>
+        <header>
         <nav class="container">
             <a href="/" class="logo" style="text-decoration:none;">
                 <div class="logo-mark">M</div>
@@ -402,6 +437,14 @@
                 <li class="nav-tools">
                     <button type="button" class="nav-tools-trigger" aria-haspopup="true">Tools</button>
                     <ul class="nav-tools-menu">
+                        <li><a href="/tools">All Free Tools</a></li>
+                        <li><a href="/tools/period-calculator">Period Calculator</a></li>
+                        <li><a href="/tools/ovulation-calculator">Ovulation Calculator</a></li>
+                        <li><a href="/tools/safe-period-calculator">Safe Period Calculator</a></li>
+                        <li><a href="/tools/implantation-calculator">Implantation Calculator</a></li>
+                        <li><a href="/tools/pregnancy-due-date-calculator">Due Date Calculator</a></li>
+                        <li><a href="/tools/ivf-due-date-calculator">IVF Due Date Calculator</a></li>
+                        <li><a href="/tools/pregnancy-weeks-to-months-calculator">Weeks to Months</a></li>
                         <li><a href="/tools/kick-tracker">Kick Tracker</a></li>
                         <li><a href="/tools/contraction-timer">Contraction Timer</a></li>
                         <li><a href="/tools/pcos-quiz">PCOS Quiz</a></li>
@@ -521,7 +564,7 @@
         </div>
     </main>
 
-    <footer>
+        <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
@@ -554,6 +597,14 @@
 </div>
                 <div class="footer-section">
                     <h4>Free Tools</h4>
+                    <a href="/tools">All Free Tools</a>
+                    <a href="/tools/period-calculator">Period Calculator</a>
+                    <a href="/tools/ovulation-calculator">Ovulation Calculator</a>
+                    <a href="/tools/safe-period-calculator">Safe Period Calculator</a>
+                    <a href="/tools/implantation-calculator">Implantation Calculator</a>
+                    <a href="/tools/pregnancy-due-date-calculator">Due Date Calculator</a>
+                    <a href="/tools/ivf-due-date-calculator">IVF Due Date Calculator</a>
+                    <a href="/tools/pregnancy-weeks-to-months-calculator">Weeks to Months</a>
                     <a href="/tools/kick-tracker">Kick Tracker</a>
                     <a href="/tools/contraction-timer">Contraction Timer</a>
                     <a href="/tools/pcos-quiz">PCOS Quiz</a>
@@ -566,7 +617,6 @@
                 <div class="footer-section">
                     <h4>Legal</h4>
                     <a href="/privacy-policy">Privacy Policy</a>
-                    <a href="/privacy-policy-hindi">गोपनीयता नीति (हिंदी)</a>
                     <a href="/terms-of-service">Terms of Service</a>
                 </div>
             </div>
@@ -575,5 +625,18 @@
             </div>
         </div>
     </footer>
+    <script>
+        (function () {
+            var toggle = document.querySelector('.mobile-menu');
+            var nav = document.querySelector('.nav-links');
+            if (toggle && nav) {
+                toggle.addEventListener('click', function () {
+                    var open = nav.classList.toggle('open');
+                    toggle.classList.toggle('open', open);
+                    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
