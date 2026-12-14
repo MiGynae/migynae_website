@@ -716,21 +716,31 @@
 }
 
 /* --------------------------------------------------------------------------
-   Footer Blog Topics Column
+   Footer 6-Column Grid (Brand + Quick Links + Blog Topics + Free Tools + Download + Legal)
    -------------------------------------------------------------------------- */
 .footer-content {
-    grid-template-columns: 1.8fr 1fr 1fr 1fr 1.2fr !important;
+    grid-template-columns: 1.6fr 0.9fr 1.2fr 1.2fr 0.85fr 0.85fr !important;
+    gap: 32px !important;
 }
 
 @media (max-width: 1024px) {
     .footer-content {
-        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 36px !important;
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 32px !important;
+    }
+}
+
+@media (max-width: 540px) {
     .footer-content {
         grid-template-columns: 1fr !important;
+        gap: 32px !important;
     }
 }
 

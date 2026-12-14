@@ -2404,9 +2404,9 @@ def update_legacy_post(file_path, taxonomy, visible_categories):
     with open(file_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # Ensure blog-redesign.css is included
+    # Ensure blog-redesign.css is included (root-relative so trailing-slash index.html works)
     if "css/blog-redesign.css" not in content:
-        content = content.replace('</head>', '    <link rel="stylesheet" href="css/blog-redesign.css">\n</head>')
+        content = content.replace('</head>', '    <link rel="stylesheet" href="/css/blog-redesign.css">\n</head>')
 
     # Replace <header>...</header> with new header
     header_html = build_header_html("blog", taxonomy, visible_categories)
@@ -2429,15 +2429,15 @@ def update_standalone_page_nav(file_path, active_tab, taxonomy, visible_categori
     with open(file_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # Ensure blog-redesign.css is included
+    # Ensure blog-redesign.css is included (root-relative so trailing-slash index.html works)
     if "css/blog-redesign.css" not in content:
-        content = content.replace('</head>', '    <link rel="stylesheet" href="css/blog-redesign.css">\n</head>')
+        content = content.replace('</head>', '    <link rel="stylesheet" href="/css/blog-redesign.css">\n</head>')
 
     header_html = build_header_html(active_tab, taxonomy, visible_categories)
-    content = re.sub(r'<header>.*?</header>', header_html, content, flags=re.DOTALL)
+    content = re.sub(r'[ \t]*<header>.*?</header>', header_html, content, flags=re.DOTALL)
 
     footer_html = build_footer_html(visible_categories)
-    content = re.sub(r'<footer>.*?</footer>', footer_html, content, flags=re.DOTALL)
+    content = re.sub(r'[ \t]*<footer>.*?</footer>', footer_html, content, flags=re.DOTALL)
 
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(content)
@@ -3012,6 +3012,7 @@ def main():
         ("resources.html", "resources"),
         ("guides.html", "guides"),
         ("privacy-policy.html", ""),
+        ("privacy-policy-hindi.html", ""),
         ("terms-of-service.html", ""),
         ("tools.html", "tools"),
     ]
@@ -3020,6 +3021,8 @@ def main():
     import shutil
     if os.path.exists(os.path.join(WORKSPACE_DIR, "guides")):
         shutil.copyfile(os.path.join(WORKSPACE_DIR, "guides.html"), os.path.join(WORKSPACE_DIR, "guides", "index.html"))
+    if os.path.exists(os.path.join(WORKSPACE_DIR, "privacy-policy-hindi")):
+        shutil.copyfile(os.path.join(WORKSPACE_DIR, "privacy-policy-hindi.html"), os.path.join(WORKSPACE_DIR, "privacy-policy-hindi", "index.html"))
     # Mirror /tools hub to /tools/index.html
     if os.path.exists(os.path.join(WORKSPACE_DIR, "tools.html")):
         os.makedirs(os.path.join(WORKSPACE_DIR, "tools"), exist_ok=True)
