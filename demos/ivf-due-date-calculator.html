@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<title>IVF &amp; FET Due Date Preview | MiGynae App</title>
+<style>
+  :root{--mauve:#6f4b8e;--mauve-l:#9a6bbd;--mauvebg:#f3ecfa;--coral:#e4868e;--coral-d:#d4616f;--coralbg:#fdeef0;--ink:#2b2730;--muted:#8c8690;--line:#efe6f4;--cream:#faf6fc;
+    --serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Color Emoji',sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#e7d9ec;font-family:var(--sans);color:var(--ink);display:flex;justify-content:center;padding:24px 12px;-webkit-font-smoothing:antialiased;}
+  .phone{width:390px;max-width:100%;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(90,60,120,.22);position:relative;min-height:780px;}
+  .screen{display:none;} .screen.on{display:block;animation:fade .35s ease;}
+  .intro.on,.conv.on{display:flex;flex-direction:column;justify-content:center;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .logo-badge{width:56px;height:56px;border-radius:50%;background:#fff;padding:4px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 6px rgba(90,60,120,.18);}
+  .logo-badge img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+  .intro{background:linear-gradient(160deg,#6f4b8e,#9a6bbd 55%,#c479a9);color:#fff;padding:26px 22px 28px;text-align:center;min-height:780px;}
+  .pill{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin:0 auto 16px;}
+  .intro h1{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.2;margin-bottom:12px;}
+  .intro h1 em{font-style:normal;color:#ffd9ec;}
+  .intro p{font-size:13.5px;color:#f3e8fa;line-height:1.6;max-width:300px;margin:0 auto 22px;}
+  .btn{display:block;width:100%;border:none;cursor:pointer;font-family:var(--sans);font-size:15px;font-weight:700;padding:15px;border-radius:14px;background:#fff;color:var(--mauve);box-shadow:0 6px 18px rgba(0,0,0,.18);}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);box-shadow:none;margin-top:10px;font-size:13px;font-weight:600;padding:12px;text-decoration:none}
+  .intro .hint{font-size:11px;color:#eadcf4;margin-top:14px;}
+  .topbar{background:var(--mauve);color:#fff;padding:10px 16px;font-size:12px;display:flex;align-items:center;gap:8px;}
+  .topbar .b{margin-left:auto;background:rgba(255,255,255,.2);border:none;color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer;}
+  .preview{position:relative;background:#000;} .preview>img{width:100%;display:block;}
+  .hot{position:absolute;left:5%;width:90%;cursor:pointer;background:transparent;}
+  .hot .ring{position:absolute;inset:4px;border:3px solid var(--coral-d);border-radius:20px;animation:pulse 1.3s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,97,111,.5)}70%{box-shadow:0 0 0 14px rgba(212,97,111,0)}100%{box-shadow:0 0 0 0 rgba(212,97,111,0)}}
+  .ptr{position:absolute;left:50%;transform:translateX(-50%);background:var(--mauve);color:#fff;font-size:12px;font-weight:600;padding:8px 13px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:bob 1.1s infinite;z-index:2;}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+  /* INPUT */
+  .lmp{background:#fff;min-height:780px;padding:18px 18px 22px;}
+  .lmp .hd{background:var(--mauve);color:#fff;margin:-18px -18px 14px;padding:15px 18px;font-size:16px;font-weight:700;text-align:center;}
+  .stglbl{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mauve);margin-bottom:7px;}
+  .stages{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px;}
+  .stg{border:1.5px solid var(--line);background:var(--cream);border-radius:12px;padding:9px 8px;text-align:left;cursor:pointer;font-family:var(--sans);}
+  .stg b{display:block;font-size:12.5px;color:var(--ink);}
+  .stg span{display:block;font-size:10px;color:var(--muted);margin-top:1px;}
+  .stg.on{border-color:var(--mauve);background:var(--mauvebg);}
+  .stg.on b{color:var(--mauve);}
+  .field{border:1.5px solid #d9cce4;border-radius:12px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;background:#fff;}
+  .field.filled{border-color:var(--mauve);}
+  .field input[type="date"]{flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:var(--sans);font-size:14.5px;font-weight:600;color:var(--ink);cursor:pointer;}
+  .mrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 6px;}
+  .mrow .nav{width:32px;height:32px;border-radius:50%;border:none;background:var(--mauvebg);color:var(--mauve);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;}
+  .mrow .mn{font-size:14.5px;font-weight:600;min-width:136px;text-align:center;}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+  .dow{text-align:center;font-size:9.5px;color:#aaa;font-weight:600;padding:4px 0;}
+  .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .cell .num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:1.5px solid #f2eef6;}
+  .cell.mut{visibility:hidden;pointer-events:none;}
+  .cell.today .num{border:2px solid var(--coral-d);color:var(--coral-d);font-weight:700;}
+  .cell.sel .num{background:var(--mauve);color:#fff;border-color:var(--mauve);font-weight:700;}
+  .ditip{text-align:center;font-size:11.5px;color:var(--mauve);background:var(--mauvebg);margin-top:12px;padding:10px;border-radius:12px;font-weight:600;}
+  .result{display:none;margin-top:12px;} .result.on{display:block;animation:fade .3s;}
+  .resbox{background:var(--mauvebg);border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:11px;margin-bottom:8px;}
+  .resbox .ic{font-size:22px;}
+  .resbox .l{font-size:11px;color:var(--muted);} .resbox .v{font-size:19px;font-weight:700;color:var(--mauve);}
+  .tri{background:var(--coralbg);border-radius:11px;padding:10px 12px;font-size:13.5px;color:var(--coral-d);font-weight:600;text-align:center;margin-bottom:5px;}
+  .along{text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:12px;}
+  .okbtn{background:var(--mauve);color:#fff;text-align:center;font-size:15px;font-weight:700;padding:14px;border-radius:30px;cursor:pointer;}
+  .mini-disc{font-size:10px;color:#a89fb0;text-align:center;margin-top:10px;line-height:1.45;}
+  /* PREVIEW + LOCKED DETAILS (OPTION A) */
+  .wd{background:#fff;min-height:780px;padding:16px 18px 22px;}
+  .wd-head{display:flex;align-items:center;gap:10px;padding:4px 0 12px;}
+  .wd-head .bk{color:var(--mauve);font-size:22px;cursor:pointer;line-height:1;} .wd-head .ttl{font-size:18px;font-weight:700;color:#423650;}
+  .hero{background:linear-gradient(135deg,#f5eefb,#fdeef3);border-radius:18px;padding:16px;margin-bottom:14px;text-align:center;border:1px solid #eadcf5;}
+  .hero .hk{font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--mauve);font-weight:700;}
+  .hero .hv{font-family:var(--serif);font-size:28px;color:var(--ink);margin:4px 0 6px;font-weight:600;}
+  .hero .hs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;}
+  .hero .chip{background:#fff;border-radius:10px;padding:4px 10px;font-size:11px;color:#5d516c;font-weight:600;border:1px solid #ece1f4;}
+  .lksec{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 2px 8px;}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .wc{border-radius:16px;padding:14px 12px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;border:1px solid rgba(111,75,142,.08);}
+  .wc.b1{background:#f4eef9;} .wc.b2{background:#e7f4f3;} .wc.b3{background:#fdeef2;} .wc.b4{background:#f7f1e5;}
+  .wc .emo{font-size:24px;} .wc .lbl{font-size:13.5px;font-weight:700;color:#2f2936;}
+  .wc .sub{font-size:10.5px;color:#746c7d;margin-top:2px;line-height:1.3;}
+  .wc .lk{position:absolute;top:10px;right:10px;font-size:13px;opacity:.65;}
+  .wd-cta{margin-top:14px;background:linear-gradient(135deg,#6f4b8e,#c479a9);color:#fff;border-radius:14px;padding:15px;text-align:center;cursor:pointer;box-shadow:0 6px 16px rgba(111,75,142,.26);}
+  .wd-cta .t1{font-size:14px;font-weight:700;} .wd-cta .t2{font-size:11.5px;opacity:.92;margin-top:2px;}
+  .wd-replay{display:block;margin:12px auto 0;background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;}
+  .wd-disc{font-size:10px;color:#a89fb0;text-align:center;margin-top:10px;line-height:1.5;}
+  /* LOCK POPUP + CONVERT */
+  .ov2{position:absolute;inset:0;background:rgba(40,30,50,.58);display:none;align-items:center;justify-content:center;padding:24px;z-index:12;}
+  .ov2.on{display:flex;animation:fade .3s;}
+  .pop{background:#fff;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);}
+  .pop .ck{width:58px;height:58px;border-radius:50%;background:var(--mauvebg);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 14px;}
+  .pop h3{font-size:18.5px;font-weight:700;color:#333;margin-bottom:10px;}
+  .pop p{font-size:12.5px;color:#666;line-height:1.6;margin-bottom:10px;}
+  .pop .cont{margin-top:6px;background:var(--mauve);color:#fff;border:none;cursor:pointer;font-size:14.5px;font-weight:600;padding:14px;border-radius:30px;width:100%;}
+  .pop .cls{margin-top:10px;background:none;border:none;color:#999;font-size:12px;cursor:pointer;}
+  .conv{background:linear-gradient(170deg,#fff,#f3ecfa);min-height:780px;padding:28px 22px 26px;text-align:center;}
+  .conv .tada{font-size:34px;} .conv h2{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--mauve);margin:8px 0 8px;line-height:1.25;}
+  .conv p{font-size:13px;color:var(--muted);line-height:1.6;max-width:300px;margin:0 auto 16px;}
+  .rate{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 auto 18px;max-width:320px;}
+  .rate .it{flex:1;padding:0 4px;} .rate .n{font-size:17px;font-weight:700;color:var(--mauve);} .rate .s{font-size:9.5px;color:var(--muted);} .rate .dv{width:1px;align-self:stretch;background:var(--line);}
+  .stores{display:flex;gap:10px;}
+  .store{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;background:var(--mauve);color:#fff;text-decoration:none;padding:13px 10px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(111,75,142,.3);}
+  .store small{display:block;font-size:8.5px;font-weight:500;opacity:.85;} .store .ico{font-size:16px;}
+  .store.alt{background:#fff;color:var(--mauve);border:1.5px solid var(--mauve);box-shadow:none;}
+  .conv .replay{margin-top:14px;background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;}
+  .conv .disc{font-size:10px;color:var(--muted);line-height:1.6;margin-top:16px;}
+  .foot{text-align:center;font-size:10px;color:#b3a7c3;padding:12px 0 2px;}
+</style></head>
+<body>
+<div class="phone">
+  <!-- 0 INTRO -->
+  <section class="screen on intro" id="s0"><div>
+    <div class="logo-badge"><img src="/images/demo/migynae-logo.webp" alt="MiGynae App logo" width="48" height="48"></div>
+    <div class="pill">IVF &amp; FET Preview</div>
+    <h1>When will you <em>meet your IVF baby?</em></h1>
+    <p>Try a quick preview of the MiGynae IVF Due Date Calculator — pick your embryo stage and transfer date.</p>
+    <button class="btn" onclick="go('s1')">▶  Try the preview</button>
+    <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener">Download the MiGynae App</a>
+    <div class="hint">Limited preview · Full IVF schedule inside the app</div>
+  </div></section>
+
+  <!-- 1 JOURNEY -->
+  <section class="screen" id="s1">
+    <div class="topbar"><span>MiGynae</span><span style="opacity:.8">· preview</span><button class="b" onclick="go('s0')">✕ exit</button></div>
+    <div class="preview"><img src="/images/demo/app-journey-preview.jpg" alt="Where are you in your journey" width="440" height="956">
+      <div class="ptr" style="top:30%">Tap “I'm pregnant”</div>
+      <div class="hot" style="top:33%;height:14%" onclick="go('s2')"><div class="ring"></div></div>
+    </div>
+  </section>
+
+  <!-- 2 IVF TRANSFER INPUT -->
+  <section class="screen lmp" id="s2">
+    <div class="hd">IVF &amp; FET Details</div>
+    <div class="stglbl">1. Choose embryo stage or retrieval</div>
+    <div class="stages" id="stages">
+      <button type="button" class="stg on" data-t="day5"><b>Day-5 Blastocyst</b><span>Fresh or FET</span></button>
+      <button type="button" class="stg" data-t="day6"><b>Day-6 Blastocyst</b><span>Frozen FET</span></button>
+      <button type="button" class="stg" data-t="day3"><b>Day-3 Embryo</b><span>Cleavage stage</span></button>
+      <button type="button" class="stg" data-t="ret"><b>Egg Retrieval / IUI</b><span>Conception day</span></button>
+    </div>
+    <div class="stglbl" id="dlbl">2. Select your transfer date</div>
+    <div class="field" id="field">
+      <input type="date" id="txInput" aria-label="Select IVF transfer or retrieval date">
+    </div>
+    <div class="mrow">
+      <button type="button" class="nav" id="prevM" aria-label="Previous month">‹</button>
+      <div class="mn" id="monthLabel"></div>
+      <button type="button" class="nav" id="nextM" aria-label="Next month">›</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="ditip" id="ditip">👆 Tap any date above or enter any transfer date</div>
+    <div class="result" id="result">
+      <div class="resbox"><span class="ic">🗓️</span><div><div class="l">Estimated IVF due date (40w)</div><div class="v" id="due">--</div></div></div>
+      <div class="tri" id="tri">🎉 1st Trimester</div>
+      <div class="along" id="along">--</div>
+      <div class="okbtn" onclick="go('s3')">See my IVF milestones  →</div>
+      <div class="mini-disc">ACOG/ASRM clinical IVF dating formula. Full milestone dates &amp; Adjusted LMP are unlocked in the MiGynae App.</div>
+    </div>
+  </section>
+
+  <!-- 3 TEASER + LOCKED IVF MILESTONES (OPTION A) -->
+  <section class="screen wd" id="s3">
+    <div class="wd-head"><span class="bk" onclick="go('s2')">‹</span><span class="ttl">Your IVF Pregnancy Plan</span></div>
+    <div class="hero">
+      <div class="hk">Estimated IVF Due Date</div>
+      <div class="hv" id="hDue">--</div>
+      <div class="hs"><span class="chip" id="hStage">Day-5 Blastocyst</span><span class="chip" id="hWeek">--</span></div>
+    </div>
+    <div class="lksec">Included in the MiGynae App</div>
+    <div class="cards">
+      <div class="wc b1" onclick="lock('Adjusted LMP for Indian USG &amp; lab forms')"><span class="lk">🔒</span><div class="emo">📋</div><div><div class="lbl">Adjusted LMP</div><div class="sub">Exact date for scan &amp; Double Marker forms</div></div></div>
+      <div class="wc b2" onclick="lock('Beta-hCG blood test &amp; 48-hr repeat window')"><span class="lk">🔒</span><div class="emo">🧪</div><div><div class="lbl">Beta-hCG Dates</div><div class="sub">First blood test &amp; doubling check</div></div></div>
+      <div class="wc b3" onclick="lock('India IVF &amp; prenatal ultrasound schedule')"><span class="lk">🔒</span><div class="emo">🩺</div><div><div class="lbl">India Scan Schedule</div><div class="sub">Heartbeat, NT, TIFFA &amp; Growth dates</div></div></div>
+      <div class="wc b4" onclick="lock('Progesterone support &amp; weekly alerts')"><span class="lk">🔒</span><div class="emo">🔔</div><div><div class="lbl">Luteal &amp; Alerts</div><div class="sub">Scan reminders &amp; OB-GYN tips</div></div></div>
+    </div>
+    <div class="wd-cta" onclick="lock('Your complete IVF pregnancy timeline')"><div class="t1">📲 Unlock your full IVF timeline</div><div class="t2">Adjusted LMP, Beta-hCG dates, India scan schedule &amp; reminders</div></div>
+    <button class="wd-replay" onclick="go('s2')">↻ Change transfer date</button>
+    <div class="wd-disc">Preview estimate only · Always follow your fertility specialist&#39;s exact beta-hCG and medication dates.</div>
+  </section>
+
+  <!-- 4 CONVERT -->
+  <section class="screen conv" id="s4"><div>
+    <div class="tada">🎉</div>
+    <h2>Your full IVF plan is waiting in the app</h2>
+    <p>Open the MiGynae App to unlock your Adjusted LMP, Beta-hCG dates, complete Indian scan schedule, nutrition charts, and OB-GYN Q&amp;A.</p>
+    <div class="rate"><div class="it"><div class="n">4.6★</div><div class="s">735 reviews</div></div><div class="dv"></div><div class="it"><div class="n">10K+</div><div class="s">downloads</div></div><div class="dv"></div><div class="it"><div class="n">iOS &amp;</div><div class="s">Android App</div></div></div>
+    <div class="stores">
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener"><span class="ico">▶</span><span><small>GET IT ON</small>Play Store</span></a>
+      <a class="store alt" href="https://apps.apple.com/in/app/migynae/id6748379521" target="_blank" rel="noopener"><span class="ico"></span><span><small>DOWNLOAD ON</small>App Store</span></a>
+    </div>
+    <button class="replay" onclick="reset()">↻ Try the preview again</button>
+    <div class="disc">Educational IVF dating preview aligned with ACOG/ASRM standards. Your fertility specialist&#39;s advice is the reliable source.</div>
+  </div><div class="foot" id="foot">© 2026 MiGynae · migynaeapp.com</div></section>
+
+  <!-- LOCK POPUP -->
+  <div class="ov2" id="lk"><div class="pop">
+    <div class="ck">🔒</div>
+    <h3 id="lkh">Unlock your full IVF plan</h3>
+    <p>You&#39;ve seen your estimated IVF due date. <b>Your Adjusted LMP, exact Beta-hCG dates, 10-step India ultrasound schedule, and weekly scan reminders</b> are available inside the MiGynae App.</p>
+    <button class="cont" onclick="go('s4')">Unlock in the MiGynae App  →</button>
+    <button class="cls" onclick="closeLock()">Back to preview</button>
+  </div></div>
+</div>
+<script>
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var FULL_MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var CFG={
+  day5:{lmp:19,edd:261,name:'Day-5 Blastocyst',lbl:'2. Select your Day-5 transfer date'},
+  day6:{lmp:19,edd:261,name:'Day-6 Blastocyst (FET)',lbl:'2. Select your Day-6 transfer date'},
+  day3:{lmp:17,edd:263,name:'Day-3 Embryo',lbl:'2. Select your Day-3 transfer date'},
+  ret:{lmp:14,edd:266,name:'Egg Retrieval / IUI',lbl:'2. Select your retrieval / IUI date'}
+};
+function getToday(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+function addDays(dt,n){return new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n);}
+function diffDays(a,b){return Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/86400000);}
+function pad2(n){return n<10?'0'+n:''+n;}
+function dateKey(y,m,d){return y+'-'+pad2(m+1)+'-'+pad2(d);}
+function keyFromDate(dt){return dateKey(dt.getFullYear(),dt.getMonth(),dt.getDate());}
+function parseIso(val){
+  if(!val)return null;
+  var p=val.split('-'); if(p.length!==3)return null;
+  var y=parseInt(p[0],10),m=parseInt(p[1],10)-1,d=parseInt(p[2],10);
+  if(isNaN(y)||isNaN(m)||isNaN(d))return null;
+  var dt=new Date(y,m,d);
+  return(dt.getFullYear()===y&&dt.getMonth()===m&&dt.getDate()===d)?dt:null;
+}
+function fdate(dt){return MON[dt.getMonth()]+' '+dt.getDate()+', '+dt.getFullYear();}
+
+var initToday=getToday();
+var viewYear=initToday.getFullYear(), viewMonth=initToday.getMonth();
+var stage='day5', selectedDate=null, selectedKey=null;
+var txInput=document.getElementById('txInput');
+document.getElementById('foot').textContent='© '+initToday.getFullYear()+' MiGynae · migynaeapp.com';
+
+document.querySelectorAll('.stg').forEach(function(b){
+  b.onclick=function(){
+    stage=b.dataset.t;
+    document.querySelectorAll('.stg').forEach(function(x){x.classList.toggle('on',x===b);});
+    document.getElementById('dlbl').textContent=CFG[stage].lbl;
+    if(selectedDate)pickDate(selectedDate);
+  };
+});
+function shiftMonth(delta){
+  viewMonth+=delta;
+  if(viewMonth<0){viewMonth=11;viewYear--;}
+  else if(viewMonth>11){viewMonth=0;viewYear++;}
+  buildGrid();
+}
+document.getElementById('prevM').onclick=function(){shiftMonth(-1);};
+document.getElementById('nextM').onclick=function(){shiftMonth(1);};
+txInput.addEventListener('change',function(){var dt=parseIso(txInput.value); if(dt)pickDate(dt);});
+
+function buildGrid(){
+  var todayKey=keyFromDate(getToday());
+  document.getElementById('monthLabel').textContent=FULL_MON[viewMonth]+' '+viewYear;
+  var g=document.getElementById('grid'); g.innerHTML='';
+  ['SUN','MON','TUE','WED','THU','FRI','SAT'].forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;g.appendChild(e);});
+  var first=new Date(viewYear,viewMonth,1).getDay();
+  var dim=new Date(viewYear,viewMonth+1,0).getDate();
+  for(var i=0;i<first;i++){var b=document.createElement('div');b.className='cell mut';b.innerHTML='<div class="num"></div>';g.appendChild(b);}
+  for(var d=1;d<=dim;d++){
+    var c=document.createElement('div'); c.className='cell';
+    var k=dateKey(viewYear,viewMonth,d);
+    if(k===todayKey)c.classList.add('today');
+    if(k===selectedKey)c.classList.add('sel');
+    c.innerHTML='<div class="num">'+d+'</div>';
+    (function(yr,mo,day){c.onclick=function(){pickDate(new Date(yr,mo,day));};})(viewYear,viewMonth,d);
+    g.appendChild(c);
+  }
+}
+function pickDate(dt){
+  selectedDate=dt; viewYear=dt.getFullYear(); viewMonth=dt.getMonth();
+  selectedKey=keyFromDate(dt); txInput.value=selectedKey;
+  document.getElementById('field').classList.add('filled');
+  buildGrid();
+  var c=CFG[stage];
+  var adjLmp=addDays(dt,-c.lmp);
+  var due=addDays(dt,c.edd);
+  var gd=diffDays(getToday(),adjLmp);
+  document.getElementById('due').textContent=fdate(due);
+  document.getElementById('hDue').textContent=fdate(due);
+  document.getElementById('hStage').textContent=c.name;
+  var wkChip='';
+  if(gd<0){
+    document.getElementById('tri').textContent='🗓️ Upcoming IVF Cycle';
+    document.getElementById('along').textContent='Transfer date: '+fdate(dt);
+    wkChip='Upcoming Cycle';
+  } else if(gd>294){
+    document.getElementById('tri').textContent='👶 Past Estimated Due Date';
+    document.getElementById('along').textContent='40-week IVF due date was '+fdate(due);
+    wkChip='40+ Weeks';
+  } else {
+    var w=Math.floor(gd/7), dd=gd%7;
+    var tri=w<14?'1st':(w<28?'2nd':'3rd');
+    document.getElementById('tri').textContent='🎉 You are in: '+tri+' Trimester';
+    document.getElementById('along').textContent="You're "+w+' weeks, '+dd+' days along ('+c.name+')';
+    wkChip=w+'w '+dd+'d · '+tri+' Tri';
+  }
+  document.getElementById('hWeek').textContent=wkChip;
+  document.getElementById('ditip').style.display='none';
+  document.getElementById('result').classList.add('on');
+}
+function lock(title){
+  document.getElementById('lkh').innerHTML=title||'Unlock your full IVF plan';
+  document.getElementById('lk').classList.add('on');
+}
+function closeLock(){document.getElementById('lk').classList.remove('on');}
+function go(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});
+  closeLock();
+  document.getElementById(id).classList.add('on');
+}
+function reset(){
+  selectedDate=null; selectedKey=null; txInput.value='';
+  var t=getToday(); viewYear=t.getFullYear(); viewMonth=t.getMonth();
+  document.getElementById('field').classList.remove('filled');
+  document.getElementById('result').classList.remove('on');
+  document.getElementById('ditip').style.display='block';
+  buildGrid(); go('s0');
+}
+buildGrid();
+</script>
+</body></html>
