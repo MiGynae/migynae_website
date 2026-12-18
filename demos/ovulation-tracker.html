@@ -79,7 +79,9 @@
   .store small{display:block;font-size:8.5px;font-weight:500;opacity:.85;} .store .ico{font-size:16px;}
   .store.alt{background:#fff;color:var(--coral-d);border:1.5px solid var(--coral-d);box-shadow:none;}
   .replay{margin-top:14px;background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;}
-  .disc{font-size:10px;color:var(--muted);line-height:1.6;margin-top:14px;}
+  .ov-disc-box{margin:12px 0 0;background:#fff8f0;border:1px solid #f0dfc4;border-radius:12px;padding:9px 12px;font-size:11px;color:#7a5a2b;line-height:1.45;text-align:left;}
+.ov-disc-box b{color:#5a3e14;}
+.disc{font-size:10px;color:var(--muted);line-height:1.6;margin-top:14px;}
   .foot{text-align:center;font-size:10px;color:#c3a7bb;padding:12px 0 2px;}
 </style></head>
 <body>
@@ -119,7 +121,8 @@
       <button type="button" class="nav" id="nextM" aria-label="Next month">›</button>
     </div>
     <div class="grid" id="grid"></div>
-    <div class="ditip" id="ditip">👆 Tap any day above or pick any date to see your ovulation date</div>
+    <div class="ditip" id="ditip">👆 Tap any day above or pick any date to see your rough ovulation estimate</div>
+    <div class="ov-disc-box">📊 Predictions here are a <b>rough estimate</b> (based on an average 28-day cycle). For more accurate predictions, use the MiGynae App and log at least 3 cycles.</div>
   </section>
   <!-- 3 RESULT -->
   <section class="screen res" id="s3">
@@ -132,13 +135,13 @@
         <div class="fact"><div class="ft">Next period</div><div class="fv" id="np">~ Dec 18</div><div class="fy" id="npy">2026</div></div>
       </div>
       <div class="reassure">Your <em>best chance</em> is here. 💛</div>
-      <div class="applock">📲 This is a quick estimate. <b>Track your real cycle in the MiGynae App</b> for daily fertility insights, pregnancy probability and reminders on your most fertile days - and far better predictions after a few cycles.</div>
+      <div class="applock">📲 This is only a <b>rough estimate</b>. For more accurate ovulation &amp; fertile window predictions, <b>use the MiGynae App and log at least 3 cycles</b> for daily fertility insights and personalized reminders.</div>
       <div class="stores">
         <a class="store" href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener"><span class="ico">▶</span><span><small>GET IT ON</small>Play Store</span></a>
         <a class="store alt" href="https://apps.apple.com/in/app/migynae/id6748379521" target="_blank" rel="noopener"><span class="ico"></span><span><small>DOWNLOAD ON</small>App Store</span></a>
       </div>
       <button class="replay" onclick="reset()">↻ Try another date</button>
-      <div class="disc">Estimates only, based on a 28-day cycle. Cycles vary - not reliable for contraception. For guidance, see your doctor.</div>
+      <div class="disc">Rough estimate only (assumes a 28-day cycle). Cycles vary — for more accurate predictions, use the MiGynae app and log at least 3 cycles. Not reliable for contraception; consult your doctor for medical guidance.</div>
     </div>
     <div class="foot" id="foot">© 2026 MiGynae · migynaeapp.com</div>
   </section>
