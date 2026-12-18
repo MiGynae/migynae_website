@@ -49,184 +49,179 @@
     <meta name="twitter:image" content="https://migynaeapp.com/images/free-period-tracker-app-migynae.webp">
 
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "@id": "https://migynaeapp.com/tools/implantation-calculator#app",
+      "name": "MiGynae Implantation Calculator Preview",
+      "url": "https://migynaeapp.com/tools/implantation-calculator",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Interactive preview of MiGynae's implantation calculator showing your peak 8 to 10 DPO implantation window from your last period or ovulation date, with full 0 to 16 DPO timelines, best pregnancy test dates, and symptom logging inside the MiGynae app.",
+      "featureList": [
+        "Interactive preview by Last Menstrual Period (LMP) or known ovulation date",
+        "Dynamic calendar supporting any month or year",
+        "Instant peak implantation window (8–10 DPO) preview",
+        "Full 0–16 DPO milestone timeline, best UPT dates, and reminders in the MiGynae app"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://migynaeapp.com/#organization",
+        "name": "MiGynae",
+        "url": "https://migynaeapp.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://migynaeapp.com/images/logo.webp"
+        }
+      }
+    },
+    {
+      "@type": "MedicalWebPage",
+      "@id": "https://migynaeapp.com/tools/implantation-calculator#webpage",
+      "url": "https://migynaeapp.com/tools/implantation-calculator",
+      "headline": "Free Implantation Calculator & Day-by-Day DPO Timeline",
+      "description": "Estimate when embryo implantation occurs after ovulation, distinguish implantation bleeding from a period, and learn the best DPO to take a urine pregnancy test.",
+      "inLanguage": "en-IN",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-17",
+      "lastReviewed": "2026-12-17",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://migynaeapp.com/#website",
+        "name": "MiGynae",
+        "url": "https://migynaeapp.com/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "MiGynae",
+        "url": "https://migynaeapp.com/"
+      },
+      "medicalAudience": {
+        "@type": "PeopleAudience",
+        "audienceType": "Women trying to conceive during the two-week wait"
+      },
+      "about": {
+        "@type": "MedicalCondition",
+        "name": "Embryo Implantation and Early Pregnancy"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://migynaeapp.com/tools/implantation-calculator#howto",
+      "name": "How to Calculate Your Implantation Date",
+      "description": "Estimate your implantation window and best pregnancy test date from your last period or ovulation date.",
+      "step": [
         {
-          "@type": "WebApplication",
-          "@id": "https://migynaeapp.com/tools/implantation-calculator#app",
-          "name": "MiGynae Implantation Calculator Preview",
-          "url": "https://migynaeapp.com/tools/implantation-calculator",
-          "applicationCategory": "HealthApplication",
-          "operatingSystem": "All",
-          "browserRequirements": "Requires JavaScript",
-          "description": "Interactive preview of MiGynae's implantation calculator showing your peak 8 to 10 DPO implantation window from your last period or ovulation date, with full 0 to 16 DPO timelines, best pregnancy test dates, and symptom logging inside the MiGynae app.",
-          "featureList": [
-            "Interactive preview by Last Menstrual Period (LMP) or known ovulation date",
-            "Dynamic calendar supporting any month or year",
-            "Instant peak implantation window (8–10 DPO) preview",
-            "Full 0–16 DPO milestone timeline, best UPT dates, and reminders in the MiGynae app"
-          ],
-          "publisher": {
-            "@type": "Organization",
-            "@id": "https://migynaeapp.com/#organization",
-            "name": "MiGynae",
-            "url": "https://migynaeapp.com/",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://migynaeapp.com/images/logo.webp"
-            }
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Choose your input method",
+          "text": "Select By Last Period (LMP) if you know when your last period started, or By Ovulation Date if you tracked ovulation with an LH test kit or scan."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Enter your date and average cycle length",
+          "text": "Pick your date and adjust your cycle length (21 to 45 days) if using LMP mode."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Review your 6–12 DPO implantation window and UPT test dates",
+          "text": "Check your peak implantation days (8–10 DPO), day-by-day biological timeline, and the most reliable date to take a home pregnancy test."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://migynaeapp.com/tools/implantation-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://migynaeapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free Tools",
+          "item": "https://migynaeapp.com/tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Implantation Calculator",
+          "item": "https://migynaeapp.com/tools/implantation-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://migynaeapp.com/tools/implantation-calculator#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many days after ovulation does implantation happen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Implantation typically occurs between 6 and 12 days past ovulation (6–12 DPO). Landmark clinical research published in the New England Journal of Medicine found that over 80% of successful implantations occur specifically on Days 8, 9, and 10 after ovulation."
           }
         },
         {
-          "@type": "MedicalWebPage",
-          "@id": "https://migynaeapp.com/tools/implantation-calculator#webpage",
-          "url": "https://migynaeapp.com/tools/implantation-calculator",
-          "headline": "Free Implantation Calculator & Day-by-Day DPO Timeline",
-          "description": "Estimate when embryo implantation occurs after ovulation, distinguish implantation bleeding from a period, and learn the best DPO to take a urine pregnancy test.",
-          "inLanguage": "en-IN",
-          "datePublished": "2026-12-11",
-          "dateModified": "2026-12-17",
-          "lastReviewed": "2026-12-17",
-          "isPartOf": {
-            "@type": "WebSite",
-            "@id": "https://migynaeapp.com/#website",
-            "name": "MiGynae",
-            "url": "https://migynaeapp.com/"
-          },
-          "author": {
-            "@type": "Physician",
-            "name": "Dr. Shuchita Batra",
-            "medicalSpecialty": "https://schema.org/Gynecologic"
-          },
-          "reviewedBy": {
-            "@type": "Physician",
-            "name": "Dr. Shuchita Batra, MBBS, MD (OB-GYN)",
-            "medicalSpecialty": "https://schema.org/Gynecologic"
-          },
-          "medicalAudience": {
-            "@type": "PeopleAudience",
-            "audienceType": "Women trying to conceive during the two-week wait"
-          },
-          "about": {
-            "@type": "MedicalCondition",
-            "name": "Embryo Implantation and Early Pregnancy"
+          "@type": "Question",
+          "name": "How many days after implantation will a pregnancy test show positive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Once the blastocyst implants into the uterine lining, your body starts producing beta-hCG, which doubles roughly every 48 hours. It usually takes 2 to 4 days after implantation for hCG to reach detectable levels (20–25 mIU/mL) in morning urine—making 12 DPO the earliest possible test day and 14–15 DPO (the day of a missed period) the most accurate."
           }
         },
         {
-          "@type": "HowTo",
-          "@id": "https://migynaeapp.com/tools/implantation-calculator#howto",
-          "name": "How to Calculate Your Implantation Date",
-          "description": "Estimate your implantation window and best pregnancy test date from your last period or ovulation date.",
-          "step": [
-            {
-              "@type": "HowToStep",
-              "position": 1,
-              "name": "Choose your input method",
-              "text": "Select By Last Period (LMP) if you know when your last period started, or By Ovulation Date if you tracked ovulation with an LH test kit or scan."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 2,
-              "name": "Enter your date and average cycle length",
-              "text": "Pick your date and adjust your cycle length (21 to 45 days) if using LMP mode."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 3,
-              "name": "Review your 6–12 DPO implantation window and UPT test dates",
-              "text": "Check your peak implantation days (8–10 DPO), day-by-day biological timeline, and the most reliable date to take a home pregnancy test."
-            }
-          ]
+          "@type": "Question",
+          "name": "Does everyone experience implantation bleeding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Only around 15% to 25% of pregnant women notice light pink or brownish implantation spotting. Having zero spotting during the two-week wait is completely normal and does not reduce your chances of a healthy pregnancy."
+          }
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://migynaeapp.com/tools/implantation-calculator#breadcrumb",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://migynaeapp.com/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Free Tools",
-              "item": "https://migynaeapp.com/tools"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "Implantation Calculator",
-              "item": "https://migynaeapp.com/tools/implantation-calculator"
-            }
-          ]
+          "@type": "Question",
+          "name": "How can I tell implantation bleeding apart from my period?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Implantation spotting is typically light pink, rust, or brown, never fills a pad, contains no blood clots, and lasts only a few hours up to 2 days around 6–12 DPO. Menstrual bleeding usually starts light and quickly turns bright or dark red, increases in volume, lasts 3 to 7 days, and may contain small clots."
+          }
         },
         {
-          "@type": "FAQPage",
-          "@id": "https://migynaeapp.com/tools/implantation-calculator#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "How many days after ovulation does implantation happen?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Implantation typically occurs between 6 and 12 days past ovulation (6–12 DPO). Landmark clinical research published in the New England Journal of Medicine found that over 80% of successful implantations occur specifically on Days 8, 9, and 10 after ovulation."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How many days after implantation will a pregnancy test show positive?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Once the blastocyst implants into the uterine lining, your body starts producing beta-hCG, which doubles roughly every 48 hours. It usually takes 2 to 4 days after implantation for hCG to reach detectable levels (20–25 mIU/mL) in morning urine—making 12 DPO the earliest possible test day and 14–15 DPO (the day of a missed period) the most accurate."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Does everyone experience implantation bleeding?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. Only around 15% to 25% of pregnant women notice light pink or brownish implantation spotting. Having zero spotting during the two-week wait is completely normal and does not reduce your chances of a healthy pregnancy."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How can I tell implantation bleeding apart from my period?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Implantation spotting is typically light pink, rust, or brown, never fills a pad, contains no blood clots, and lasts only a few hours up to 2 days around 6–12 DPO. Menstrual bleeding usually starts light and quickly turns bright or dark red, increases in volume, lasts 3 to 7 days, and may contain small clots."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Can implantation happen at 12 DPO or later?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, implantation can happen at 11 or 12 DPO—or it may look later if you actually ovulated 2 to 3 days later than expected. If your test is negative at 12 DPO but your period still has not arrived, wait 48 hours and retest with first-morning urine."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "When does implantation happen after an IVF embryo transfer?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "After a Day-5 blastocyst transfer (Fresh or FET), implantation usually begins within 1 to 3 days of transfer. After a Day-3 embryo transfer, implantation typically occurs 3 to 5 days post-transfer. Use MiGynae's dedicated IVF & FET Due Date Calculator for transfer-specific beta-hCG and scan dates."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "When should spotting during the two-week wait prompt a doctor visit?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Contact an OB-GYN promptly if you have a positive pregnancy test accompanied by heavy bright-red bleeding soaking a pad, severe one-sided pelvic or shoulder-tip pain, dizziness, fainting, or fever—as these require urgent evaluation to rule out an ectopic pregnancy or early complication."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "Can implantation happen at 12 DPO or later?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, implantation can happen at 11 or 12 DPO—or it may look later if you actually ovulated 2 to 3 days later than expected. If your test is negative at 12 DPO but your period still has not arrived, wait 48 hours and retest with first-morning urine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does implantation happen after an IVF embryo transfer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After a Day-5 blastocyst transfer (Fresh or FET), implantation usually begins within 1 to 3 days of transfer. After a Day-3 embryo transfer, implantation typically occurs 3 to 5 days post-transfer. Use MiGynae's dedicated IVF & FET Due Date Calculator for transfer-specific beta-hCG and scan dates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should spotting during the two-week wait prompt a doctor visit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Contact an OB-GYN promptly if you have a positive pregnancy test accompanied by heavy bright-red bleeding soaking a pad, severe one-sided pelvic or shoulder-tip pain, dizziness, fainting, or fever—as these require urgent evaluation to rule out an ectopic pregnancy or early complication."
+          }
         }
       ]
     }
+  ]
+}
     </script>
 
     <link rel="stylesheet" href="/css/index.min.css">
@@ -630,8 +625,8 @@
                     Preview your peak 8–10 DPO implantation window below using your last period or ovulation date, and unlock your full day-by-day 0–16 DPO timeline, best pregnancy test day, and symptom log inside the MiGynae app.
                 </p>
                 <div class="im-reviewer-bar">
-                    <i class="fas fa-user-md"></i>
-                    <span>Medically reviewed by <strong>Dr. Shuchita Batra, MBBS, MD (OB-GYN)</strong> &middot; Updated 17 Dec 2026</span>
+                    <i class="fas fa-info-circle"></i>
+                    <span>Rough estimate only — cycles vary. Confirm pregnancy with a UPT or doctor&#39;s beta-hCG test.</span>
                 </div>
             </div>
         </div>
