@@ -35,184 +35,179 @@
     <meta name="twitter:image" content="https://migynaeapp.com/images/free-period-tracker-app-migynae.webp">
 
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "@id": "https://migynaeapp.com/tools/ivf-due-date-calculator#app",
+      "name": "MiGynae IVF & FET Due Date Calculator Preview",
+      "url": "https://migynaeapp.com/tools/ivf-due-date-calculator",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Interactive preview of MiGynae's IVF and Frozen Embryo Transfer (FET) due date calculator supporting Day-5 blastocyst, Day-6 blastocyst, Day-3 embryo transfer, and egg retrieval/IUI dates, with full Adjusted LMP, beta-hCG dates, and India ultrasound timelines unlocked inside the MiGynae app.",
+      "featureList": [
+        "Interactive Day-5 and Day-6 Blastocyst Transfer (Fresh or FET) due date preview",
+        "Interactive Day-3 Cleavage Embryo Transfer and Egg Retrieval / IUI preview",
+        "Dynamic calendar supporting any transfer date",
+        "Full Adjusted LMP, beta-hCG blood test dates, and India scan schedule inside the MiGynae app"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://migynaeapp.com/#organization",
+        "name": "MiGynae",
+        "url": "https://migynaeapp.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://migynaeapp.com/images/logo.webp"
+        }
+      }
+    },
+    {
+      "@type": "MedicalWebPage",
+      "@id": "https://migynaeapp.com/tools/ivf-due-date-calculator#webpage",
+      "url": "https://migynaeapp.com/tools/ivf-due-date-calculator",
+      "headline": "Free IVF & FET Due Date Calculator (Day-3, Day-5, Day-6 & Retrieval)",
+      "description": "Compute exact IVF gestational age, Estimated Due Date (EDD), adjusted LMP, beta-hCG blood test dates, and trimester scan milestones following ACOG and FOGSI clinical guidelines.",
+      "inLanguage": "en-IN",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-17",
+      "lastReviewed": "2026-12-17",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://migynaeapp.com/#website",
+        "name": "MiGynae",
+        "url": "https://migynaeapp.com/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "MiGynae",
+        "url": "https://migynaeapp.com/"
+      },
+      "medicalAudience": {
+        "@type": "PeopleAudience",
+        "audienceType": "IVF, ICSI, IUI, and Frozen Embryo Transfer (FET) patients"
+      },
+      "about": {
+        "@type": "MedicalCondition",
+        "name": "In Vitro Fertilization (IVF) Pregnancy Dating"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://migynaeapp.com/tools/ivf-due-date-calculator#howto",
+      "name": "How to Calculate Your IVF or FET Due Date",
+      "description": "Calculate your exact Estimated Due Date (EDD), adjusted LMP, and beta-hCG date from your IVF embryo transfer or egg retrieval date.",
+      "step": [
         {
-          "@type": "WebApplication",
-          "@id": "https://migynaeapp.com/tools/ivf-due-date-calculator#app",
-          "name": "MiGynae IVF & FET Due Date Calculator Preview",
-          "url": "https://migynaeapp.com/tools/ivf-due-date-calculator",
-          "applicationCategory": "HealthApplication",
-          "operatingSystem": "All",
-          "browserRequirements": "Requires JavaScript",
-          "description": "Interactive preview of MiGynae's IVF and Frozen Embryo Transfer (FET) due date calculator supporting Day-5 blastocyst, Day-6 blastocyst, Day-3 embryo transfer, and egg retrieval/IUI dates, with full Adjusted LMP, beta-hCG dates, and India ultrasound timelines unlocked inside the MiGynae app.",
-          "featureList": [
-            "Interactive Day-5 and Day-6 Blastocyst Transfer (Fresh or FET) due date preview",
-            "Interactive Day-3 Cleavage Embryo Transfer and Egg Retrieval / IUI preview",
-            "Dynamic calendar supporting any transfer date",
-            "Full Adjusted LMP, beta-hCG blood test dates, and India scan schedule inside the MiGynae app"
-          ],
-          "publisher": {
-            "@type": "Organization",
-            "@id": "https://migynaeapp.com/#organization",
-            "name": "MiGynae",
-            "url": "https://migynaeapp.com/",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://migynaeapp.com/images/logo.webp"
-            }
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Select your transfer or retrieval type",
+          "text": "Choose Day-5 Blastocyst, Day-6 Blastocyst (FET), Day-3 Embryo Transfer, or Egg Retrieval / IUI Date."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Enter your transfer or retrieval date",
+          "text": "Select the exact calendar date of your procedure from your IVF clinic discharge summary."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Review your IVF EDD, Adjusted LMP, Beta-hCG & Scan Timeline",
+          "text": "View your exact Estimated Due Date, current gestational age in weeks and days, Equivalent LMP for ultrasound forms, and your complete Indian prenatal scan schedule."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://migynaeapp.com/tools/ivf-due-date-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://migynaeapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free Tools",
+          "item": "https://migynaeapp.com/tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "IVF & FET Due Date Calculator",
+          "item": "https://migynaeapp.com/tools/ivf-due-date-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://migynaeapp.com/tools/ivf-due-date-calculator#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is an IVF due date calculated for a Day-5 blastocyst transfer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a Day-5 blastocyst transfer (Fresh or FET), you are clinically considered 2 weeks and 5 days (19 days) pregnant on transfer day. Adding 261 days to your transfer date (or subtracting 19 days for your Adjusted LMP and adding 280 days) gives your exact Estimated Due Date (EDD)."
           }
         },
         {
-          "@type": "MedicalWebPage",
-          "@id": "https://migynaeapp.com/tools/ivf-due-date-calculator#webpage",
-          "url": "https://migynaeapp.com/tools/ivf-due-date-calculator",
-          "headline": "Free IVF & FET Due Date Calculator (Day-3, Day-5, Day-6 & Retrieval)",
-          "description": "Compute exact IVF gestational age, Estimated Due Date (EDD), adjusted LMP, beta-hCG blood test dates, and trimester scan milestones following ACOG and FOGSI clinical guidelines.",
-          "inLanguage": "en-IN",
-          "datePublished": "2026-12-11",
-          "dateModified": "2026-12-17",
-          "lastReviewed": "2026-12-17",
-          "isPartOf": {
-            "@type": "WebSite",
-            "@id": "https://migynaeapp.com/#website",
-            "name": "MiGynae",
-            "url": "https://migynaeapp.com/"
-          },
-          "author": {
-            "@type": "Physician",
-            "name": "Dr. Shuchita Batra",
-            "medicalSpecialty": "https://schema.org/Gynecologic"
-          },
-          "reviewedBy": {
-            "@type": "Physician",
-            "name": "Dr. Shuchita Batra, MBBS, MD (OB-GYN)",
-            "medicalSpecialty": "https://schema.org/Gynecologic"
-          },
-          "medicalAudience": {
-            "@type": "PeopleAudience",
-            "audienceType": "IVF, ICSI, IUI, and Frozen Embryo Transfer (FET) patients"
-          },
-          "about": {
-            "@type": "MedicalCondition",
-            "name": "In Vitro Fertilization (IVF) Pregnancy Dating"
+          "@type": "Question",
+          "name": "Is a Day-6 frozen blastocyst transfer calculated differently from a Day-5 transfer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Under ACOG and ASRM clinical guidelines, a Day-6 frozen blastocyst is dated identically to a Day-5 blastocyst (Transfer Date + 261 days, Adjusted LMP = Transfer Date minus 19 days) because it was cryopreserved upon reaching the same blastocyst developmental stage."
           }
         },
         {
-          "@type": "HowTo",
-          "@id": "https://migynaeapp.com/tools/ivf-due-date-calculator#howto",
-          "name": "How to Calculate Your IVF or FET Due Date",
-          "description": "Calculate your exact Estimated Due Date (EDD), adjusted LMP, and beta-hCG date from your IVF embryo transfer or egg retrieval date.",
-          "step": [
-            {
-              "@type": "HowToStep",
-              "position": 1,
-              "name": "Select your transfer or retrieval type",
-              "text": "Choose Day-5 Blastocyst, Day-6 Blastocyst (FET), Day-3 Embryo Transfer, or Egg Retrieval / IUI Date."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 2,
-              "name": "Enter your transfer or retrieval date",
-              "text": "Select the exact calendar date of your procedure from your IVF clinic discharge summary."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 3,
-              "name": "Review your IVF EDD, Adjusted LMP, Beta-hCG & Scan Timeline",
-              "text": "View your exact Estimated Due Date, current gestational age in weeks and days, Equivalent LMP for ultrasound forms, and your complete Indian prenatal scan schedule."
-            }
-          ]
+          "@type": "Question",
+          "name": "How is a Day-3 embryo transfer due date calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the day of a Day-3 cleavage-stage embryo transfer, you are 2 weeks and 3 days (17 days) pregnant. Your Estimated Due Date is your Transfer Date plus 263 days, and your Adjusted LMP is 17 days before your transfer date."
+          }
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://migynaeapp.com/tools/ivf-due-date-calculator#breadcrumb",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://migynaeapp.com/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Free Tools",
-              "item": "https://migynaeapp.com/tools"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "IVF & FET Due Date Calculator",
-              "item": "https://migynaeapp.com/tools/ivf-due-date-calculator"
-            }
-          ]
+          "@type": "Question",
+          "name": "Why is an IVF due date more accurate than an LMP or ultrasound due date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In natural pregnancies, the exact day of ovulation and fertilisation can vary by several days. In IVF and FET cycles, the exact age of the embryo and transfer date are known to the hour—making IVF dating the gold standard that OB-GYNs keep fixed throughout pregnancy without redating on later ultrasounds."
+          }
         },
         {
-          "@type": "FAQPage",
-          "@id": "https://migynaeapp.com/tools/ivf-due-date-calculator#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "How is an IVF due date calculated for a Day-5 blastocyst transfer?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "For a Day-5 blastocyst transfer (Fresh or FET), you are clinically considered 2 weeks and 5 days (19 days) pregnant on transfer day. Adding 261 days to your transfer date (or subtracting 19 days for your Adjusted LMP and adding 280 days) gives your exact Estimated Due Date (EDD)."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Is a Day-6 frozen blastocyst transfer calculated differently from a Day-5 transfer?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. Under ACOG and ASRM clinical guidelines, a Day-6 frozen blastocyst is dated identically to a Day-5 blastocyst (Transfer Date + 261 days, Adjusted LMP = Transfer Date minus 19 days) because it was cryopreserved upon reaching the same blastocyst developmental stage."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How is a Day-3 embryo transfer due date calculated?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "On the day of a Day-3 cleavage-stage embryo transfer, you are 2 weeks and 3 days (17 days) pregnant. Your Estimated Due Date is your Transfer Date plus 263 days, and your Adjusted LMP is 17 days before your transfer date."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Why is an IVF due date more accurate than an LMP or ultrasound due date?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "In natural pregnancies, the exact day of ovulation and fertilisation can vary by several days. In IVF and FET cycles, the exact age of the embryo and transfer date are known to the hour—making IVF dating the gold standard that OB-GYNs keep fixed throughout pregnancy without redating on later ultrasounds."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What is an Adjusted LMP and why do Indian ultrasound clinics ask for it?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Many diagnostic ultrasound machines and blood-test forms in India require an LMP date to calculate gestational weeks and NT/Double Marker risk ratios. In medicated FET or donor-egg cycles, your actual last period does not align with embryo transfer—so giving your Adjusted LMP (19 days before a Day-5/6 transfer, or 17 days before a Day-3 transfer) ensures your scan reports match your exact IVF weeks."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "When should I take my beta-hCG blood test after an IVF or FET transfer?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Most Indian fertility clinics schedule your first quantitative serum beta-hCG blood test 9 to 11 days after a Day-5/Day-6 blastocyst transfer (9–11dp5dt) or 11 to 14 days after a Day-3 embryo transfer (11–14dp3dt), followed by a repeat blood test 48 hours later to confirm healthy doubling."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Does a Frozen Embryo Transfer (FET) or donor egg change the due date formula?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. The due date formula depends only on the embryo's developmental stage at transfer (Day-3 vs. Day-5/6 blastocyst) and the transfer date—not on whether the embryo was fresh, frozen (FET), or created with donor eggs."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "What is an Adjusted LMP and why do Indian ultrasound clinics ask for it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many diagnostic ultrasound machines and blood-test forms in India require an LMP date to calculate gestational weeks and NT/Double Marker risk ratios. In medicated FET or donor-egg cycles, your actual last period does not align with embryo transfer—so giving your Adjusted LMP (19 days before a Day-5/6 transfer, or 17 days before a Day-3 transfer) ensures your scan reports match your exact IVF weeks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I take my beta-hCG blood test after an IVF or FET transfer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most Indian fertility clinics schedule your first quantitative serum beta-hCG blood test 9 to 11 days after a Day-5/Day-6 blastocyst transfer (9–11dp5dt) or 11 to 14 days after a Day-3 embryo transfer (11–14dp3dt), followed by a repeat blood test 48 hours later to confirm healthy doubling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a Frozen Embryo Transfer (FET) or donor egg change the due date formula?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The due date formula depends only on the embryo's developmental stage at transfer (Day-3 vs. Day-5/6 blastocyst) and the transfer date—not on whether the embryo was fresh, frozen (FET), or created with donor eggs."
+          }
         }
       ]
     }
+  ]
+}
     </script>
 
     <link rel="stylesheet" href="/css/index.min.css">
@@ -598,8 +593,8 @@
                     Preview your IVF or Frozen Embryo Transfer (FET) Estimated Due Date and current trimester below for Day-3, Day-5, Day-6, or egg retrieval cycles—and unlock your full Adjusted LMP, beta-hCG dates, and India ultrasound schedule in the MiGynae app.
                 </p>
                 <div class="iv-reviewer-bar">
-                    <i class="fas fa-user-md"></i>
-                    <span>Medically reviewed by <strong>Dr. Shuchita Batra, MBBS, MD (OB-GYN)</strong> &middot; Updated 17 Dec 2026</span>
+                    <i class="fas fa-info-circle"></i>
+                    <span>Educational estimate only — always follow your fertility specialist&#39;s exact dates and medical plan.</span>
                 </div>
             </div>
         </div>
