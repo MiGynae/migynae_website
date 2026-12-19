@@ -1,14 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "zqjxe5hnwn");
-    </script>
     <meta charset="UTF-8">
     <script>
       (function () {
@@ -21,14 +13,8 @@
       })();
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRTYHVLS8B"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-YRTYHVLS8B');
-    </script>
+    <!-- Cookie Consent & Analytics Gate (GA4 + Clarity blocked until accepted) -->
+    <script src="/js/cookie-consent.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -61,7 +47,7 @@
         {"@type":"Question","name":"Is MiGynae free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes, MiGynae is free to download and use. Core features including pregnancy tracking, period tracking, health checklists, and community Q&A are all available at no cost."}},
         {"@type":"Question","name":"Can I use MiGynae for period tracking even if I'm not pregnant?","acceptedAnswer":{"@type":"Answer","text":"Absolutely. MiGynae supports both pregnancy tracking and period cycle tracking. You can choose your journey when you sign up and switch between modes as your needs change."}},
         {"@type":"Question","name":"How does the community Q&A work?","acceptedAnswer":{"@type":"Answer","text":"You can post health questions to the MiGynae community and get answers from verified doctors. Questions are reviewed and responded to by OB-GYN specialists. You can post anonymously if you prefer."}},
-        {"@type":"Question","name":"Is my health data private and secure?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your data is stored securely using Firebase and is never shared with third parties. You can post questions anonymously in the community, and your personal health information is visible only to you."}},
+        {"@type":"Question","name":"Is my health data private and secure?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your personal health logs are stored securely using Google Firebase and are visible only to you. We do not sell your personal health data. Essential service providers (such as cloud hosting, authentication, and—where you consent—analytics tools) process limited technical data as described in our Privacy Policy. You can also post questions anonymously in the community."}},
         {"@type":"Question","name":"How accurate is the pregnancy week tracker?","acceptedAnswer":{"@type":"Answer","text":"The tracker calculates your pregnancy week based on your Last Menstrual Period (LMP) date that you enter during setup. This is the same method used by doctors. You can update your LMP or due date at any time from your profile."}},
         {"@type":"Question","name":"What is the daily checklist feature?","acceptedAnswer":{"@type":"Answer","text":"Each day of your pregnancy has a personalised checklist covering four areas — medication, diet, activity, and memory exercises. Completing your daily checklist builds a streak that helps you stay consistent with your pregnancy health routine."}},
         {"@type":"Question","name":"Can I track symptoms in the app?","acceptedAnswer":{"@type":"Answer","text":"Yes. The daily checklist includes a symptoms section where you can write in how you're feeling each day. This gives you a personal health log you can refer back to or share with your doctor."}},
@@ -111,7 +97,7 @@
     <link rel="stylesheet" href="/css/blog-redesign.css">
 </head>
 <body>
-                                                                                                                                                                <header>
+    <header>
         <nav class="container">
             <a href="/" class="logo" style="text-decoration:none;">
                 <div class="logo-mark">M</div>
@@ -399,7 +385,7 @@
                     </details>
                     <details class="faq-item">
                         <summary>Is my health data private and secure?</summary>
-                        <div class="faq-answer">Yes. Your data is stored securely using Firebase and is never shared with third parties. You can post questions anonymously in the community, and your personal health information is visible only to you.</div>
+                        <div class="faq-answer">Yes. Your personal health logs are stored securely using Google Firebase and are visible only to you. We do not sell your personal health data. Essential service providers (such as cloud hosting, authentication, and—where you consent—analytics tools) process limited technical data as detailed in our <a href="/privacy-policy" style="color:#CF3476;font-weight:600;">Privacy Policy</a>. You can also post questions anonymously in the community.</div>
                     </details>
                     <details class="faq-item">
                         <summary>How accurate is the pregnancy week tracker?</summary>
@@ -446,7 +432,7 @@
         </section>
     </main>
 
-                                                                                                                                                                <footer>
+    <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
@@ -456,6 +442,8 @@
                 <div class="footer-section">
                     <h4>Quick Links</h4>
                     <a href="/">Home</a>
+                    <a href="/about">About Us</a>
+                    <a href="/contact">Contact Us</a>
                     <a href="/features">Features</a>
                     <a href="/how-it-works">How It Works</a>
                     <a href="/resources">Resources</a>
@@ -500,6 +488,7 @@
                     <h4>Legal</h4>
                     <a href="/privacy-policy">Privacy Policy</a>
                     <a href="/terms-of-service">Terms of Service</a>
+                    <a href="#cookie-settings" onclick="if(window.openMigynaeCookieSettings){window.openMigynaeCookieSettings();return false;}">Cookie Settings</a>
                 </div>
             </div>
             <div class="footer-bottom">

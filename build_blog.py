@@ -237,6 +237,8 @@ def build_footer_html(visible_categories):
                 <div class="footer-section">
                     <h4>Quick Links</h4>
                     <a href="/">Home</a>
+                    <a href="/about">About Us</a>
+                    <a href="/contact">Contact Us</a>
                     <a href="/features">Features</a>
                     <a href="/how-it-works">How It Works</a>
                     <a href="/resources">Resources</a>
@@ -267,6 +269,7 @@ def build_footer_html(visible_categories):
                     <h4>Legal</h4>
                     <a href="/privacy-policy">Privacy Policy</a>
                     <a href="/terms-of-service">Terms of Service</a>
+                    <a href="#cookie-settings" onclick="if(window.openMigynaeCookieSettings){{window.openMigynaeCookieSettings();return false;}}">Cookie Settings</a>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -444,14 +447,6 @@ def render_blog_index(taxonomy, visible_categories, posts, current_page=1):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){{
-            c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        }})(window, document, "clarity", "script", "zqjxe5hnwn");
-    </script>
     <base href="/">
     <meta charset="UTF-8">
     <script>
@@ -465,14 +460,8 @@ def render_blog_index(taxonomy, visible_categories, posts, current_page=1):
       }})();
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRTYHVLS8B"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){{dataLayer.push(arguments);}}
-      gtag('js', new Date());
-      gtag('config', 'G-YRTYHVLS8B');
-    </script>
+    <!-- Cookie Consent & Analytics Gate (GA4 + Clarity blocked until accepted) -->
+    <script src="/js/cookie-consent.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -689,14 +678,6 @@ def render_category_page(category, taxonomy, visible_categories, posts, subcateg
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){{
-            c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        }})(window, document, "clarity", "script", "zqjxe5hnwn");
-    </script>
     <base href="/">
     <meta charset="UTF-8">
     <script>
@@ -710,14 +691,8 @@ def render_category_page(category, taxonomy, visible_categories, posts, subcateg
       }})();
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRTYHVLS8B"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){{dataLayer.push(arguments);}}
-      gtag('js', new Date());
-      gtag('config', 'G-YRTYHVLS8B');
-    </script>
+    <!-- Cookie Consent & Analytics Gate (GA4 + Clarity blocked until accepted) -->
+    <script src="/js/cookie-consent.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -997,14 +972,6 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
     return f"""<!DOCTYPE html>
 <html {lang_attr}>
 <head>
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){{
-            c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        }})(window, document, "clarity", "script", "zqjxe5hnwn");
-    </script>
     <base href="/">
     <meta charset="UTF-8">
     <script>
@@ -1018,14 +985,8 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
       }})();
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRTYHVLS8B"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){{dataLayer.push(arguments);}}
-      gtag('js', new Date());
-      gtag('config', 'G-YRTYHVLS8B');
-    </script>
+    <!-- Cookie Consent & Analytics Gate (GA4 + Clarity blocked until accepted) -->
+    <script src="/js/cookie-consent.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -1386,14 +1347,6 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
     return f"""<!DOCTYPE html>
 <html {lang_attr}>
 <head>
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){{
-            c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        }})(window, document, "clarity", "script", "zqjxe5hnwn");
-    </script>
     <base href="/">
     <meta charset="UTF-8">
     <script>
@@ -1407,14 +1360,8 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
       }})();
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRTYHVLS8B"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){{dataLayer.push(arguments);}}
-      gtag('js', new Date());
-      gtag('config', 'G-YRTYHVLS8B');
-    </script>
+    <!-- Cookie Consent & Analytics Gate (GA4 + Clarity blocked until accepted) -->
+    <script src="/js/cookie-consent.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -2479,6 +2426,8 @@ CORE_PAGE_DEFAULTS = [
     ("/how-it-works", "monthly", "0.8"),
     ("/resources", "weekly", "0.8"),
     ("/guides", "monthly", "0.8"),
+    ("/about", "monthly", "0.7"),
+    ("/contact", "monthly", "0.7"),
     ("/privacy-policy", "yearly", "0.3"),
     ("/terms-of-service", "yearly", "0.3"),
 ]
@@ -3011,6 +2960,8 @@ def main():
         ("how-it-works.html", "how-it-works"),
         ("resources.html", "resources"),
         ("guides.html", "guides"),
+        ("about.html", ""),
+        ("contact.html", ""),
         ("privacy-policy.html", ""),
         ("privacy-policy-hindi.html", ""),
         ("terms-of-service.html", ""),
@@ -3021,6 +2972,11 @@ def main():
     import shutil
     if os.path.exists(os.path.join(WORKSPACE_DIR, "guides")):
         shutil.copyfile(os.path.join(WORKSPACE_DIR, "guides.html"), os.path.join(WORKSPACE_DIR, "guides", "index.html"))
+    for clean_page in ("about", "contact"):
+        src_html = os.path.join(WORKSPACE_DIR, f"{clean_page}.html")
+        if os.path.exists(src_html):
+            os.makedirs(os.path.join(WORKSPACE_DIR, clean_page), exist_ok=True)
+            shutil.copyfile(src_html, os.path.join(WORKSPACE_DIR, clean_page, "index.html"))
     if os.path.exists(os.path.join(WORKSPACE_DIR, "privacy-policy-hindi")):
         shutil.copyfile(os.path.join(WORKSPACE_DIR, "privacy-policy-hindi.html"), os.path.join(WORKSPACE_DIR, "privacy-policy-hindi", "index.html"))
     # Mirror /tools hub to /tools/index.html
@@ -3047,14 +3003,6 @@ def main():
         stub_template = """<!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){{
-            c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        }})(window, document, "clarity", "script", "zqjxe5hnwn");
-    </script>
     <meta charset="UTF-8">
     <title>Redirecting...</title>
     <link rel="canonical" href="{new_url}">
