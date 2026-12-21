@@ -330,4 +330,180 @@
       showBanner();
     }
   }
+
+  // Pass ad UTM / click tags from the landing URL to Google Play links via &referrer=...
+  // Ad visitors carry encoded attribution into Play Install Referrer; non-ad visitors keep the plain link.
+  var PLAY_REFERRER_KEY = 'migynae_play_referrer';
+  var PLAY_APP_ID = 'com.mimedic.migynae';
+  var ALLOWED_TAG_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id', 'gclid'];
+
+  function parseQueryPairs(search) {
+    var result = {};
+    if (!search || search.charAt(0) !== '?') return result;
+    var parts = search.slice(1).split('&');
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      var eqIdx = parts[i].indexOf('=');
+      var rawKey = eqIdx === -1 ? parts[i] : parts[i].slice(0, eqIdx);
+      var rawVal = eqIdx === -1 ? '' : parts[i].slice(eqIdx + 1);
+      var key = '';
+      var val = '';
+      try {
+        key = decodeURIComponent(rawKey.replace(/\+/g, ' ')).trim().toLowerCase();
+        val = decodeURIComponent(rawVal.replace(/\+/g, ' ')).trim();
+      } catch (e) {
+        continue;
+      }
+      if (key && val && !result[key]) {
+        result[key] = val.slice(0, 128);
+      }
+    }
+    return result;
+  }
+
+  function buildReferrerFromSearch(search) {
+    var params = parseQueryPairs(search);
+    var pairs = [];
+    var hasUtm = false;
+    for (var i = 0; i < ALLOWED_TAG_KEYS.length; i++) {
+      var k = ALLOWED_TAG_KEYS[i];
+      if (params[k]) {
+        if (k.indexOf('utm_') === 0) hasUtm = true;
+      }
+    }
+    // If visitor arrived via Google Ads auto-tagging (gclid) without manual UTMs, include google/cpc source+medium
+    if (params.gclid && !hasUtm) {
+      params.utm_source = 'google';
+      params.utm_medium = 'cpc';
+    }
+    var totalLen = 0;
+    for (var j = 0; j < ALLOWED_TAG_KEYS.length; j++) {
+      var key = ALLOWED_TAG_KEYS[j];
+      if (params[key]) {
+        var pair = key + '=' + encodeURIComponent(params[key]);
+        var addedLen = pairs.length ? pair.length + 1 : pair.length;
+        if (totalLen + addedLen > 512) break;
+        pairs.push(pair);
+        totalLen += addedLen;
+      }
+    }
+    return pairs.join('&');
+  }
+
+  function isExternalReferrer() {
+    try {
+      if (!document.referrer) return false;
+      var refHost = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '');
+      var curHost = window.location.hostname.toLowerCase().replace(/^www\./, '');
+      return refHost !== curHost;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function getActivePlayReferrer() {
+    var fromUrl = buildReferrerFromSearch(window.location.search || '');
+    if (fromUrl) {
+      try {
+        window.sessionStorage.setItem(PLAY_REFERRER_KEY, fromUrl);
+      } catch (e) {
+        // Ignore sessionStorage errors in restricted browsing modes
+      }
+      return fromUrl;
+    }
+    // Fresh visit from an external non-ad referrer clears any stale ad tags from earlier in the same tab
+    if (isExternalReferrer()) {
+      try {
+        window.sessionStorage.removeItem(PLAY_REFERRER_KEY);
+      } catch (e) {
+        // Ignore storage errors
+      }
+      return '';
+    }
+    try {
+      return window.sessionStorage.getItem(PLAY_REFERRER_KEY) || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function buildPlayStoreUrl(rawHref, referrerStr) {
+    if (!rawHref || !referrerStr) return rawHref;
+    var hashIdx = rawHref.indexOf('#');
+    var hash = hashIdx === -1 ? '' : rawHref.slice(hashIdx);
+    var withoutHash = hashIdx === -1 ? rawHref : rawHref.slice(0, hashIdx);
+    var qIdx = withoutHash.indexOf('?');
+    if (qIdx === -1) return rawHref;
+
+    var base = withoutHash.slice(0, qIdx);
+    if (!/^https?:\/\/play\.google\.com\/store\/apps\/details\/?$/i.test(base)) return rawHref;
+    var query = withoutHash.slice(qIdx + 1);
+    var parts = query.split('&');
+    var hasMatchingAppId = false;
+    var kept = [];
+
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      var eq = parts[i].indexOf('=');
+      var k = (eq === -1 ? parts[i] : parts[i].slice(0, eq)).toLowerCase();
+      var v = eq === -1 ? '' : parts[i].slice(eq + 1);
+      if (k === 'id' && v === PLAY_APP_ID) {
+        hasMatchingAppId = true;
+      }
+      if (k === 'referrer') {
+        continue;
+      }
+      kept.push(parts[i]);
+    }
+    if (!hasMatchingAppId) return rawHref;
+
+    kept.push('referrer=' + encodeURIComponent(referrerStr));
+    return base + '?' + kept.join('&') + hash;
+  }
+
+  function decorateAnchor(anchor, referrerStr) {
+    if (!anchor || !anchor.getAttribute || !referrerStr) return;
+    var rawHref = anchor.getAttribute('href');
+    if (!rawHref) return;
+    var updated = buildPlayStoreUrl(rawHref, referrerStr);
+    if (updated && updated !== rawHref) {
+      anchor.setAttribute('href', updated);
+    }
+  }
+
+  function decorateAllPlayLinks() {
+    var referrerStr = getActivePlayReferrer();
+    if (!referrerStr) return;
+    var links = document.querySelectorAll('a[href*="play.google.com/store/apps/details"]');
+    for (var i = 0; i < links.length; i++) {
+      decorateAnchor(links[i], referrerStr);
+    }
+  }
+
+  function onPlayLinkInteraction(event) {
+    var referrerStr = getActivePlayReferrer();
+    if (!referrerStr) return;
+    var target = event.target;
+    while (target && target !== document && target.nodeType === 1) {
+      if (target.tagName && target.tagName.toUpperCase() === 'A') {
+        decorateAnchor(target, referrerStr);
+        break;
+      }
+      target = target.parentNode;
+    }
+  }
+
+  window.migynaeDecoratePlayLinks = decorateAllPlayLinks;
+
+  // Capture ad tags immediately on script load (even before DOMContentLoaded)
+  getActivePlayReferrer();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', decorateAllPlayLinks, { once: true });
+  } else {
+    decorateAllPlayLinks();
+  }
+  document.addEventListener('click', onPlayLinkInteraction, true);
+  document.addEventListener('auxclick', onPlayLinkInteraction, true);
+  document.addEventListener('contextmenu', onPlayLinkInteraction, true);
 })();
