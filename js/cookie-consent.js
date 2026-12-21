@@ -6,18 +6,86 @@
   var CLARITY_ID = 'zqjxe5hnwn';
   var analyticsLoaded = false;
 
-  // Always expose a safe gtag stub with Consent Mode v2 denied defaults
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () {
-    window.dataLayer.push(arguments);
+  // IANA timezones covering EU (27 member states), EEA (IS, LI, NO), UK (+ Crown Dependencies/Gibraltar),
+  // Switzerland (CH), EU outermost regions, and common legacy aliases.
+  // Visitors outside these regions (including India: Asia/Kolkata, Asia/Calcutta) load GA4 + Clarity directly
+  // unless they explicitly opt out via the footer Cookie Settings link.
+  var CONSENT_BANNER_TIMEZONES = {
+    'Africa/Ceuta': 1,
+    'America/Cayenne': 1,
+    'America/Guadeloupe': 1,
+    'America/Marigot': 1,
+    'America/Martinique': 1,
+    'Arctic/Longyearbyen': 1,
+    'Asia/Nicosia': 1,
+    'Atlantic/Azores': 1,
+    'Atlantic/Canary': 1,
+    'Atlantic/Jan_Mayen': 1,
+    'Atlantic/Madeira': 1,
+    'Atlantic/Reykjavik': 1,
+    'CET': 1,
+    'EET': 1,
+    'Eire': 1,
+    'Europe/Amsterdam': 1,
+    'Europe/Athens': 1,
+    'Europe/Belfast': 1,
+    'Europe/Berlin': 1,
+    'Europe/Bratislava': 1,
+    'Europe/Brussels': 1,
+    'Europe/Bucharest': 1,
+    'Europe/Budapest': 1,
+    'Europe/Busingen': 1,
+    'Europe/Copenhagen': 1,
+    'Europe/Dublin': 1,
+    'Europe/Gibraltar': 1,
+    'Europe/Guernsey': 1,
+    'Europe/Helsinki': 1,
+    'Europe/Isle_of_Man': 1,
+    'Europe/Jersey': 1,
+    'Europe/Lisbon': 1,
+    'Europe/Ljubljana': 1,
+    'Europe/London': 1,
+    'Europe/Luxembourg': 1,
+    'Europe/Madrid': 1,
+    'Europe/Malta': 1,
+    'Europe/Mariehamn': 1,
+    'Europe/Nicosia': 1,
+    'Europe/Oslo': 1,
+    'Europe/Paris': 1,
+    'Europe/Prague': 1,
+    'Europe/Riga': 1,
+    'Europe/Rome': 1,
+    'Europe/Sofia': 1,
+    'Europe/Stockholm': 1,
+    'Europe/Tallinn': 1,
+    'Europe/Vaduz': 1,
+    'Europe/Vienna': 1,
+    'Europe/Vilnius': 1,
+    'Europe/Warsaw': 1,
+    'Europe/Zagreb': 1,
+    'Europe/Zurich': 1,
+    'GB': 1,
+    'GB-Eire': 1,
+    'Iceland': 1,
+    'Indian/Mayotte': 1,
+    'Indian/Reunion': 1,
+    'MET': 1,
+    'Poland': 1,
+    'Portugal': 1,
+    'WET': 1
   };
-  window.gtag('consent', 'default', {
-    analytics_storage: 'denied',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    wait_for_update: 500
-  });
+
+  function isConsentBannerRequiredRegion() {
+    try {
+      if (typeof Intl === 'undefined' || typeof Intl.DateTimeFormat !== 'function') {
+        return false;
+      }
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      return !!(tz && CONSENT_BANNER_TIMEZONES[tz]);
+    } catch (e) {
+      return false;
+    }
+  }
 
   function getSavedConsent() {
     try {
@@ -33,6 +101,39 @@
     } catch (e) {
       // Ignore storage errors in restricted browsing modes
     }
+  }
+
+  var requiresConsentBanner = isConsentBannerRequiredRegion();
+  var saved = getSavedConsent();
+  var allowAnalyticsOnLoad = saved === 'accepted' || (!requiresConsentBanner && saved !== 'declined');
+
+  // Always expose a safe gtag stub with Consent Mode v2 defaults.
+  // EU/UK/EEA/CH visitors default to denied until explicit acceptance;
+  // India & other non-EEA visitors default to analytics_storage granted unless opted out,
+  // while ad_personalization remains denied for health-privacy compliance.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () {
+    window.dataLayer.push(arguments);
+  };
+  if (allowAnalyticsOnLoad) {
+    window['ga-disable-' + GA_ID] = false;
+    window.gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  } else {
+    if (saved === 'declined') {
+      window['ga-disable-' + GA_ID] = true;
+    }
+    window.gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
   }
 
   function clearTrackingCookies() {
@@ -59,9 +160,31 @@
     }
   }
 
+  function grantAnalyticsConsent() {
+    window['ga-disable-' + GA_ID] = false;
+    // Grant analytics storage while keeping ad_personalization denied (health privacy compliance)
+    window.gtag('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    if (typeof window.clarity === 'function') {
+      window.clarity('consentv2', {
+        ad_Storage: 'denied',
+        analytics_Storage: 'granted'
+      });
+    }
+  }
+
   function loadAnalyticsAndClarity() {
-    if (analyticsLoaded) return;
+    if (analyticsLoaded) {
+      grantAnalyticsConsent();
+      return;
+    }
     analyticsLoaded = true;
+
+    window['ga-disable-' + GA_ID] = false;
 
     // Grant analytics storage while keeping ad_personalization denied (health privacy compliance)
     window.gtag('consent', 'update', {
@@ -79,7 +202,7 @@
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
 
-    // Load Microsoft Clarity
+    // Load Microsoft Clarity and pass Consent API v2 signal
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       t = l.createElement(r);
@@ -92,6 +215,11 @@
         (l.head || l.documentElement).appendChild(t);
       }
     })(window, document, 'clarity', 'script', CLARITY_ID);
+
+    window.clarity('consentv2', {
+      ad_Storage: 'denied',
+      analytics_Storage: 'granted'
+    });
   }
 
   function injectStyles() {
@@ -170,12 +298,19 @@
     if (rejectBtn) {
       rejectBtn.addEventListener('click', function () {
         saveConsent('declined');
+        window['ga-disable-' + GA_ID] = true;
         window.gtag('consent', 'update', {
           analytics_storage: 'denied',
           ad_storage: 'denied',
           ad_user_data: 'denied',
           ad_personalization: 'denied'
         });
+        if (typeof window.clarity === 'function') {
+          window.clarity('consentv2', {
+            ad_Storage: 'denied',
+            analytics_Storage: 'denied'
+          });
+        }
         clearTrackingCookies();
         removeBanner();
       });
@@ -186,10 +321,9 @@
     showBanner();
   };
 
-  var saved = getSavedConsent();
-  if (saved === 'accepted') {
+  if (allowAnalyticsOnLoad) {
     loadAnalyticsAndClarity();
-  } else if (saved !== 'declined') {
+  } else if (requiresConsentBanner && saved !== 'declined') {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', showBanner, { once: true });
     } else {
