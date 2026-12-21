@@ -217,10 +217,13 @@ def build_header_html(active_link, taxonomy, visible_categories, base_href="/"):
                     </ul>
                 </li>
             </ul>
-            <div class="mobile-menu" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="nav-right">
+                <a href="#download-app" class="nav-download-cta">Try MiGynae today</a>
+                <div class="mobile-menu" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
             </div>
         </nav>
     </header>"""
@@ -279,7 +282,7 @@ def build_footer_html(visible_categories):
     </footer>"""
 
 def build_app_cta_html():
-    return """        <div class="app-cta-banner">
+    return """        <div class="app-cta-banner" id="download-app">
             <h2>Download MiGynae – Your Pregnancy Care Companion</h2>
             <p>Track baby kicks, time contractions, access personalized Indian nutrition charts, and get OBGYN-backed answers every day.</p>
             <div class="app-cta-buttons">
@@ -2362,6 +2365,10 @@ def update_legacy_post(file_path, taxonomy, visible_categories):
     # Replace <footer>...</footer> with new footer
     footer_html = build_footer_html(visible_categories)
     content = re.sub(r'<footer>.*?</footer>', footer_html, content, flags=re.DOTALL)
+
+    # Ensure bottom download CTA banner has #download-app anchor
+    if 'id="download-app"' not in content:
+        content = content.replace('<div class="app-cta-banner">', '<div class="app-cta-banner" id="download-app">', 1)
 
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(content)

@@ -767,3 +767,125 @@
   .nav-tools-menu{padding:6px 0 0 14px;}
   .nav-tools-menu li{padding:6px 0;}
 }
+
+/* --------------------------------------------------------------------------
+   Header Top-Right Download CTA Pill ("Try MiGynae today" - Flo style)
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+#download-app {
+  scroll-margin-top: 96px;
+}
+
+header nav.container {
+  gap: 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-download-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e04682 0%, #CF3476 100%);
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(207, 52, 118, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.nav-download-cta::after {
+  display: none !important;
+}
+
+.nav-download-cta:hover,
+.nav-download-cta:focus-visible {
+  background: linear-gradient(135deg, #CF3476 0%, #a8255e 100%);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(207, 52, 118, 0.42);
+  outline: none;
+}
+
+.nav-download-cta:focus-visible {
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #CF3476;
+}
+
+@media (max-width: 1150px) {
+  header nav .nav-links {
+    gap: 1.15rem;
+  }
+  .nav-download-cta {
+    padding: 9px 18px;
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 980px) {
+  header nav .nav-links {
+    gap: 0.8rem;
+  }
+  header nav .nav-links a,
+  .nav-tools-trigger {
+    font-size: 13px;
+  }
+  .logo .logo-title,
+  .logo h1 {
+    font-size: 24px;
+  }
+  .logo-mark {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+  .nav-download-cta {
+    padding: 8px 15px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-right {
+    gap: 10px;
+  }
+  .nav-download-cta {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+  .logo .logo-title,
+  .logo h1 {
+    font-size: 22px;
+  }
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-download-cta {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  .logo .logo-title,
+  .logo h1 {
+    font-size: 20px;
+  }
+}

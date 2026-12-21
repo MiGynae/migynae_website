@@ -506,4 +506,12 @@
   document.addEventListener('click', onPlayLinkInteraction, true);
   document.addEventListener('auxclick', onPlayLinkInteraction, true);
   document.addEventListener('contextmenu', onPlayLinkInteraction, true);
+
+  // Ensure sitewide floating app download bubbles & smooth #download-app scroll load on every page
+  if (!window.__mgAppDownloadWidgetsInit && !document.querySelector('script[src*="app-download-widgets.js"]')) {
+    var dlScript = document.createElement('script');
+    dlScript.src = '/js/app-download-widgets.js';
+    dlScript.defer = true;
+    (document.head || document.documentElement).appendChild(dlScript);
+  }
 })();
