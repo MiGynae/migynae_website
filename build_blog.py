@@ -2433,6 +2433,7 @@ CORE_PAGE_DEFAULTS = [
     ("/how-it-works", "monthly", "0.8"),
     ("/resources", "weekly", "0.8"),
     ("/guides", "monthly", "0.8"),
+    ("/gynaecologist-in-ludhiana-punjab", "monthly", "0.9"),
     ("/about", "monthly", "0.7"),
     ("/contact", "monthly", "0.7"),
     ("/privacy-policy", "yearly", "0.3"),
@@ -2969,6 +2970,7 @@ def main():
         ("guides.html", "guides"),
         ("about.html", ""),
         ("contact.html", ""),
+        ("gynaecologist-in-ludhiana-punjab.html", ""),
         ("privacy-policy.html", ""),
         ("privacy-policy-hindi.html", ""),
         ("terms-of-service.html", ""),
@@ -2979,7 +2981,7 @@ def main():
     import shutil
     if os.path.exists(os.path.join(WORKSPACE_DIR, "guides")):
         shutil.copyfile(os.path.join(WORKSPACE_DIR, "guides.html"), os.path.join(WORKSPACE_DIR, "guides", "index.html"))
-    for clean_page in ("about", "contact"):
+    for clean_page in ("about", "contact", "gynaecologist-in-ludhiana-punjab"):
         src_html = os.path.join(WORKSPACE_DIR, f"{clean_page}.html")
         if os.path.exists(src_html):
             os.makedirs(os.path.join(WORKSPACE_DIR, clean_page), exist_ok=True)
