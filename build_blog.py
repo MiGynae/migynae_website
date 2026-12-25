@@ -899,7 +899,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
         },
         "author": {
             "@type": "Physician",
-            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)")
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MS (Obstetrics & Gynaecology)")
         },
         "publisher": {
             "@type": "Organization",
@@ -918,7 +918,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
     if post.get("medicalEntity"):
         reviewer_obj = {
             "@type": "Person",
-            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)"),
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MS (Obstetrics & Gynaecology)"),
             "jobTitle": "Obstetrician & Gynaecologist"
         }
         plain_words = len(re.sub(r"<[^>]+>", " ", post.get("content", "")).split())
@@ -1098,7 +1098,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
 
             <div class="medical-reviewer-banner">
                 <i class="fas fa-user-md"></i>
-                <span>Medically reviewed by {escape_html(post.get('medicalReviewer', 'Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)'))}</span>
+                <span>Medically reviewed by {escape_html(post.get('medicalReviewer', 'Dr. Shuchita Batra, MBBS, MS (Obstetrics & Gynaecology)'))}</span>
             </div>
 
             <img src="/{post['image'].lstrip('/')}" alt="{escape_html(image_alt)}" class="post-banner" width="820" height="440">
@@ -1249,7 +1249,7 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
         },
         "author": {
             "@type": "Physician",
-            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)")
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MS (Obstetrics & Gynaecology)")
         },
         "publisher": {
             "@type": "Organization",
@@ -1268,7 +1268,7 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
     if post.get("medicalEntity"):
         reviewer_obj = {
             "@type": "Person",
-            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)"),
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MS (Obstetrics & Gynaecology)"),
             "jobTitle": "Obstetrician & Gynaecologist"
         }
         plain_words = len(re.sub(r"<[^>]+>", " ", post.get("content", "")).split())
@@ -2280,7 +2280,7 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
 
             <div class="medical-reviewer-banner">
                 <i class="fas fa-user-md"></i>
-                <span>Medically reviewed by {escape_html(post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)"))}</span>
+                <span>Medically reviewed by {escape_html(post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MS (Obstetrics & Gynaecology)"))}</span>
             </div>
 
             <img src="/{post['image'].lstrip('/')}" alt="{escape_html(image_alt)}" class="post-banner" width="820" height="440">
