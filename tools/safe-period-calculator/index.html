@@ -20,198 +20,185 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
-    <title>Free Safe Period Calculator (Safe &amp; Unsafe Days Calendar) | MiGynae</title>
-    <meta name="description" content="Calculate your safe days and unsafe fertile window free with MiGynae&#39;s OB-GYN reviewed Safe Period Calculator. Uses the Ogino-Knaus &amp; Standard Days rhythm formulas across 3 cycles.">
+    <title>Safe Period Calculator (Safe &amp; Unsafe Days Preview) | MiGynae</title>
+    <meta name="description" content="Preview your current unsafe fertile window with MiGynae&#39;s Safe Period Calculator, and unlock your full 3-cycle safe &amp; fertile calendar and alerts in the MiGynae app.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://migynaeapp.com/tools/safe-period-calculator">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://migynaeapp.com/tools/safe-period-calculator">
     <meta property="og:title" content="Free Safe Period Calculator (Safe &amp; Unsafe Days Calendar) | MiGynae">
-    <meta property="og:description" content="Estimate your lower-fertility safe days and high-fertility unsafe window across 3 cycles using the Ogino-Knaus rhythm formula. OB-GYN reviewed &amp; 100% private.">
+    <meta property="og:description" content="Estimate your lower-fertility safe days and high-fertility unsafe window across 3 cycles using the Ogino-Knaus rhythm formula. Rough estimate only &amp; 100% private.">
     <meta property="og:image" content="https://migynaeapp.com/images/free-period-tracker-app-migynae.webp">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Free Safe Period Calculator (Safe &amp; Unsafe Days Calendar) | MiGynae">
-    <meta name="twitter:description" content="Estimate your lower-fertility safe days and high-fertility unsafe window across 3 cycles using the Ogino-Knaus rhythm formula. OB-GYN reviewed &amp; 100% private.">
+    <meta name="twitter:description" content="Estimate your lower-fertility safe days and high-fertility unsafe window across 3 cycles using the Ogino-Knaus rhythm formula. Rough estimate only &amp; 100% private.">
     <meta name="twitter:image" content="https://migynaeapp.com/images/free-period-tracker-app-migynae.webp">
 
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "@id": "https://migynaeapp.com/tools/safe-period-calculator#app",
+      "name": "MiGynae Safe Period Calculator Preview",
+      "url": "https://migynaeapp.com/tools/safe-period-calculator",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Interactive preview of MiGynae's safe period calculator using the Ogino-Knaus calendar rhythm method to preview your current unsafe fertile window, with full 3-cycle calendars, safe-day breakdowns, and alerts inside the MiGynae app.",
+      "featureList": [
+        "Interactive current-cycle unsafe fertile window preview",
+        "Dynamic calendar supporting any last period date and cycle length",
+        "Irregular cycle and PCOS clinical safety guidance",
+        "Full 3-cycle color-coded safe & unsafe calendar and reminders in the MiGynae app"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://migynaeapp.com/#organization",
+        "name": "MiGynae",
+        "url": "https://migynaeapp.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://migynaeapp.com/images/logo.webp"
+        }
+      }
+    },
+    {
+      "@type": "MedicalWebPage",
+      "@id": "https://migynaeapp.com/tools/safe-period-calculator#webpage",
+      "url": "https://migynaeapp.com/tools/safe-period-calculator",
+      "headline": "Free Safe Period Calculator & Safe Days Calendar (Rhythm Method)",
+      "description": "Calculate estimated safe and unsafe days in your menstrual cycle with OB-GYN guidance on calendar method formulas, failure rates, and when not to rely on rhythm tracking.",
+      "inLanguage": "en-IN",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-17",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://migynaeapp.com/#website",
+        "name": "MiGynae",
+        "url": "https://migynaeapp.com/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "MiGynae",
+        "url": "https://migynaeapp.com/"
+      },
+      "medicalAudience": {
+        "@type": "PeopleAudience",
+        "audienceType": "Women tracking menstrual cycles and fertility awareness"
+      },
+      "about": {
+        "@type": "MedicalCondition",
+        "name": "Menstrual Cycle Fertility Awareness"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://migynaeapp.com/tools/safe-period-calculator#howto",
+      "name": "How to Calculate Your Safe and Unsafe Period Days",
+      "description": "Use the Ogino-Knaus calendar rhythm method to estimate lower-fertility safe days and higher-fertility unsafe days.",
+      "step": [
         {
-          "@type": "WebApplication",
-          "@id": "https://migynaeapp.com/tools/safe-period-calculator#app",
-          "name": "MiGynae Free Safe Period Calculator",
-          "url": "https://migynaeapp.com/tools/safe-period-calculator",
-          "applicationCategory": "HealthApplication",
-          "operatingSystem": "All",
-          "browserRequirements": "Requires JavaScript",
-          "description": "Free browser-based safe period calculator using the Ogino-Knaus calendar rhythm method and Standard Days Method eligibility check to map estimated safe days, unsafe fertile windows, and period dates across 3 cycles.",
-          "featureList": [
-            "Ogino-Knaus shortest-and-longest cycle calculation",
-            "Regular cycle single-length quick mode",
-            "Standard Days Method (26 to 32 day cycle) eligibility indicator",
-            "Color-coded 3-cycle safe vs. unsafe calendar view",
-            "Irregular cycle and PCOS clinical safety alerts",
-            "Private client-side calculation with .ics calendar export"
-          ],
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "INR"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "@id": "https://migynaeapp.com/#organization",
-            "name": "MiGynae",
-            "url": "https://migynaeapp.com/",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://migynaeapp.com/images/logo.webp"
-            }
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter the first day of your last period (LMP)",
+          "text": "Select Day 1 of actual menstrual bleeding from your most recent period."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Enter your shortest and longest cycle lengths",
+          "text": "Review the past 6 to 12 cycles and enter your shortest cycle length and longest cycle length (or switch to Regular Cycle mode if your cycles rarely vary)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Review your unsafe window and safe days across 3 cycles",
+          "text": "The calculator subtracts 18 from your shortest cycle for the first unsafe day and subtracts 11 from your longest cycle for the last unsafe day, displaying color-coded safe and fertile days."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://migynaeapp.com/tools/safe-period-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://migynaeapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free Tools",
+          "item": "https://migynaeapp.com/tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Safe Period Calculator",
+          "item": "https://migynaeapp.com/tools/safe-period-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://migynaeapp.com/tools/safe-period-calculator#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which days are considered safe to avoid pregnancy in a 28-day cycle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In a consistent 28-day cycle using the Ogino-Knaus formula, Days 1 to 9 and Days 18 to 28 are typically classified as lower-fertility (safe) days, while Days 10 to 17 are unsafe fertile days. Under the stricter Standard Days Method (for cycles between 26 and 32 days), Days 8 through 19 are treated as unsafe to add a wider buffer."
           }
         },
         {
-          "@type": "MedicalWebPage",
-          "@id": "https://migynaeapp.com/tools/safe-period-calculator#webpage",
-          "url": "https://migynaeapp.com/tools/safe-period-calculator",
-          "headline": "Free Safe Period Calculator & Safe Days Calendar (Rhythm Method)",
-          "description": "Calculate estimated safe and unsafe days in your menstrual cycle with OB-GYN guidance on calendar method formulas, failure rates, and when not to rely on rhythm tracking.",
-          "inLanguage": "en-IN",
-          "datePublished": "2026-12-11",
-          "dateModified": "2026-12-11",
-          "lastReviewed": "2026-12-11",
-          "isPartOf": {
-            "@type": "WebSite",
-            "@id": "https://migynaeapp.com/#website",
-            "name": "MiGynae",
-            "url": "https://migynaeapp.com/"
-          },
-          "author": {
-            "@type": "Physician",
-            "name": "Dr. Shuchita Batra",
-            "medicalSpecialty": "https://schema.org/Gynecologic"
-          },
-          "reviewedBy": {
-            "@type": "Physician",
-            "name": "Dr. Shuchita Batra, MBBS, MD (OB-GYN)",
-            "medicalSpecialty": "https://schema.org/Gynecologic"
-          },
-          "medicalAudience": {
-            "@type": "PeopleAudience",
-            "audienceType": "Women tracking menstrual cycles and fertility awareness"
-          },
-          "about": {
-            "@type": "MedicalCondition",
-            "name": "Menstrual Cycle Fertility Awareness"
+          "@type": "Question",
+          "name": "How is the safe period calculated for irregular or variable cycles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Ogino-Knaus calendar method uses at least 6 to 12 tracked cycles: subtract 18 from your shortest cycle to find the first unsafe day, and subtract 11 from your longest cycle to find the last unsafe day. If your cycles vary by more than 7 days—or you have PCOS—calendar methods become unreliable because ovulation can shift unexpectedly."
           }
         },
         {
-          "@type": "HowTo",
-          "@id": "https://migynaeapp.com/tools/safe-period-calculator#howto",
-          "name": "How to Calculate Your Safe and Unsafe Period Days",
-          "description": "Use the Ogino-Knaus calendar rhythm method to estimate lower-fertility safe days and higher-fertility unsafe days.",
-          "step": [
-            {
-              "@type": "HowToStep",
-              "position": 1,
-              "name": "Enter the first day of your last period (LMP)",
-              "text": "Select Day 1 of actual menstrual bleeding from your most recent period."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 2,
-              "name": "Enter your shortest and longest cycle lengths",
-              "text": "Review the past 6 to 12 cycles and enter your shortest cycle length and longest cycle length (or switch to Regular Cycle mode if your cycles rarely vary)."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 3,
-              "name": "Review your unsafe window and safe days across 3 cycles",
-              "text": "The calculator subtracts 18 from your shortest cycle for the first unsafe day and subtracts 11 from your longest cycle for the last unsafe day, displaying color-coded safe and fertile days."
-            }
-          ]
+          "@type": "Question",
+          "name": "Can I get pregnant during my period or right after my period ends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, it is possible, especially if you have shorter cycles (21 to 25 days) or longer bleeding (6 to 7 days). Sperm can survive inside the female reproductive tract for up to 5 days, so intercourse near the end of your period can still fertilise an egg if you ovulate early on Day 9 or Day 10."
+          }
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://migynaeapp.com/tools/safe-period-calculator#breadcrumb",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://migynaeapp.com/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Free Tools",
-              "item": "https://migynaeapp.com/tools"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "Safe Period Calculator",
-              "item": "https://migynaeapp.com/tools/safe-period-calculator"
-            }
-          ]
+          "@type": "Question",
+          "name": "How reliable is the safe period calculator as birth control?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With typical real-world use, calendar-based fertility awareness methods have a failure rate of roughly 12% to 24% per year (meaning 12 to 24 out of 100 women become pregnant within a year). Even with perfect tracking, illness, stress, or travel can delay ovulation. Safe period tracking also provides zero protection against STIs."
+          }
         },
         {
-          "@type": "FAQPage",
-          "@id": "https://migynaeapp.com/tools/safe-period-calculator#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Which days are considered safe to avoid pregnancy in a 28-day cycle?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "In a consistent 28-day cycle using the Ogino-Knaus formula, Days 1 to 9 and Days 18 to 28 are typically classified as lower-fertility (safe) days, while Days 10 to 17 are unsafe fertile days. Under the stricter Standard Days Method (for cycles between 26 and 32 days), Days 8 through 19 are treated as unsafe to add a wider buffer."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How is the safe period calculated for irregular or variable cycles?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The Ogino-Knaus calendar method uses at least 6 to 12 tracked cycles: subtract 18 from your shortest cycle to find the first unsafe day, and subtract 11 from your longest cycle to find the last unsafe day. If your cycles vary by more than 7 days—or you have PCOS—calendar methods become unreliable because ovulation can shift unexpectedly."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Can I get pregnant during my period or right after my period ends?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, it is possible, especially if you have shorter cycles (21 to 25 days) or longer bleeding (6 to 7 days). Sperm can survive inside the female reproductive tract for up to 5 days, so intercourse near the end of your period can still fertilise an egg if you ovulate early on Day 9 or Day 10."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How reliable is the safe period calculator as birth control?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "With typical real-world use, calendar-based fertility awareness methods have a failure rate of roughly 12% to 24% per year (meaning 12 to 24 out of 100 women become pregnant within a year). Even with perfect tracking, illness, stress, or travel can delay ovulation. Safe period tracking also provides zero protection against STIs."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Are days right before my period truly safe?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The late luteal phase (the 7 to 10 days immediately before your next period starts) is biologically the lowest-fertility part of a cycle ONLY if you have already ovulated and the egg has disintegrated. The risk occurs when stress or hormonal shifts delay ovulation later than expected, turning a presumed safe day into a fertile day."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Should I use the safe period method if I have PCOS or just gave birth?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. Doctors advise against relying on calendar or safe period calculators if you have PCOS/PCOD, irregular cycles outside 26 to 32 days, are postpartum or breastfeeding, recently stopped hormonal pills or took an emergency contraceptive pill, or are approaching perimenopause. Consult a gynaecologist for reliable contraception."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "Are days right before my period truly safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The late luteal phase (the 7 to 10 days immediately before your next period starts) is biologically the lowest-fertility part of a cycle ONLY if you have already ovulated and the egg has disintegrated. The risk occurs when stress or hormonal shifts delay ovulation later than expected, turning a presumed safe day into a fertile day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use the safe period method if I have PCOS or just gave birth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Doctors advise against relying on calendar or safe period calculators if you have PCOS/PCOD, irregular cycles outside 26 to 32 days, are postpartum or breastfeeding, recently stopped hormonal pills or took an emergency contraceptive pill, or are approaching perimenopause. Consult a gynaecologist for reliable contraception."
+          }
         }
       ]
     }
+  ]
+}
     </script>
 
     <link rel="stylesheet" href="/css/index.min.css">
@@ -527,6 +514,20 @@
             .sp-shell { grid-template-columns: 1fr; }
             body { background: #fff; }
         }
+        /* Interactive App Demo Frame */
+        .tl-demo { display: flex; flex-direction: column; align-items: center; padding: 12px 0 28px; }
+        .tl-demo iframe {
+            width: 100%; max-width: 414px; min-height: 760px; border: 0; border-radius: 32px;
+            box-shadow: 0 14px 44px rgba(90, 60, 120, 0.22); background: #e7d9ec; display: block;
+        }
+        .tl-demo-note {
+            max-width: 450px; text-align: center; font-size: 0.86rem; color: #5d6474;
+            margin: 16px auto 0; line-height: 1.55;
+        }
+        @media (max-width: 640px) {
+            .tl-demo { padding: 8px 0 22px; }
+            .tl-demo iframe { min-height: 740px; border-radius: 26px; }
+        }
     </style>
 </head>
 <body>
@@ -625,13 +626,13 @@
                     </ol>
                 </nav>
                 <span class="sp-eyebrow"><i class="fas fa-shield-alt"></i> Fertility Awareness &amp; Rhythm Tool</span>
-                <h1>Free Safe Period Calculator &amp; Safe Days Calendar</h1>
+                <h1>Safe Period Calculator &amp; Safe Days Calendar</h1>
                 <p class="sp-hero-sub">
-                    Estimate your lower-fertility safe days and higher-fertility unsafe window across your next 3 menstrual cycles using the clinically established Ogino-Knaus &amp; Standard Days calendar formulas.
+                    Preview your current higher-fertility unsafe window in the interactive MiGynae tracker below, and unlock your full 3-cycle safe &amp; unsafe calendar, cycle regularity alerts, and reminders inside the MiGynae app.
                 </p>
                 <div class="sp-reviewer-bar">
-                    <i class="fas fa-user-md"></i>
-                    <span>Medically reviewed by <strong>Dr. Shuchita Batra, MBBS, MD (OB-GYN)</strong> &middot; Updated 11 Dec 2026</span>
+                    <i class="fas fa-info-circle"></i>
+                    <span>Rough estimate only — not guaranteed birth control. Log at least 3 cycles in the MiGynae app &amp; consult a doctor.</span>
                 </div>
             </div>
         </div>
@@ -639,169 +640,13 @@
 
     <main id="mainContent">
         <div class="sp-app-wrap">
-            <section class="sp-shell" aria-label="Interactive Safe Period Calculator">
-                <!-- Left Panel: Inputs -->
-                <form class="sp-panel" id="spForm" novalidate>
-                    <div class="sp-panel-head">
-                        <h2><i class="fas fa-sliders-h"></i> Your Cycle History</h2>
-                        <span class="sp-private-badge"><i class="fas fa-lock"></i> 100% Private</span>
-                    </div>
-
-                    <div class="sp-field">
-                        <label class="sp-label" for="spLmp">
-                            <span>First day of your last period</span>
-                            <span class="sp-label-hint">Day 1 of bleeding</span>
-                        </label>
-                        <input type="date" id="spLmp" class="sp-date-input" required>
-                        <div class="sp-quick-dates" aria-label="Quick start presets">
-                            <button type="button" class="sp-chip" data-days-ago="0">Today</button>
-                            <button type="button" class="sp-chip" data-days-ago="5">5 days ago</button>
-                            <button type="button" class="sp-chip" data-days-ago="10">10 days ago</button>
-                            <button type="button" class="sp-chip" data-days-ago="14">14 days ago</button>
-                        </div>
-                    </div>
-
-                    <div class="sp-mode-tabs" role="tablist" aria-label="Cycle regularity mode">
-                        <button type="button" class="sp-mode-btn is-active" data-mode="variable" role="tab" aria-selected="true">Variable Cycles (Best)</button>
-                        <button type="button" class="sp-mode-btn" data-mode="regular" role="tab" aria-selected="false">Regular Cycle</button>
-                    </div>
-
-                    <div id="paneVariable">
-                        <div class="sp-field">
-                            <label class="sp-label" for="spShort">
-                                <span>Shortest cycle (past 6–12 mo)</span>
-                                <span class="sp-label-hint">Sets unsafe start</span>
-                            </label>
-                            <div class="sp-stepper">
-                                <button type="button" class="sp-step-btn" data-target="spShort" data-delta="-1" aria-label="Decrease shortest cycle">&minus;</button>
-                                <div class="sp-val-box"><strong id="spShortVal">26</strong>days</div>
-                                <button type="button" class="sp-step-btn" data-target="spShort" data-delta="1" aria-label="Increase shortest cycle">+</button>
-                            </div>
-                            <input type="range" id="spShort" class="sp-range" min="21" max="40" value="26">
-                            <div class="sp-range-scale"><span>21d</span><span>28d</span><span>40d</span></div>
-                        </div>
-
-                        <div class="sp-field">
-                            <label class="sp-label" for="spLong">
-                                <span>Longest cycle (past 6–12 mo)</span>
-                                <span class="sp-label-hint">Sets unsafe end</span>
-                            </label>
-                            <div class="sp-stepper">
-                                <button type="button" class="sp-step-btn" data-target="spLong" data-delta="-1" aria-label="Decrease longest cycle">&minus;</button>
-                                <div class="sp-val-box"><strong id="spLongVal">30</strong>days</div>
-                                <button type="button" class="sp-step-btn" data-target="spLong" data-delta="1" aria-label="Increase longest cycle">+</button>
-                            </div>
-                            <input type="range" id="spLong" class="sp-range" min="21" max="45" value="30">
-                            <div class="sp-range-scale"><span>21d</span><span>30d</span><span>45d</span></div>
-                        </div>
-                    </div>
-
-                    <div id="paneRegular" style="display:none;">
-                        <div class="sp-field">
-                            <label class="sp-label" for="spAvg">
-                                <span>Usual cycle length</span>
-                                <span class="sp-label-hint">Day 1 to next Day 1</span>
-                            </label>
-                            <div class="sp-stepper">
-                                <button type="button" class="sp-step-btn" data-target="spAvg" data-delta="-1" aria-label="Decrease cycle length">&minus;</button>
-                                <div class="sp-val-box"><strong id="spAvgVal">28</strong>days</div>
-                                <button type="button" class="sp-step-btn" data-target="spAvg" data-delta="1" aria-label="Increase cycle length">+</button>
-                            </div>
-                            <input type="range" id="spAvg" class="sp-range" min="21" max="45" value="28">
-                            <div class="sp-range-scale"><span>21d</span><span>28d</span><span>45d</span></div>
-                        </div>
-                    </div>
-
-                    <div class="sp-field">
-                        <label class="sp-label" for="spBleed">
-                            <span>Period bleeding duration</span>
-                            <span class="sp-label-hint">Usually 3–7 days</span>
-                        </label>
-                        <div class="sp-stepper">
-                            <button type="button" class="sp-step-btn" data-target="spBleed" data-delta="-1" aria-label="Decrease period duration">&minus;</button>
-                            <div class="sp-val-box"><strong id="spBleedVal">5</strong>days</div>
-                            <button type="button" class="sp-step-btn" data-target="spBleed" data-delta="1" aria-label="Increase period duration">+</button>
-                        </div>
-                        <input type="range" id="spBleed" class="sp-range" min="2" max="8" value="5">
-                    </div>
-
-                    <button type="submit" class="sp-calc-btn">
-                        <i class="fas fa-calendar-check"></i> Calculate Safe &amp; Unsafe Days
-                    </button>
-                </form>
-
-                <!-- Right Panel: Results -->
-                <div class="sp-panel" id="resultsPanel" aria-live="polite">
-                    <div class="sp-today-banner is-safe" id="todayBanner">
-                        <div>
-                            <div class="sp-today-title" id="todayTitle">Calculating cycle day...</div>
-                            <div class="sp-today-sub" id="todaySub">Based on your cycle history</div>
-                        </div>
-                        <span class="sp-sdm-pill" id="sdmBadge">Standard Days Eligible</span>
-                    </div>
-
-                    <div class="sp-warn-box" id="irregularWarn">
-                        <strong><i class="fas fa-exclamation-triangle"></i> High-Risk Variability Alert:</strong>
-                        Your cycle length falls outside the 26–32 day range or varies by more than 7 days. Calendar-based safe period estimates are <strong>not medically reliable</strong> for irregular cycles or PCOS. Consider taking our <a href="/tools/pcos-quiz">Free PCOS Quiz</a>, reading our <a href="/irregular-periods-pcos-india">Irregular Periods &amp; PCOS Guide</a>, and speaking with a gynaecologist about reliable contraception.
-                    </div>
-
-                    <div class="sp-cycle-tabs" role="tablist" aria-label="Choose predicted cycle">
-                        <button type="button" class="sp-ctab is-active" data-cidx="0">Current Cycle</button>
-                        <button type="button" class="sp-ctab" data-cidx="1">Next Cycle</button>
-                        <button type="button" class="sp-ctab" data-cidx="2">Cycle 3</button>
-                    </div>
-
-                    <div class="sp-kpi-grid">
-                        <div class="sp-kpi safe">
-                            <div class="sp-kpi-lbl">Pre-Ovulation Safe</div>
-                            <div class="sp-kpi-val" id="kpiPreSafe">--</div>
-                            <div class="sp-kpi-sub" id="kpiPreSub">Cycle Days 1–7</div>
-                        </div>
-                        <div class="sp-kpi unsafe">
-                            <div class="sp-kpi-lbl">Unsafe / Fertile Window</div>
-                            <div class="sp-kpi-val" id="kpiUnsafe">--</div>
-                            <div class="sp-kpi-sub" id="kpiUnsafeSub">Avoid unprotected sex</div>
-                        </div>
-                        <div class="sp-kpi post">
-                            <div class="sp-kpi-lbl">Post-Ovulation Safe</div>
-                            <div class="sp-kpi-val" id="kpiPostSafe">--</div>
-                            <div class="sp-kpi-sub" id="kpiPostSub">Lowest-risk phase</div>
-                        </div>
-                    </div>
-
-                    <div class="sp-cal-card">
-                        <div class="sp-cal-head">
-                            <div class="sp-cal-title" id="calRangeTitle">Cycle Calendar</div>
-                            <div class="sp-legend">
-                                <span class="sp-leg-item"><span class="sp-dot d-period"></span>Period</span>
-                                <span class="sp-leg-item"><span class="sp-dot d-safe"></span>Est. Safe</span>
-                                <span class="sp-leg-item"><span class="sp-dot d-unsafe"></span>Unsafe / Fertile</span>
-                                <span class="sp-leg-item"><span class="sp-dot d-ov"></span>Est. Ovulation</span>
-                            </div>
-                        </div>
-                        <div class="sp-days-grid" id="calGrid"></div>
-                    </div>
-
-                    <div class="sp-actions">
-                        <button type="button" class="sp-act-btn" id="btnIcs"><i class="fas fa-calendar-plus"></i> Save Unsafe Window Reminder (.ics)</button>
-                        <button type="button" class="sp-act-btn" id="btnPrint"><i class="fas fa-print"></i> Print Calendar</button>
-                    </div>
-
-                    <div class="sp-inline-cta">
-                        <div>
-                            <h3>Track real cycles accurately in the free MiGynae App</h3>
-                            <p>Log 6+ cycles, spot irregular shifts early, and ask verified Indian OB-GYNs privately about safe contraception—100% free.</p>
-                        </div>
-                        <div class="sp-inline-btns">
-                            <a href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" class="sp-store-pill android" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Android Free</a>
-                            <a href="https://apps.apple.com/in/app/migynae/id6748379521" class="sp-store-pill ios" target="_blank" rel="noopener"><i class="fab fa-apple"></i> iOS Free</a>
-                        </div>
-                    </div>
-                </div>
+            <section class="tl-demo" aria-label="Interactive Safe Period Calculator preview">
+                <iframe id="demoFrame" src="/demos/safe-period-calculator.html" title="Interactive preview of the MiGynae Safe Period Calculator" width="414" height="808"></iframe>
+                <p class="tl-demo-note">Limited single-cycle preview of the MiGynae Safe Period Calculator. Unlock your full 3-cycle color-coded safe &amp; fertile calendar, PCOS variability alerts, and smart reminders inside the MiGynae app.</p>
             </section>
 
             <div class="sp-safety-notice" role="note">
-                <strong>Important Medical Notice (OB-GYN Reviewed):</strong> No day of the menstrual cycle is 100% pregnancy-proof. Calendar-based safe period methods carry a <strong>12% to 24% typical-use annual failure rate</strong> because stress, travel, illness, or hormonal shifts can move ovulation unexpectedly—and rhythm tracking offers <strong>zero protection against STIs</strong>. Read our full clinical analysis: <a href="/safe-period-method-pregnancy">Does the Safe Period Method Actually Prevent Pregnancy?</a>
+                <strong>Important Medical Disclaimer:</strong> No day of the menstrual cycle is 100% pregnancy-proof. Calendar-based safe period methods carry a <strong>12% to 24% typical-use annual failure rate</strong> because stress, travel, illness, or hormonal shifts can move ovulation unexpectedly—and rhythm tracking offers <strong>zero protection against STIs</strong>. Read our full clinical analysis: <a href="/safe-period-method-pregnancy">Does the Safe Period Method Actually Prevent Pregnancy?</a>
             </div>
         </div>
 
@@ -1033,267 +878,24 @@
         </div>
     </footer>
 
-    <script>
+        <script>
         (function () {
-            var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-            var state = { mode: 'variable', activeCycle: 0, lastData: null };
-
-            var lmpEl = document.getElementById('spLmp');
-            var shortEl = document.getElementById('spShort');
-            var longEl = document.getElementById('spLong');
-            var avgEl = document.getElementById('spAvg');
-            var bleedEl = document.getElementById('spBleed');
-
-            function pad(n) { return String(n).padStart(2, '0'); }
-            function toIso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-            function addDays(d, n) { var r = new Date(d.getFullYear(), d.getMonth(), d.getDate()); r.setDate(r.getDate() + n); return r; }
-            function fmtShort(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
-            function fmtFull(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
-            function parseIso(s) {
-                var p = (s || '').split('-');
-                if (p.length !== 3) return addDays(new Date(), -5);
-                return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+            var f = document.getElementById('demoFrame');
+            if (!f) return;
+            function fit() {
+                try {
+                    var d = f.contentDocument;
+                    var ph = d.querySelector('.phone');
+                    if (!ph) return;
+                    var h = Math.ceil(ph.getBoundingClientRect().height) + 48;
+                    if (h > 400) f.style.height = h + 'px';
+                } catch (e) {}
             }
-            function diffDays(a, b) {
-                return Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / 86400000);
-            }
-
-            // Default LMP = 5 days ago
-            lmpEl.value = toIso(addDays(new Date(), -5));
-
-            function syncDisplays() {
-                var s = parseInt(shortEl.value, 10) || 26;
-                var l = parseInt(longEl.value, 10) || 30;
-                if (l < s) { l = s; longEl.value = l; }
-                document.getElementById('spShortVal').textContent = s;
-                document.getElementById('spLongVal').textContent = l;
-                document.getElementById('spAvgVal').textContent = parseInt(avgEl.value, 10) || 28;
-                document.getElementById('spBleedVal').textContent = parseInt(bleedEl.value, 10) || 5;
-            }
-
-            function compute() {
-                syncDisplays();
-                var lmp = parseIso(lmpEl.value);
-                var bleed = parseInt(bleedEl.value, 10) || 5;
-                var shortest, longest, avgLen;
-                if (state.mode === 'regular') {
-                    avgLen = parseInt(avgEl.value, 10) || 28;
-                    shortest = avgLen;
-                    longest = avgLen;
-                } else {
-                    shortest = parseInt(shortEl.value, 10) || 26;
-                    longest = parseInt(longEl.value, 10) || 30;
-                    avgLen = Math.round((shortest + longest) / 2);
-                }
-
-                // Ogino-Knaus Calendar Rhythm Method
-                var unsafeStartDay = Math.max(1, shortest - 18);
-                var unsafeEndDay = Math.min(longest, longest - 11);
-                if (unsafeEndDay < unsafeStartDay) unsafeEndDay = unsafeStartDay;
-                var estOvDay = Math.max(unsafeStartDay, Math.min(unsafeEndDay, avgLen - 14));
-
-                var sdmEligible = (shortest >= 26 && longest <= 32 && (longest - shortest) <= 6);
-                var isIrregular = (shortest < 25 || longest > 35 || (longest - shortest) > 7);
-
-                var warnEl = document.getElementById('irregularWarn');
-                warnEl.classList.toggle('is-visible', isIrregular);
-
-                var sdmBadge = document.getElementById('sdmBadge');
-                if (sdmEligible) {
-                    sdmBadge.textContent = 'SDM Eligible (26–32d)';
-                } else if (isIrregular) {
-                    sdmBadge.textContent = 'High Variability — Caution';
-                } else {
-                    sdmBadge.textContent = 'Ogino-Knaus Method';
-                }
-
-                // Cycle offset
-                var cycleStart = addDays(lmp, state.activeCycle * avgLen);
-                var cycleLen = avgLen;
-                var unsafeStartDate = addDays(cycleStart, unsafeStartDay - 1);
-                var unsafeEndDate = addDays(cycleStart, unsafeEndDay - 1);
-                var preSafeEndDate = addDays(cycleStart, Math.max(0, unsafeStartDay - 2));
-                var postSafeStartDate = addDays(cycleStart, unsafeEndDay);
-                var cycleEndDate = addDays(cycleStart, cycleLen - 1);
-
-                // KPI cards
-                if (unsafeStartDay <= 1) {
-                    document.getElementById('kpiPreSafe').textContent = 'None';
-                    document.getElementById('kpiPreSub').textContent = 'Short cycle — fertile early';
-                } else {
-                    document.getElementById('kpiPreSafe').textContent = fmtShort(cycleStart) + ' – ' + fmtShort(preSafeEndDate);
-                    document.getElementById('kpiPreSub').textContent = 'Cycle Days 1–' + (unsafeStartDay - 1);
-                }
-
-                document.getElementById('kpiUnsafe').textContent = fmtShort(unsafeStartDate) + ' – ' + fmtShort(unsafeEndDate);
-                document.getElementById('kpiUnsafeSub').textContent = 'Cycle Days ' + unsafeStartDay + '–' + unsafeEndDay + ' (' + (unsafeEndDay - unsafeStartDay + 1) + ' days)';
-
-                if (unsafeEndDay >= cycleLen) {
-                    document.getElementById('kpiPostSafe').textContent = 'Very brief';
-                    document.getElementById('kpiPostSub').textContent = 'Track longer cycles closely';
-                } else {
-                    document.getElementById('kpiPostSafe').textContent = fmtShort(postSafeStartDate) + ' – ' + fmtShort(cycleEndDate);
-                    document.getElementById('kpiPostSub').textContent = 'Cycle Days ' + (unsafeEndDay + 1) + '–' + cycleLen;
-                }
-
-                // Today's status banner (always calculated against Cycle 0 / actual today)
-                var today = new Date();
-                var cdToday = diffDays(today, lmp) + 1;
-                var tb = document.getElementById('todayBanner');
-                tb.className = 'sp-today-banner';
-                if (cdToday >= 1 && cdToday <= longest) {
-                    if (cdToday >= unsafeStartDay && cdToday <= unsafeEndDay) {
-                        tb.classList.add('is-unsafe');
-                        document.getElementById('todayTitle').textContent = 'Today (Cycle Day ' + cdToday + '): Estimated UNSAFE / Fertile Day';
-                        document.getElementById('todaySub').textContent = 'Higher chance of pregnancy — use condoms or avoid unprotected intercourse.';
-                    } else if (cdToday <= bleed) {
-                        tb.classList.add('is-period');
-                        document.getElementById('todayTitle').textContent = 'Today (Cycle Day ' + cdToday + '): Period Days (Lower Fertility)';
-                        document.getElementById('todaySub').textContent = 'Fertile window estimated to begin on ' + fmtShort(addDays(lmp, unsafeStartDay - 1)) + '.';
-                    } else {
-                        tb.classList.add('is-safe');
-                        document.getElementById('todayTitle').textContent = 'Today (Cycle Day ' + cdToday + '): Estimated Safe Day (Lower Fertility)';
-                        document.getElementById('todaySub').textContent = cdToday < unsafeStartDay
-                            ? 'Unsafe fertile window begins on ' + fmtShort(addDays(lmp, unsafeStartDay - 1)) + '.'
-                            : 'Post-ovulation phase. Next period expected around ' + fmtShort(addDays(lmp, avgLen)) + '.';
-                    }
-                } else {
-                    tb.classList.add('is-info');
-                    document.getElementById('todayTitle').textContent = 'Cycle Map Ready (' + shortest + (longest !== shortest ? '–' + longest : '') + '-day cycle)';
-                    document.getElementById('todaySub').textContent = 'Showing Cycle ' + (state.activeCycle + 1) + ' starting ' + fmtFull(cycleStart) + '.';
-                }
-
-                // Calendar Grid
-                document.getElementById('calRangeTitle').textContent = 'Cycle ' + (state.activeCycle + 1) + ': ' + fmtFull(cycleStart) + ' – ' + fmtFull(cycleEndDate);
-                var grid = document.getElementById('calGrid');
-                grid.innerHTML = '';
-                DOW.forEach(function (d) {
-                    var el = document.createElement('div');
-                    el.className = 'sp-dow';
-                    el.textContent = d;
-                    grid.appendChild(el);
-                });
-                var leadBlanks = cycleStart.getDay();
-                for (var b = 0; b < leadBlanks; b++) {
-                    var blank = document.createElement('div');
-                    blank.className = 'sp-day empty';
-                    grid.appendChild(blank);
-                }
-                var todayIso = toIso(today);
-                for (var cd = 1; cd <= cycleLen; cd++) {
-                    var dt = addDays(cycleStart, cd - 1);
-                    var cell = document.createElement('div');
-                    var cls = 't-safe';
-                    if (cd === estOvDay) cls = 't-ov';
-                    else if (cd >= unsafeStartDay && cd <= unsafeEndDay) cls = 't-unsafe';
-                    else if (cd <= bleed) cls = 't-period';
-                    cell.className = 'sp-day ' + cls + (toIso(dt) === todayIso ? ' is-today' : '');
-                    cell.innerHTML = '<span>' + dt.getDate() + ' ' + MONTHS[dt.getMonth()] + '</span><span class="sp-day-cd">D' + cd + '</span>';
-                    cell.title = fmtFull(dt) + ' (Cycle Day ' + cd + ')';
-                    grid.appendChild(cell);
-                }
-
-                state.lastData = {
-                    unsafeStartDate: unsafeStartDate,
-                    unsafeEndDate: unsafeEndDate,
-                    cycleStart: cycleStart,
-                    avgLen: avgLen
-                };
-            }
-
-            function downloadIcs() {
-                if (!state.lastData) return;
-                var s = state.lastData.unsafeStartDate;
-                var e = addDays(state.lastData.unsafeEndDate, 1);
-                var ds = s.getFullYear() + pad(s.getMonth() + 1) + pad(s.getDate());
-                var de = e.getFullYear() + pad(e.getMonth() + 1) + pad(e.getDate());
-                var ics = [
-                    'BEGIN:VCALENDAR',
-                    'VERSION:2.0',
-                    'PRODID:-//MiGynae//Safe Period Calculator//EN',
-                    'BEGIN:VEVENT',
-                    'DTSTART;VALUE=DATE:' + ds,
-                    'DTEND;VALUE=DATE:' + de,
-                    'SUMMARY:MiGynae — Estimated Unsafe / Fertile Window',
-                    'DESCRIPTION:Higher-fertility window estimated by MiGynae Safe Period Calculator (migynaeapp.com/tools/safe-period-calculator). Calendar methods are estimates only.',
-                    'END:VEVENT',
-                    'END:VCALENDAR'
-                ].join('\r\n');
-                var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-                var url = URL.createObjectURL(blob);
-                var a = document.createElement('a');
-                a.href = url;
-                a.download = 'migynae-safe-period-window.ics';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-            }
-
-            // Bindings
-            document.querySelectorAll('.sp-mode-btn').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    state.mode = btn.getAttribute('data-mode');
-                    document.querySelectorAll('.sp-mode-btn').forEach(function (b) {
-                        var act = b === btn;
-                        b.classList.toggle('is-active', act);
-                        b.setAttribute('aria-selected', act ? 'true' : 'false');
-                    });
-                    document.getElementById('paneVariable').style.display = state.mode === 'variable' ? 'block' : 'none';
-                    document.getElementById('paneRegular').style.display = state.mode === 'regular' ? 'block' : 'none';
-                    compute();
-                });
+            f.addEventListener('load', function () {
+                fit();
+                try { new ResizeObserver(fit).observe(f.contentDocument.querySelector('.phone')); } catch (e) { setInterval(fit, 500); }
             });
-
-            document.querySelectorAll('.sp-step-btn').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    var target = document.getElementById(btn.getAttribute('data-target'));
-                    var delta = parseInt(btn.getAttribute('data-delta'), 10);
-                    var next = Math.min(Number(target.max), Math.max(Number(target.min), Number(target.value) + delta));
-                    target.value = next;
-                    if (target === shortEl && Number(longEl.value) < next) longEl.value = next;
-                    if (target === longEl && Number(shortEl.value) > next) shortEl.value = next;
-                    compute();
-                });
-            });
-
-            [shortEl, longEl, avgEl, bleedEl].forEach(function (el) {
-                el.addEventListener('input', function () {
-                    if (el === shortEl && Number(longEl.value) < Number(shortEl.value)) longEl.value = shortEl.value;
-                    if (el === longEl && Number(shortEl.value) > Number(longEl.value)) shortEl.value = longEl.value;
-                    compute();
-                });
-            });
-            lmpEl.addEventListener('change', compute);
-
-            document.querySelectorAll('.sp-chip').forEach(function (chip) {
-                chip.addEventListener('click', function () {
-                    lmpEl.value = toIso(addDays(new Date(), -Number(chip.getAttribute('data-days-ago'))));
-                    compute();
-                });
-            });
-
-            document.querySelectorAll('.sp-ctab').forEach(function (tab) {
-                tab.addEventListener('click', function () {
-                    state.activeCycle = Number(tab.getAttribute('data-cidx')) || 0;
-                    document.querySelectorAll('.sp-ctab').forEach(function (t) { t.classList.toggle('is-active', t === tab); });
-                    compute();
-                });
-            });
-
-            document.getElementById('spForm').addEventListener('submit', function (e) {
-                e.preventDefault();
-                compute();
-                if (window.innerWidth <= 920) document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-                if (typeof gtag === 'function') gtag('event', 'tool_calculated', { tool_name: 'safe_period_calculator', mode: state.mode });
-            });
-
-            document.getElementById('btnIcs').addEventListener('click', downloadIcs);
-            document.getElementById('btnPrint').addEventListener('click', function () { window.print(); });
-            compute();
         })();
-
         (function () {
             var toggle = document.querySelector('.mobile-menu');
             var nav = document.querySelector('.nav-links');
