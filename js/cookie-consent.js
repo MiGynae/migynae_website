@@ -392,13 +392,94 @@
     }
   }
 
+  var APPLE_APP_ID = '6743377052';
+
+  function isMiGynaePlayUrl(rawHref) {
+    if (!rawHref) return false;
+    var withoutHash = rawHref.split('#')[0];
+    var qIdx = withoutHash.indexOf('?');
+    if (qIdx === -1) return false;
+    var base = withoutHash.slice(0, qIdx);
+    if (!/^https?:\/\/play\.google\.com\/store\/apps\/details\/?$/i.test(base)) return false;
+    var parts = withoutHash.slice(qIdx + 1).split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf('=');
+      var k = (eq === -1 ? parts[i] : parts[i].slice(0, eq)).toLowerCase();
+      var v = eq === -1 ? '' : parts[i].slice(eq + 1);
+      if (k === 'id' && v === PLAY_APP_ID) return true;
+    }
+    return false;
+  }
+
+  function isMiGynaeAppStoreUrl(rawHref) {
+    if (!rawHref) return false;
+    return /^https?:\/\/apps\.apple\.com\//i.test(rawHref) && rawHref.indexOf('id' + APPLE_APP_ID) !== -1;
+  }
+
+  function getAttributionWindow() {
+    try {
+      if (window.self !== window.top && window.top && typeof window.top.gtag === 'function') {
+        // Verify same-origin access before using parent window
+        void window.top.location.pathname;
+        return window.top;
+      }
+    } catch (e) {
+      // Cross-origin iframe; fall back to current window
+    }
+    return window;
+  }
+
+  function trackStoreClick(anchor, referrerStr) {
+    if (!anchor || !anchor.getAttribute) return;
+    var rawHref = anchor.getAttribute('href');
+    if (!rawHref) return;
+
+    var eventName = '';
+    if (isMiGynaePlayUrl(rawHref)) {
+      eventName = 'play_store_click';
+    } else if (isMiGynaeAppStoreUrl(rawHref)) {
+      eventName = 'app_store_click';
+    } else {
+      return;
+    }
+
+    var targetWin = getAttributionWindow();
+    if (targetWin['ga-disable-' + GA_ID] || typeof targetWin.gtag !== 'function') return;
+
+    var inIframe = targetWin !== window;
+    var pagePath = '';
+    try {
+      pagePath = targetWin.location.pathname || '/';
+    } catch (e) {
+      pagePath = '/';
+    }
+    var ctaText = '';
+    try {
+      ctaText = (anchor.textContent || anchor.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    } catch (e) {
+      ctaText = '';
+    }
+
+    targetWin.gtag('event', eventName, {
+      page_path: pagePath,
+      cta_context: inIframe ? 'demo_iframe' : 'page',
+      cta_text: ctaText || eventName,
+      has_ad_referrer: Boolean(referrerStr),
+      transport_type: 'beacon'
+    });
+  }
+
   function onPlayLinkInteraction(event) {
     var referrerStr = getActivePlayReferrer();
-    if (!referrerStr) return;
     var target = event.target;
     while (target && target !== document && target.nodeType === 1) {
       if (target.tagName && target.tagName.toUpperCase() === 'A') {
-        decorateAnchor(target, referrerStr);
+        if (referrerStr) {
+          decorateAnchor(target, referrerStr);
+        }
+        if (event.type === 'click' || (event.type === 'auxclick' && event.button === 1)) {
+          trackStoreClick(target, referrerStr);
+        }
         break;
       }
       target = target.parentNode;
