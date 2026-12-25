@@ -4,6 +4,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<script src="/js/cookie-consent.js"></script>
 <title>Try the Period Tracker | MiGynae App</title>
 <style>
   :root{
@@ -42,14 +43,23 @@
   .ptr::after{content:"";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--coral-d);border-bottom:0;}
   @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
 
+  /* SETUP SCREEN (from NEW Period_Tracker_Interactive_share.html + cycle length) */
+  .setup-body{padding:20px 20px 24px;background:#fff;min-height:720px;}
+  .setup-lbl{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--coral-d);margin:0 0 9px;}
+  .setup-chip{display:inline-block;background:var(--coralbg);border:2px solid transparent;border-radius:13px;padding:9px 14px;margin:0 7px 7px 0;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;user-select:none;}
+  .setup-chip.sel{border-color:var(--coral-d);background:#fff;box-shadow:0 2px 10px rgba(212,97,111,.18);color:var(--coral-d);}
+  .setup-disc{background:var(--coralbg);border-radius:12px;padding:12px 14px;font-size:11.5px;color:#8a5560;line-height:1.55;margin:16px 0;}
+  .setup-disc b{color:var(--coral-d);}
+  .okbtn{background:var(--coral-d);color:#fff;text-align:center;font-size:16px;font-weight:700;padding:15px;border-radius:30px;cursor:pointer;box-shadow:0 6px 16px rgba(212,97,111,.28);}
+
   /* CALENDAR */
-  .cal{background:#fff;min-height:760px;position:relative;padding-bottom:116px;}
-  .cal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 4px;gap:8px;}
+  .cal{background:#fff;min-height:760px;position:relative;padding-bottom:108px;}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 4px;}
   .cal-head .cd{font-size:21px;font-weight:700;color:var(--ink);}
-  .cal-head .head-r{display:flex;align-items:center;gap:8px;}
-  .today-btn{display:none;border:1.5px solid var(--coral-d);background:#fff;color:var(--coral-d);font-family:var(--sans);font-size:11px;font-weight:700;padding:5px 10px;border-radius:16px;cursor:pointer;}
+  .cal-head .head-r{display:flex;align-items:center;gap:7px;}
+  .setup-edit{border:1px solid #ecc6ce;background:#fff;color:var(--coral-d);font-size:11px;font-weight:700;padding:5px 9px;border-radius:14px;cursor:pointer;}
+  .today-btn{display:none;border:none;background:var(--coralbg);color:var(--coral-d);font-size:11px;font-weight:700;padding:6px 10px;border-radius:14px;cursor:pointer;}
   .today-btn.on{display:inline-block;}
-  .cal-head .pic{width:34px;height:34px;border-radius:50%;background:var(--coralbg);flex:none;}
   .dpbar{display:flex;align-items:center;gap:8px;margin:8px 16px 2px;background:var(--coralbg);padding:7px 9px;border-radius:12px;}
   .dpbar input[type="date"]{flex:1;min-width:0;border:1.5px solid #eed6dc;border-radius:9px;padding:6px 9px;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink);background:#fff;}
   .dpbar .dpbtn{border:none;background:var(--coral-d);color:#fff;font-family:var(--sans);font-size:12px;font-weight:700;padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap;}
@@ -68,14 +78,12 @@
   .cell.today .num{border:2px solid var(--coral-d);font-weight:700;}
   .cell.ov .num{border:2px solid var(--teal);color:var(--teal);font-weight:700;}
   .cell.exp .num{border:2px dashed var(--coral);color:var(--coral-d);}
-  .cell.mut.exp .num{opacity:.75;}
-  .cell.mut.ov .num{opacity:.75;}
   .cell .dots{position:absolute;bottom:2px;display:flex;gap:2px;}
   .cell .dot{width:5px;height:5px;border-radius:50%;}
-  .seed{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;top:5px;left:9px;box-shadow:5px 2px 0 #fff,-3px 4px 0 #fff;opacity:.85;}
+  .seed{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;top:11px;left:14px;box-shadow:5px 3px 0 #fff,-4px 4px 0 #fff;opacity:.8;}
 
   /* LEGEND */
-  .legend{margin:14px 16px 0;background:var(--coralbg);border-radius:14px;padding:12px 14px;}
+  .legend{margin:12px 16px 0;background:var(--coralbg);border-radius:14px;padding:12px 14px;}
   .legend .lt{font-size:11px;font-weight:700;color:var(--coral-d);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
   .legend .items{display:flex;flex-wrap:wrap;gap:8px 12px;}
   .lg{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#6a5560;}
@@ -88,17 +96,17 @@
   .lg .m.flow{background:linear-gradient(90deg,var(--light),var(--med),var(--heavy));}
 
   /* FAB */
-  .fab{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:66px;height:66px;border-radius:50%;background:var(--coral-d);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(212,97,111,.45);z-index:3;}
+  .fab{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;background:var(--coral-d);color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(212,97,111,.45);z-index:3;}
   .fab-ring{position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--coral);animation:pulse 1.4s infinite;}
-  .fab-tip{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);background:var(--coral-d);color:#fff;font-size:11.5px;font-weight:600;padding:7px 12px;border-radius:12px;white-space:nowrap;z-index:3;}
+  .fab-tip{position:absolute;bottom:94px;left:50%;transform:translateX(-50%);background:var(--coral-d);color:#fff;font-size:11.5px;font-weight:600;padding:7px 12px;border-radius:12px;white-space:nowrap;z-index:3;}
   .fab-tip::after{content:"";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--coral-d);border-bottom:0;}
-  .cal-tip{text-align:center;font-size:12px;color:var(--coral-d);background:var(--coralbg);margin:14px 16px 0;padding:10px;border-radius:10px;font-weight:600;}
+  .cal-tip{text-align:center;font-size:12px;color:var(--coral-d);background:var(--coralbg);margin:12px 16px 0;padding:10px;border-radius:10px;font-weight:600;}
 
   /* BOTTOM SHEET */
   .sheet-ov{position:absolute;inset:0;background:rgba(40,30,45,.4);display:none;z-index:8;}
   .sheet-ov.on{display:block;animation:fade .25s;}
-  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:20px 20px 24px;transform:translateY(110%);visibility:hidden;pointer-events:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;z-index:9;box-shadow:0 -10px 40px rgba(0,0,0,.2);}
-  .sheet.on{transform:translateY(0);visibility:visible;pointer-events:auto;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s;}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:20px 20px 24px;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:9;box-shadow:0 -10px 40px rgba(0,0,0,.2);}
+  .sheet.on{transform:translateY(0);}
   .sheet .handle{width:44px;height:5px;border-radius:3px;background:#e7dde4;margin:0 auto 16px;}
   .sheet .sdate{font-size:19px;font-weight:700;margin-bottom:18px;}
   .sheet .sl{font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--coral-d);text-transform:uppercase;margin-bottom:10px;}
@@ -111,21 +119,21 @@
   .opt .od.red{background:var(--red);} .opt .od.brown{background:var(--brown);}
   .sheet .rm{font-size:11px;color:#aaa;margin:-6px 0 14px;}
   .savebtn{background:var(--coral-d);color:#fff;text-align:center;font-size:16px;font-weight:700;padding:16px;border-radius:30px;cursor:pointer;}
-  .clearbtn{display:none;margin-top:10px;width:100%;border:none;background:none;color:var(--muted);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:4px;}
+  .clearbtn{display:none;margin-top:10px;width:100%;background:none;border:none;color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:underline;}
   .clearbtn.on{display:block;}
 
   /* LOCK + CONVERT (shared) */
-  .predict-cta{display:none;margin:14px 16px 0;background:linear-gradient(135deg,#d4616f,#b06aa0);color:#fff;border-radius:14px;padding:15px 16px;text-align:center;cursor:pointer;box-shadow:0 6px 16px rgba(212,97,111,.3);}
+  .predict-cta{display:none;margin:12px 16px 0;background:linear-gradient(135deg,#d4616f,#b06aa0);color:#fff;border-radius:14px;padding:14px 16px;text-align:center;cursor:pointer;box-shadow:0 6px 16px rgba(212,97,111,.3);}
   .predict-cta.on{display:block;}
   .predict-cta .t1{font-size:14.5px;font-weight:700;}
   .predict-cta .t2{font-size:11.5px;opacity:.92;margin-top:2px;}
-  .ov2{position:absolute;inset:0;background:rgba(40,30,45,.55);display:none;align-items:center;justify-content:center;padding:26px;z-index:12;}
+  .ov2{position:absolute;inset:0;background:rgba(40,30,45,.55);display:none;align-items:center;justify-content:center;padding:24px;z-index:12;}
   .ov2.on{display:flex;animation:fade .3s;}
-  .pop{background:#fff;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);}
-  .pop .ck{width:58px;height:58px;border-radius:50%;background:var(--coralbg);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 14px;}
-  .pop h3{font-size:19px;font-weight:700;color:#333;margin-bottom:10px;}
-  .pop p{font-size:12.5px;color:#666;line-height:1.6;margin-bottom:10px;}
-  .pop .cont{margin-top:6px;background:var(--coral-d);color:#fff;border:none;cursor:pointer;font-size:15px;font-weight:600;padding:14px;border-radius:30px;width:100%;}
+  .pop{background:#fff;border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);}
+  .pop .ck{width:56px;height:56px;border-radius:50%;background:var(--coralbg);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px;}
+  .pop h3{font-size:18.5px;font-weight:700;color:#333;margin-bottom:8px;}
+  .pop p{font-size:12.5px;color:#666;line-height:1.55;margin-bottom:10px;}
+  .pop .cont{margin-top:4px;background:var(--coral-d);color:#fff;border:none;cursor:pointer;font-size:15px;font-weight:600;padding:14px;border-radius:30px;width:100%;}
 
   .conv{background:linear-gradient(170deg,#fff,#fdeef0);padding:28px 22px 26px;text-align:center;min-height:760px;}
   .conv .tada{font-size:34px;}
@@ -148,9 +156,9 @@
   <section class="screen on intro" id="s0">
     <div>
       <div class="logo-badge"><img src="/images/demo/migynae-logo.webp" alt="MiGynae App logo" width="48" height="48"></div>
-      <div class="pill">Free Period &amp; Ovulation Tracker</div>
+      <div class="pill">Period &amp; Ovulation Tracker Preview</div>
       <h1>Never be caught off guard <em>again</em></h1>
-      <p>Log your period in a tap - and know your ovulation and next period in advance.</p>
+      <p>Log your period in a tap - and get a rough estimate of your ovulation and next period in advance.</p>
       <button class="btn" onclick="go('s1')">▶  Try it now</button>
       <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.mimedic.migynae" target="_blank" rel="noopener">Download the app now</a>
       <div class="hint">A quick preview - no sign-up needed</div>
@@ -163,16 +171,56 @@
     <div class="preview">
       <img src="/images/demo/app-journey-preview.jpg" alt="Where are you in your journey" width="440" height="956">
       <div class="ptr" style="top:45.5%;bottom:auto">Tap “Tracking my period”</div>
-      <div class="hot" style="top:49%;bottom:auto;left:5%;width:90%;height:13%" onclick="go('s2')"><div class="ring" style="position:absolute;inset:4px;border:3px solid var(--coral-d);border-radius:20px"></div></div>
+      <div class="hot" style="top:49%;bottom:auto;left:5%;width:90%;height:13%" onclick="go('ssetup')"><div class="ring" style="position:absolute;inset:4px;border:3px solid var(--coral-d);border-radius:20px"></div></div>
     </div>
   </section>
+
+  <!-- 1b SETUP (asked when you open the period tracker in the app) -->
+  <section class="screen" id="ssetup">
+    <div class="topbar"><span>MiGynae</span><span style="opacity:.8">· preview</span><button class="b" onclick="go('s0')">✕ exit</button></div>
+    <div class="setup-body">
+      <h2 style="font-family:var(--serif);font-size:23px;color:var(--ink);line-height:1.3;margin-bottom:6px;">Set up your period tracker</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.5;">Quick details to help estimate your cycle.</p>
+
+      <div class="setup-lbl">How long is your usual cycle? (days)</div>
+      <div id="clchips">
+        <span class="setup-chip" data-val="24" onclick="pickChip(this,'cl')">24</span>
+        <span class="setup-chip" data-val="26" onclick="pickChip(this,'cl')">26</span>
+        <span class="setup-chip sel" data-val="28" onclick="pickChip(this,'cl')">28</span>
+        <span class="setup-chip" data-val="30" onclick="pickChip(this,'cl')">30</span>
+        <span class="setup-chip" data-val="32" onclick="pickChip(this,'cl')">32</span>
+        <span class="setup-chip" data-val="35" onclick="pickChip(this,'cl')">35+</span>
+      </div>
+
+      <div class="setup-lbl" style="margin-top:14px;">How many days does your period usually last?</div>
+      <div id="durchips">
+        <span class="setup-chip" data-val="2" onclick="pickChip(this,'dur')">2</span>
+        <span class="setup-chip" data-val="3" onclick="pickChip(this,'dur')">3</span>
+        <span class="setup-chip" data-val="4" onclick="pickChip(this,'dur')">4</span>
+        <span class="setup-chip sel" data-val="5" onclick="pickChip(this,'dur')">5</span>
+        <span class="setup-chip" data-val="6" onclick="pickChip(this,'dur')">6</span>
+        <span class="setup-chip" data-val="7" onclick="pickChip(this,'dur')">7+</span>
+      </div>
+
+      <div class="setup-lbl" style="margin-top:14px;">Are your cycles regular?</div>
+      <div id="regchips">
+        <span class="setup-chip sel" data-val="regular" onclick="pickChip(this,'reg')">Yes, regular</span>
+        <span class="setup-chip" data-val="somewhat" onclick="pickChip(this,'reg')">Somewhat</span>
+        <span class="setup-chip" data-val="irregular" onclick="pickChip(this,'reg')">No, irregular</span>
+      </div>
+
+      <div class="setup-disc"><b>Please note:</b> this is only a rough estimate. For accurate predictions, log at least 3 periods in the MiGynae App to get results from your own cycle.</div>
+      <div class="okbtn" onclick="goCalendar()">Continue  →</div>
+    </div>
+  </section>
+
   <!-- 2 CALENDAR -->
   <section class="screen cal" id="s2">
     <div class="cal-head">
       <div class="cd" id="cycleDay">Cycle day 12</div>
       <div class="head-r">
+        <button type="button" class="setup-edit" onclick="go('ssetup')" id="cyclePill">28d cycle ✎</button>
         <button type="button" class="today-btn" id="todayBtn">Today</button>
-        <div class="pic"></div>
       </div>
     </div>
     <div class="dpbar">
@@ -196,6 +244,7 @@
         <div class="lg"><span class="m flow"></span>Flow &amp; spotting</div>
       </div>
     </div>
+    <div class="setup-disc" style="margin:12px 16px 0;">📊 Predictions here are a <b>rough estimate</b>. For a more accurate prediction, use the MiGynae App and <b>log at least 3 cycles</b> from your own pattern.</div>
     <div class="predict-cta" id="pcta" onclick="showLock()">
       <div class="t1" id="pctaT1">📲 When is my next period?</div>
       <div class="t2" id="pctaT2">See your ovulation day &amp; next period date in the app</div>
@@ -209,7 +258,7 @@
     <div>
       <div class="tada">🎉</div>
       <h2>Your prediction is waiting in the app</h2>
-      <p>Open the MiGynae App to see your ovulation day, fertile window and next period date - and get reminders before it arrives. Free.</p>
+      <p>Open the MiGynae App and log at least 3 cycles for personalized ovulation, fertile window and next period predictions — plus reminders before it arrives.</p>
       <div class="rate">
         <div class="it"><div class="n">4.6★</div><div class="s">735 reviews</div></div><div class="dv"></div>
         <div class="it"><div class="n">10K+</div><div class="s">downloads</div></div><div class="dv"></div>
@@ -220,7 +269,7 @@
         <a class="store alt" href="https://apps.apple.com/in/app/migynae/id6748379521" target="_blank" rel="noopener"><span class="ico"></span><span><small>DOWNLOAD ON</small>App Store</span></a>
       </div>
       <button class="replay" onclick="reset()">↻ Try the demo again</button>
-      <div class="disc">Preview for general wellbeing. Predictions are estimates and can vary; this does not replace medical advice.</div>
+      <div class="disc">Rough estimate only for general wellbeing. Cycles vary — for more accurate predictions, log at least 3 cycles in the app. This does not replace medical advice.</div>
     </div>
     <div class="foot" id="foot">© 2026 MiGynae · migynaeapp.com</div>
   </section>
@@ -251,6 +300,7 @@
     <div class="ck">🔒</div>
     <h3>Your cycle is taking shape</h3>
     <p>You've logged your period. <b>Want your ovulation day and your next period date?</b> See your full prediction - and get a reminder before it comes - in the MiGynae App.</p>
+    <div class="setup-disc" style="text-align:left;margin:4px 0 14px;">This is only a rough estimate. For accurate predictions, <b>log at least 3 periods in the MiGynae App</b> to get results from your own cycle.</div>
     <button class="cont" onclick="go('s3')">See my prediction in the app  →</button>
   </div></div>
 
@@ -281,11 +331,7 @@ function shortDate(dt){return MON[dt.getMonth()]+' '+dt.getDate()+', '+dt.getFul
 var initToday=getToday();
 var viewYear=initToday.getFullYear(), viewMonth=initToday.getMonth();
 var sampleStart=addDays(initToday,-11);
-var sampleMarks={};
-sampleMarks[keyFromDate(sampleStart)]={flow:'period',spot:null};
-sampleMarks[keyFromDate(addDays(sampleStart,1))]={flow:'period',spot:null};
-sampleMarks[keyFromDate(addDays(sampleStart,2))]={flow:'heavy',spot:'seed'};
-
+var setup={cl:28, dur:5, reg:'regular'};
 var saved={}; // iso -> {flow, spot}
 var currentKey=null;
 var sel={flow:null,spot:null};
@@ -293,6 +339,29 @@ var sel={flow:null,spot:null};
 var jumpDate=document.getElementById('jumpDate');
 jumpDate.value=keyFromDate(initToday);
 document.getElementById('foot').textContent='© '+initToday.getFullYear()+' MiGynae · migynaeapp.com';
+
+function buildSampleMarks(){
+  var m={};
+  var dLen=Math.min(7,Math.max(2,setup.dur||5));
+  for(var i=0;i<Math.min(dLen,3);i++){
+    m[keyFromDate(addDays(sampleStart,i))]={flow:(i===2?'heavy':'period'),spot:(i===2?'seed':null)};
+  }
+  return m;
+}
+
+function pickChip(el,group){
+  var box=group==='cl'?'clchips':(group==='dur'?'durchips':'regchips');
+  document.querySelectorAll('#'+box+' .setup-chip').forEach(function(c){c.classList.remove('sel');});
+  el.classList.add('sel');
+  if(group==='cl'){setup.cl=parseInt(el.dataset.val,10)||28;}
+  else if(group==='dur'){setup.dur=parseInt(el.dataset.val,10)||5;}
+  else if(group==='reg'){setup.reg=el.dataset.val||'regular';}
+}
+function goCalendar(){
+  document.getElementById('cyclePill').textContent=(setup.reg==='irregular'?'Irregular ✎':setup.cl+'d cycle ✎');
+  buildGrid();
+  go('s2');
+}
 
 function shiftMonth(delta){
   viewMonth+=delta;
@@ -340,31 +409,40 @@ function getActiveCycleStart(){
 function updateCycleSummary(){
   var today=getToday();
   var start=getActiveCycleStart();
+  var cl=setup.cl||28;
+  var ovOffset=Math.max(7,cl-14);
   var d=diffDays(today,start);
   var cdEl=document.getElementById('cycleDay');
   if(d>=0&&d<45){cdEl.textContent='Cycle day '+(d+1);}
-  else if(d>=45){cdEl.textContent='Cycle day '+((d%28)+1)+' (est.)';}
+  else if(d>=45){cdEl.textContent='Cycle day '+((d%cl)+1)+' (est.)';}
   else{cdEl.textContent='Starts '+MON[start.getMonth()]+' '+start.getDate();}
 
-  var ov=addDays(start,13);
-  var np=addDays(start,28);
-  document.getElementById('pctaT1').textContent='📲 Next period: ~'+shortDate(np);
-  document.getElementById('pctaT2').textContent='Est. ovulation '+shortDate(ov)+' · Full forecast in the app';
+  var ov=addDays(start,ovOffset);
+  var np=addDays(start,cl);
+  if(setup.reg==='irregular'){
+    document.getElementById('pctaT1').textContent='📲 Rough estimate: ~'+shortDate(np);
+    document.getElementById('pctaT2').textContent='Irregular cycles vary — log 3+ periods in the app';
+  } else {
+    document.getElementById('pctaT1').textContent='📲 Rough next period: ~'+shortDate(np);
+    document.getElementById('pctaT2').textContent='Rough ovulation '+shortDate(ov)+' ('+cl+'d cycle) · Log 3+ cycles in app';
+  }
 }
 
-function makeCell(cellDate,isMuted,todayKey,useSample,cycleStart){
+function makeCell(cellDate,isMuted,todayKey,useSample,sampleMarks,cycleStart){
   var iso=keyFromDate(cellDate);
   var c=document.createElement('div'); c.className='cell';
   if(isMuted)c.classList.add('mut');
   if(iso===todayKey)c.classList.add('today');
 
+  var cl=setup.cl||28;
+  var ovOffset=Math.max(7,cl-14);
   var entry=saved[iso]||(useSample?sampleMarks[iso]:null);
   if(entry&&entry.flow){
     c.classList.add(entry.flow);
   } else {
     var dSince=diffDays(cellDate,cycleStart);
-    if(dSince>=13&&(dSince%28)===13)c.classList.add('ov');
-    else if(dSince>=28&&(dSince%28)===0)c.classList.add('exp');
+    if(dSince>=ovOffset&&(dSince%cl)===ovOffset)c.classList.add('ov');
+    else if(dSince>=cl&&(dSince%cl)===0)c.classList.add('exp');
   }
 
   var num=document.createElement('div');
@@ -396,6 +474,7 @@ function buildGrid(){
   var today=getToday();
   var todayKey=keyFromDate(today);
   var useSample=getSavedCount()===0;
+  var sampleMarks=useSample?buildSampleMarks():{};
   var cycleStart=getActiveCycleStart();
   updateCycleSummary();
 
@@ -411,17 +490,17 @@ function buildGrid(){
 
   for(var i=firstDow-1;i>=0;i--){
     var pd=new Date(viewYear,viewMonth-1,prevMonthDays-i);
-    g.appendChild(makeCell(pd,true,todayKey,useSample,cycleStart));
+    g.appendChild(makeCell(pd,true,todayKey,useSample,sampleMarks,cycleStart));
   }
   for(var d=1;d<=daysInMonth;d++){
     var cd=new Date(viewYear,viewMonth,d);
-    g.appendChild(makeCell(cd,false,todayKey,useSample,cycleStart));
+    g.appendChild(makeCell(cd,false,todayKey,useSample,sampleMarks,cycleStart));
   }
   var totalCells=firstDow+daysInMonth;
   var trailing=(7-(totalCells%7))%7;
   for(var e=1;e<=trailing;e++){
     var nd=new Date(viewYear,viewMonth+1,e);
-    g.appendChild(makeCell(nd,true,todayKey,useSample,cycleStart));
+    g.appendChild(makeCell(nd,true,todayKey,useSample,sampleMarks,cycleStart));
   }
 }
 

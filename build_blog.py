@@ -217,10 +217,13 @@ def build_header_html(active_link, taxonomy, visible_categories, base_href="/"):
                     </ul>
                 </li>
             </ul>
-            <div class="mobile-menu" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="nav-right">
+                <a href="#download-app" class="nav-download-cta">Try MiGynae today</a>
+                <div class="mobile-menu" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
             </div>
         </nav>
     </header>"""
@@ -233,6 +236,12 @@ def build_footer_html(visible_categories):
                 <div class="footer-brand">
                     <h3>MiGynae</h3>
                     <p>Pregnancy and women&#39;s health companion app built for Indian mothers, with OB-GYN reviewed guides and free tracking tools.</p>
+                    <div class="footer-social">
+                        <a href="https://www.youtube.com/@MiGynaeApp" target="_blank" rel="noopener noreferrer" class="footer-social-link footer-social-youtube" aria-label="MiGynae on YouTube">
+                            <svg class="footer-social-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            <span>YouTube</span>
+                        </a>
+                    </div>
                 </div>
                 <div class="footer-section">
                     <h4>Quick Links</h4>
@@ -279,7 +288,7 @@ def build_footer_html(visible_categories):
     </footer>"""
 
 def build_app_cta_html():
-    return """        <div class="app-cta-banner">
+    return """        <div class="app-cta-banner" id="download-app">
             <h2>Download MiGynae – Your Pregnancy Care Companion</h2>
             <p>Track baby kicks, time contractions, access personalized Indian nutrition charts, and get OBGYN-backed answers every day.</p>
             <div class="app-cta-buttons">
@@ -890,7 +899,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
         },
         "author": {
             "@type": "Physician",
-            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)")
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MS (Obstetrics & Gynaecology)")
         },
         "publisher": {
             "@type": "Organization",
@@ -909,7 +918,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
     if post.get("medicalEntity"):
         reviewer_obj = {
             "@type": "Person",
-            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)"),
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MS (Obstetrics & Gynaecology)"),
             "jobTitle": "Obstetrician & Gynaecologist"
         }
         plain_words = len(re.sub(r"<[^>]+>", " ", post.get("content", "")).split())
@@ -1089,7 +1098,7 @@ def render_post_page(post, category, subcategory, taxonomy, visible_categories, 
 
             <div class="medical-reviewer-banner">
                 <i class="fas fa-user-md"></i>
-                <span>Medically reviewed by {escape_html(post.get('medicalReviewer', 'Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)'))}</span>
+                <span>Medically reviewed by {escape_html(post.get('medicalReviewer', 'Dr. Shuchita Batra, MBBS, MS (Obstetrics & Gynaecology)'))}</span>
             </div>
 
             <img src="/{post['image'].lstrip('/')}" alt="{escape_html(image_alt)}" class="post-banner" width="820" height="440">
@@ -1240,7 +1249,7 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
         },
         "author": {
             "@type": "Physician",
-            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)")
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MS (Obstetrics & Gynaecology)")
         },
         "publisher": {
             "@type": "Organization",
@@ -1259,7 +1268,7 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
     if post.get("medicalEntity"):
         reviewer_obj = {
             "@type": "Person",
-            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)"),
+            "name": post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MS (Obstetrics & Gynaecology)"),
             "jobTitle": "Obstetrician & Gynaecologist"
         }
         plain_words = len(re.sub(r"<[^>]+>", " ", post.get("content", "")).split())
@@ -2271,7 +2280,7 @@ def render_guide_page(post, category, subcategory, taxonomy, visible_categories,
 
             <div class="medical-reviewer-banner">
                 <i class="fas fa-user-md"></i>
-                <span>Medically reviewed by {escape_html(post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MD (Obstetrics & Gynaecology)"))}</span>
+                <span>Medically reviewed by {escape_html(post.get("medicalReviewer", "Dr. Shuchita Batra, MBBS, MS (Obstetrics & Gynaecology)"))}</span>
             </div>
 
             <img src="/{post['image'].lstrip('/')}" alt="{escape_html(image_alt)}" class="post-banner" width="820" height="440">
@@ -2363,6 +2372,10 @@ def update_legacy_post(file_path, taxonomy, visible_categories):
     footer_html = build_footer_html(visible_categories)
     content = re.sub(r'<footer>.*?</footer>', footer_html, content, flags=re.DOTALL)
 
+    # Ensure bottom download CTA banner has #download-app anchor
+    if 'id="download-app"' not in content:
+        content = content.replace('<div class="app-cta-banner">', '<div class="app-cta-banner" id="download-app">', 1)
+
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(content)
 
@@ -2426,6 +2439,7 @@ CORE_PAGE_DEFAULTS = [
     ("/how-it-works", "monthly", "0.8"),
     ("/resources", "weekly", "0.8"),
     ("/guides", "monthly", "0.8"),
+    ("/gynaecologist-in-ludhiana-punjab", "monthly", "0.9"),
     ("/about", "monthly", "0.7"),
     ("/contact", "monthly", "0.7"),
     ("/privacy-policy", "yearly", "0.3"),
@@ -2962,6 +2976,7 @@ def main():
         ("guides.html", "guides"),
         ("about.html", ""),
         ("contact.html", ""),
+        ("gynaecologist-in-ludhiana-punjab.html", ""),
         ("privacy-policy.html", ""),
         ("privacy-policy-hindi.html", ""),
         ("terms-of-service.html", ""),
@@ -2972,7 +2987,7 @@ def main():
     import shutil
     if os.path.exists(os.path.join(WORKSPACE_DIR, "guides")):
         shutil.copyfile(os.path.join(WORKSPACE_DIR, "guides.html"), os.path.join(WORKSPACE_DIR, "guides", "index.html"))
-    for clean_page in ("about", "contact"):
+    for clean_page in ("about", "contact", "gynaecologist-in-ludhiana-punjab"):
         src_html = os.path.join(WORKSPACE_DIR, f"{clean_page}.html")
         if os.path.exists(src_html):
             os.makedirs(os.path.join(WORKSPACE_DIR, clean_page), exist_ok=True)
