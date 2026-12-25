@@ -744,6 +744,53 @@
     }
 }
 
+/* Footer Social Links */
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.footer-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #262626;
+    border: 1px solid #383838;
+    color: #e5e7eb;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-social-link:hover,
+.footer-social-link:focus-visible {
+    background: #333333;
+    border-color: var(--primary-color, #CF3476);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.footer-social-icon {
+    flex-shrink: 0;
+    display: block;
+}
+
+.footer-social-youtube .footer-social-icon {
+    color: #ff2b2b;
+}
+
+@media (max-width: 768px) {
+    .footer-social {
+        justify-content: center;
+    }
+}
+
 /* Header "Tools" dropdown. Kept in sync with the same block at the end of blog-redesign.css
    (pages that do not load blog-redesign.css link this file instead). */
 .nav-tools{position:relative;list-style:none;}
