@@ -22,14 +22,15 @@
     }
   }
 
-  // Show the consent banner to every visitor (India included): analytics stay off until accepted.
-  var requiresConsentBanner = true;
+  // Do not auto-show a cookie consent banner on page load.
+  // Load GA4 and Microsoft Clarity immediately for every visitor unless they explicitly opted out
+  // via the footer Cookie Settings link.
   var saved = getSavedConsent();
-  var allowAnalyticsOnLoad = saved === 'accepted' || (!requiresConsentBanner && saved !== 'declined');
+  var allowAnalyticsOnLoad = saved !== 'declined';
 
   // Always expose a safe gtag stub with Consent Mode v2 defaults.
-  // All visitors default to denied until they explicitly accept;
-  // ad_personalization always remains denied for health-privacy compliance.
+  // Analytics and non-personalized ad measurement load by default unless opted out;
+  // ad_user_data and ad_personalization always remain denied for health-privacy compliance.
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () {
     window.dataLayer.push(arguments);
@@ -38,14 +39,12 @@
     window['ga-disable-' + GA_ID] = false;
     window.gtag('consent', 'default', {
       analytics_storage: 'granted',
-      ad_storage: 'denied',
+      ad_storage: 'granted',
       ad_user_data: 'denied',
       ad_personalization: 'denied'
     });
   } else {
-    if (saved === 'declined') {
-      window['ga-disable-' + GA_ID] = true;
-    }
+    window['ga-disable-' + GA_ID] = true;
     window.gtag('consent', 'default', {
       analytics_storage: 'denied',
       ad_storage: 'denied',
@@ -67,7 +66,7 @@
       }
       for (var i = 0; i < cookies.length; i++) {
         var name = cookies[i].split('=')[0].trim();
-        if (/^(_ga|_gid|_gat|_clck|_clsk|CLID|ANONCHK|MR|MUID|SM)/.test(name)) {
+        if (/^(_ga|_gid|_gat|_gcl_|_clck|_clsk|CLID|ANONCHK|MR|MUID|SM)/.test(name)) {
           for (var d = 0; d < domains.length; d++) {
             var dom = domains[d] ? '; domain=' + domains[d] : '';
             document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + dom;
@@ -81,10 +80,10 @@
 
   function grantAnalyticsConsent() {
     window['ga-disable-' + GA_ID] = false;
-    // Grant analytics storage while keeping ad_personalization denied (health privacy compliance)
+    // Grant analytics and non-personalized ad measurement while keeping ad_personalization denied
     window.gtag('consent', 'update', {
       analytics_storage: 'granted',
-      ad_storage: 'denied',
+      ad_storage: 'granted',
       ad_user_data: 'denied',
       ad_personalization: 'denied'
     });
@@ -105,10 +104,10 @@
 
     window['ga-disable-' + GA_ID] = false;
 
-    // Grant analytics storage while keeping ad_personalization denied (health privacy compliance)
+    // Grant analytics and non-personalized ad measurement while keeping ad_personalization denied
     window.gtag('consent', 'update', {
       analytics_storage: 'granted',
-      ad_storage: 'denied',
+      ad_storage: 'granted',
       ad_user_data: 'denied',
       ad_personalization: 'denied'
     });
@@ -242,12 +241,6 @@
 
   if (allowAnalyticsOnLoad) {
     loadAnalyticsAndClarity();
-  } else if (requiresConsentBanner && saved !== 'declined') {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', showBanner, { once: true });
-    } else {
-      showBanner();
-    }
   }
 
   // Pass ad UTM / click tags from the landing URL to Google Play links via &referrer=...
