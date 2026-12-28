@@ -185,7 +185,7 @@ def build_header_html(active_link, taxonomy, visible_categories, base_href="/"):
     return f"""    <header>
         <nav class="container">
             <a href="/" class="logo" style="text-decoration:none;">
-                <div class="logo-mark">M</div>
+                <img class="logo-mark" src="/images/logo-mark.webp" alt="" width="45" height="45" style="background:none;box-shadow:none;border-radius:50%;object-fit:contain;">
                 <p class="logo-title" aria-label="MiGynae">MiGynae</p>
             </a>
             <ul class="nav-links">
