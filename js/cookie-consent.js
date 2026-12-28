@@ -472,7 +472,7 @@
     }
   }
 
-  var APPLE_APP_ID = '6743377052';
+  var APPLE_APP_ID = '6748379521';
 
   function isMiGynaePlayUrl(rawHref) {
     if (!rawHref) return false;
