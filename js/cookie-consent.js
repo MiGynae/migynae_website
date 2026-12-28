@@ -2,6 +2,7 @@
   'use strict';
 
   var STORAGE_KEY = 'migynae_cookie_consent';
+  var NOTICE_DISMISSED_KEY = 'migynae_cookie_notice_dismissed';
   var GA_ID = 'G-YRTYHVLS8B';
   var CLARITY_ID = 'zqjxe5hnwn';
   var analyticsLoaded = false;
@@ -22,14 +23,39 @@
     }
   }
 
-  // Show the consent banner to every visitor (India included): analytics stay off until accepted.
-  var requiresConsentBanner = true;
+  function isNoticeDismissed() {
+    try {
+      return window.localStorage.getItem(NOTICE_DISMISSED_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function markNoticeDismissed() {
+    try {
+      window.localStorage.setItem(NOTICE_DISMISSED_KEY, '1');
+    } catch (e) {
+      // Ignore storage errors in restricted browsing modes
+    }
+  }
+
+  function isCookiePolicyPage() {
+    try {
+      var p = (window.location.pathname || '').replace(/\/+$/, '');
+      return p === '/cookie-policy' || p === '/cookie-policy.html';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Default acceptance: load GA4 and Microsoft Clarity immediately on page load unless the visitor
+  // explicitly opted out via our Cookie Policy page (or footer Cookie Settings link).
   var saved = getSavedConsent();
-  var allowAnalyticsOnLoad = saved === 'accepted' || (!requiresConsentBanner && saved !== 'declined');
+  var allowAnalyticsOnLoad = saved !== 'declined';
 
   // Always expose a safe gtag stub with Consent Mode v2 defaults.
-  // All visitors default to denied until they explicitly accept;
-  // ad_personalization always remains denied for health-privacy compliance.
+  // Analytics and non-personalized ad measurement load by default unless opted out;
+  // ad_user_data and ad_personalization always remain denied for health-privacy compliance.
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () {
     window.dataLayer.push(arguments);
@@ -38,14 +64,12 @@
     window['ga-disable-' + GA_ID] = false;
     window.gtag('consent', 'default', {
       analytics_storage: 'granted',
-      ad_storage: 'denied',
+      ad_storage: 'granted',
       ad_user_data: 'denied',
       ad_personalization: 'denied'
     });
   } else {
-    if (saved === 'declined') {
-      window['ga-disable-' + GA_ID] = true;
-    }
+    window['ga-disable-' + GA_ID] = true;
     window.gtag('consent', 'default', {
       analytics_storage: 'denied',
       ad_storage: 'denied',
@@ -67,7 +91,7 @@
       }
       for (var i = 0; i < cookies.length; i++) {
         var name = cookies[i].split('=')[0].trim();
-        if (/^(_ga|_gid|_gat|_clck|_clsk|CLID|ANONCHK|MR|MUID|SM)/.test(name)) {
+        if (/^(_ga|_gid|_gat|_gcl_|_clck|_clsk|CLID|ANONCHK|MR|MUID|SM)/.test(name)) {
           for (var d = 0; d < domains.length; d++) {
             var dom = domains[d] ? '; domain=' + domains[d] : '';
             document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + dom;
@@ -81,10 +105,10 @@
 
   function grantAnalyticsConsent() {
     window['ga-disable-' + GA_ID] = false;
-    // Grant analytics storage while keeping ad_personalization denied (health privacy compliance)
+    // Grant analytics and non-personalized ad measurement while keeping ad_personalization denied
     window.gtag('consent', 'update', {
       analytics_storage: 'granted',
-      ad_storage: 'denied',
+      ad_storage: 'granted',
       ad_user_data: 'denied',
       ad_personalization: 'denied'
     });
@@ -105,10 +129,10 @@
 
     window['ga-disable-' + GA_ID] = false;
 
-    // Grant analytics storage while keeping ad_personalization denied (health privacy compliance)
+    // Grant analytics and non-personalized ad measurement while keeping ad_personalization denied
     window.gtag('consent', 'update', {
       analytics_storage: 'granted',
-      ad_storage: 'denied',
+      ad_storage: 'granted',
       ad_user_data: 'denied',
       ad_personalization: 'denied'
     });
@@ -146,30 +170,78 @@
     var style = document.createElement('style');
     style.id = 'mg-consent-styles';
     style.textContent =
-      '#mg-cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;max-width:780px;margin:0 auto;' +
-      'background:#ffffff;color:#2c3e50;border:1px solid #eadce6;border-radius:16px;' +
-      'box-shadow:0 14px 40px rgba(44,24,62,0.18);padding:18px 20px;' +
-      'font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;' +
-      'display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}' +
-      '#mg-cookie-banner .mg-cb-copy{flex:1 1 360px;font-size:0.88rem;line-height:1.55;color:#4a5568;}' +
-      '#mg-cookie-banner .mg-cb-copy strong{color:#2c3e50;display:block;font-size:0.95rem;margin-bottom:3px;}' +
-      '#mg-cookie-banner .mg-cb-copy a{color:#CF3476;font-weight:600;text-decoration:underline;}' +
-      '#mg-cookie-banner .mg-cb-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}' +
-      '#mg-cookie-banner button{border-radius:10px;padding:10px 16px;font-size:0.86rem;font-weight:700;' +
-      'cursor:pointer;font-family:inherit;transition:opacity 0.15s ease,transform 0.15s ease;}' +
-      '#mg-cookie-banner .mg-cb-reject{background:#f7f3f6;color:#2c3e50;border:1px solid #dcd1dc;}' +
-      '#mg-cookie-banner .mg-cb-reject:hover{background:#efe8ee;}' +
-      '#mg-cookie-banner .mg-cb-accept{background:linear-gradient(135deg,#CF3476,#a8255e);color:#fff;border:none;' +
-      'box-shadow:0 4px 12px rgba(207,52,118,0.28);}' +
-      '#mg-cookie-banner .mg-cb-accept:hover{opacity:0.94;}' +
-      '@media(max-width:600px){#mg-cookie-banner{left:10px;right:10px;bottom:10px;padding:15px 16px;}' +
-      '#mg-cookie-banner .mg-cb-actions{width:100%;}#mg-cookie-banner button{flex:1 1 auto;text-align:center;}}';
+      '#mg-cookie-banner{position:fixed;left:0;right:0;bottom:0;width:100%;z-index:99999;' +
+      'background:#ffffff;color:#2c3e50;border-top:1px solid rgba(207,52,118,0.14);' +
+      'box-shadow:0 -8px 28px rgba(44,24,62,0.12);' +
+      'font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}' +
+      '#mg-cookie-banner .mg-cb-inner{max-width:1200px;margin:0 auto;padding:18px 28px;' +
+      'display:flex;align-items:center;justify-content:space-between;gap:24px;}' +
+      '#mg-cookie-banner .mg-cb-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none;}' +
+      '#mg-cookie-banner .mg-cb-logo-mark{width:38px;height:38px;border-radius:10px;' +
+      'background:linear-gradient(135deg,#CF3476,#a8255e);color:#ffffff;font-size:18px;font-weight:700;' +
+      'display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(207,52,118,0.25);}' +
+      '#mg-cookie-banner .mg-cb-logo-text{font-size:1.15rem;font-weight:800;color:#CF3476;letter-spacing:-0.02em;}' +
+      '#mg-cookie-banner .mg-cb-copy{flex:1 1 auto;font-size:0.92rem;line-height:1.55;color:#4a5568;}' +
+      '#mg-cookie-banner .mg-cb-copy strong{color:#1a202c;display:block;font-size:0.98rem;font-weight:700;margin-bottom:3px;}' +
+      '#mg-cookie-banner .mg-cb-copy a{color:#CF3476;font-weight:600;text-decoration:underline;text-underline-offset:2px;}' +
+      '#mg-cookie-banner .mg-cb-copy a:hover{color:#a8255e;}' +
+      '#mg-cookie-banner .mg-cb-actions{display:flex;align-items:center;flex-shrink:0;}' +
+      '#mg-cookie-banner .mg-cb-gotit{background:linear-gradient(135deg,#CF3476,#a8255e);color:#ffffff;border:none;' +
+      'border-radius:9999px;padding:12px 34px;font-size:0.94rem;font-weight:700;cursor:pointer;font-family:inherit;' +
+      'min-width:118px;box-shadow:0 4px 14px rgba(207,52,118,0.28);transition:opacity 0.15s ease,transform 0.15s ease;}' +
+      '#mg-cookie-banner .mg-cb-gotit:hover{opacity:0.93;transform:translateY(-1px);}' +
+      '#mg-cookie-banner .mg-cb-gotit:active{transform:translateY(0);}' +
+      '@media(max-width:768px){#mg-cookie-banner .mg-cb-inner{flex-direction:column;align-items:flex-start;padding:16px 18px;gap:14px;}' +
+      '#mg-cookie-banner .mg-cb-brand{display:none;}' +
+      '#mg-cookie-banner .mg-cb-copy{font-size:0.86rem;}' +
+      '#mg-cookie-banner .mg-cb-copy strong{font-size:0.94rem;}' +
+      '#mg-cookie-banner .mg-cb-actions{width:100%;}' +
+      '#mg-cookie-banner .mg-cb-gotit{width:100%;padding:11px 24px;}}';
     (document.head || document.documentElement).appendChild(style);
   }
 
   function removeBanner() {
     var el = document.getElementById('mg-cookie-banner');
     if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+
+  function notifyPreferenceChange(status) {
+    try {
+      window.dispatchEvent(new CustomEvent('migynae:cookie-consent-changed', {
+        detail: { status: status }
+      }));
+    } catch (e) {
+      // Ignore in older browsers without CustomEvent constructor
+    }
+  }
+
+  function optOutAnalytics() {
+    saveConsent('declined');
+    markNoticeDismissed();
+    window['ga-disable-' + GA_ID] = true;
+    window.gtag('consent', 'update', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    if (typeof window.clarity === 'function') {
+      window.clarity('consentv2', {
+        ad_Storage: 'denied',
+        analytics_Storage: 'denied'
+      });
+    }
+    clearTrackingCookies();
+    removeBanner();
+    notifyPreferenceChange('declined');
+  }
+
+  function acceptAllAnalytics() {
+    saveConsent('accepted');
+    markNoticeDismissed();
+    loadAnalyticsAndClarity();
+    removeBanner();
+    notifyPreferenceChange('accepted');
   }
 
   function showBanner() {
@@ -188,61 +260,62 @@
     injectStyles();
     var banner = document.createElement('div');
     banner.id = 'mg-cookie-banner';
-    banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-label', 'Cookie and analytics consent');
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Cookie notice');
     banner.innerHTML =
+      '<div class="mg-cb-inner">' +
+      '<div class="mg-cb-brand" aria-hidden="true">' +
+      '<div class="mg-cb-logo-mark">M</div>' +
+      '<span class="mg-cb-logo-text">MiGynae</span>' +
+      '</div>' +
       '<div class="mg-cb-copy">' +
-      '<strong>Your Privacy Matters</strong>' +
-      'We use optional analytics cookies (Google Analytics &amp; Microsoft Clarity) to improve our free pregnancy and period tools. ' +
-      'Your personal health inputs are never used for personalised ad targeting. ' +
-      '<a href="/privacy-policy">Privacy Policy</a>' +
+      '<strong>We use cookies to improve your MiGynae experience</strong>' +
+      'Find out more or manage preferences in our <a href="/cookie-policy">Cookie Policy</a>. ' +
+      'You can disable cookies anytime in your browser settings.' +
       '</div>' +
       '<div class="mg-cb-actions">' +
-      '<button type="button" class="mg-cb-reject" id="mgCookieReject">Essential Only</button>' +
-      '<button type="button" class="mg-cb-accept" id="mgCookieAccept">Accept Analytics</button>' +
+      '<button type="button" class="mg-cb-gotit" id="mgCookieGotIt">Got it</button>' +
+      '</div>' +
       '</div>';
 
     document.body.appendChild(banner);
 
-    var acceptBtn = document.getElementById('mgCookieAccept');
-    var rejectBtn = document.getElementById('mgCookieReject');
-
-    if (acceptBtn) {
-      acceptBtn.addEventListener('click', function () {
-        saveConsent('accepted');
-        removeBanner();
-        loadAnalyticsAndClarity();
-      });
-    }
-    if (rejectBtn) {
-      rejectBtn.addEventListener('click', function () {
-        saveConsent('declined');
-        window['ga-disable-' + GA_ID] = true;
-        window.gtag('consent', 'update', {
-          analytics_storage: 'denied',
-          ad_storage: 'denied',
-          ad_user_data: 'denied',
-          ad_personalization: 'denied'
-        });
-        if (typeof window.clarity === 'function') {
-          window.clarity('consentv2', {
-            ad_Storage: 'denied',
-            analytics_Storage: 'denied'
-          });
-        }
-        clearTrackingCookies();
+    var gotItBtn = document.getElementById('mgCookieGotIt');
+    if (gotItBtn) {
+      gotItBtn.addEventListener('click', function () {
+        // Only dismisses the notice banner; does not alter analytics or consent state.
+        markNoticeDismissed();
         removeBanner();
       });
     }
   }
 
+  window.migynaeCookieConsent = {
+    getStatus: function () {
+      return getSavedConsent() === 'declined' ? 'declined' : 'accepted';
+    },
+    acceptAll: acceptAllAnalytics,
+    optOut: optOutAnalytics
+  };
+
   window.openMigynaeCookieSettings = function () {
-    showBanner();
+    if (isCookiePolicyPage()) {
+      var prefs = document.getElementById('cookie-preferences');
+      if (prefs && typeof prefs.scrollIntoView === 'function') {
+        prefs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    window.location.href = '/cookie-policy#cookie-preferences';
   };
 
   if (allowAnalyticsOnLoad) {
     loadAnalyticsAndClarity();
-  } else if (requiresConsentBanner && saved !== 'declined') {
+  }
+
+  // Inform first-time visitors with a bottom cookie notice bar (default acceptance).
+  // Clicking "Got it" only dismisses the notice with no impact on analytics.
+  if (!isNoticeDismissed() && saved !== 'accepted' && saved !== 'declined' && !isCookiePolicyPage()) {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', showBanner, { once: true });
     } else {
@@ -399,13 +472,94 @@
     }
   }
 
+  var APPLE_APP_ID = '6743377052';
+
+  function isMiGynaePlayUrl(rawHref) {
+    if (!rawHref) return false;
+    var withoutHash = rawHref.split('#')[0];
+    var qIdx = withoutHash.indexOf('?');
+    if (qIdx === -1) return false;
+    var base = withoutHash.slice(0, qIdx);
+    if (!/^https?:\/\/play\.google\.com\/store\/apps\/details\/?$/i.test(base)) return false;
+    var parts = withoutHash.slice(qIdx + 1).split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf('=');
+      var k = (eq === -1 ? parts[i] : parts[i].slice(0, eq)).toLowerCase();
+      var v = eq === -1 ? '' : parts[i].slice(eq + 1);
+      if (k === 'id' && v === PLAY_APP_ID) return true;
+    }
+    return false;
+  }
+
+  function isMiGynaeAppStoreUrl(rawHref) {
+    if (!rawHref) return false;
+    return /^https?:\/\/apps\.apple\.com\//i.test(rawHref) && rawHref.indexOf('id' + APPLE_APP_ID) !== -1;
+  }
+
+  function getAttributionWindow() {
+    try {
+      if (window.self !== window.top && window.top && typeof window.top.gtag === 'function') {
+        // Verify same-origin access before using parent window
+        void window.top.location.pathname;
+        return window.top;
+      }
+    } catch (e) {
+      // Cross-origin iframe; fall back to current window
+    }
+    return window;
+  }
+
+  function trackStoreClick(anchor, referrerStr) {
+    if (!anchor || !anchor.getAttribute) return;
+    var rawHref = anchor.getAttribute('href');
+    if (!rawHref) return;
+
+    var eventName = '';
+    if (isMiGynaePlayUrl(rawHref)) {
+      eventName = 'play_store_click';
+    } else if (isMiGynaeAppStoreUrl(rawHref)) {
+      eventName = 'app_store_click';
+    } else {
+      return;
+    }
+
+    var targetWin = getAttributionWindow();
+    if (targetWin['ga-disable-' + GA_ID] || typeof targetWin.gtag !== 'function') return;
+
+    var inIframe = targetWin !== window;
+    var pagePath = '';
+    try {
+      pagePath = targetWin.location.pathname || '/';
+    } catch (e) {
+      pagePath = '/';
+    }
+    var ctaText = '';
+    try {
+      ctaText = (anchor.textContent || anchor.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    } catch (e) {
+      ctaText = '';
+    }
+
+    targetWin.gtag('event', eventName, {
+      page_path: pagePath,
+      cta_context: inIframe ? 'demo_iframe' : 'page',
+      cta_text: ctaText || eventName,
+      has_ad_referrer: Boolean(referrerStr),
+      transport_type: 'beacon'
+    });
+  }
+
   function onPlayLinkInteraction(event) {
     var referrerStr = getActivePlayReferrer();
-    if (!referrerStr) return;
     var target = event.target;
     while (target && target !== document && target.nodeType === 1) {
       if (target.tagName && target.tagName.toUpperCase() === 'A') {
-        decorateAnchor(target, referrerStr);
+        if (referrerStr) {
+          decorateAnchor(target, referrerStr);
+        }
+        if (event.type === 'click' || (event.type === 'auxclick' && event.button === 1)) {
+          trackStoreClick(target, referrerStr);
+        }
         break;
       }
       target = target.parentNode;
