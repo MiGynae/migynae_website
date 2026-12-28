@@ -177,9 +177,7 @@
       '#mg-cookie-banner .mg-cb-inner{max-width:1200px;margin:0 auto;padding:18px 28px;' +
       'display:flex;align-items:center;justify-content:space-between;gap:24px;}' +
       '#mg-cookie-banner .mg-cb-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none;}' +
-      '#mg-cookie-banner .mg-cb-logo-mark{width:38px;height:38px;border-radius:10px;' +
-      'background:linear-gradient(135deg,#CF3476,#a8255e);color:#ffffff;font-size:18px;font-weight:700;' +
-      'display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(207,52,118,0.25);}' +
+      '#mg-cookie-banner .mg-cb-logo-mark{width:38px;height:38px;border-radius:50%;display:block;flex-shrink:0;}' +
       '#mg-cookie-banner .mg-cb-logo-text{font-size:1.15rem;font-weight:800;color:#CF3476;letter-spacing:-0.02em;}' +
       '#mg-cookie-banner .mg-cb-copy{flex:1 1 auto;font-size:0.92rem;line-height:1.55;color:#4a5568;}' +
       '#mg-cookie-banner .mg-cb-copy strong{color:#1a202c;display:block;font-size:0.98rem;font-weight:700;margin-bottom:3px;}' +
@@ -265,7 +263,7 @@
     banner.innerHTML =
       '<div class="mg-cb-inner">' +
       '<div class="mg-cb-brand" aria-hidden="true">' +
-      '<div class="mg-cb-logo-mark">M</div>' +
+      '<img class="mg-cb-logo-mark" src="/images/logo-mark.webp" alt="" width="38" height="38">' +
       '<span class="mg-cb-logo-text">MiGynae</span>' +
       '</div>' +
       '<div class="mg-cb-copy">' +
